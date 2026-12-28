@@ -22,3 +22,7 @@ KOREAN (Supertonic 3, voice F2)
 
 To re-record a clip that is already published, change its file name: tablets keep clips for good.
 The prefixes in spFile ('v1|' English, 'v3|' Korean) exist for that. Raise the one you re-record, in both copies.
+
+Quests only (after changing a quest line):
+  node quest_clips.js ../docs show     (lists missing clips, writes quest_jobs.json; should report 0 when done)
+  Record them with gen_clips.py, convert to .m4a, then add the new keys at the end of voice/index.json.

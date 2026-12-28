@@ -3,7 +3,7 @@
 // After that the game opens from the saved copy straight away (even with no
 // internet) and quietly fetches any newer version in the background, which
 // is used the next time the game is opened.
-const CACHE = 'maths-mountain-v12';
+const CACHE = 'maths-mountain-v13';
 // Voice clips never change (a new recording gets a new file name), so they live in their own
 // cache that survives app updates.
 const VOICE = 'mmvoice-1';
