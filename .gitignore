@@ -1,2 +1,5 @@
 .DS_Store
 node_modules/
+english-src/voice-tools/models/
+__pycache__/
+*.log*
