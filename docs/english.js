@@ -2934,7 +2934,9 @@ LV.sort((a,b)=>a.y-b.y);/* every trail runs in year order */
 const routeLv=r=>LV.filter(l=>l.r===r);
 function unlocked(l){const p=M().P(),e=E();if(p.unlockAll||e.open[l.id]||stars(l.id))return true;const R=routeLv(l.r),i=R.indexOf(l);
  if(i===0)return true;const pv=R[i-1];return stars(pv.id)>0||l.y<p.year||(l.y===p.year&&pv.y<l.y)}
-function curLv(r){const R=routeLv(r);const y=M().P().year;return R.find(l=>unlocked(l)&&!stars(l.id)&&l.y>=y)||R.find(l=>unlocked(l)&&!stars(l.id))||R[R.length-1]}
+/* the next level: this year's work first, then gaps from the most recent year back */
+function curLv(r){const R=routeLv(r),y=M().P().year,todo=R.filter(l=>unlocked(l)&&!stars(l.id)),now=todo.find(l=>l.y>=y);if(now)return now;
+ const top=Math.max(...todo.map(l=>l.y));return todo.find(l=>l.y===top)||R[R.length-1]}
 const passed=()=>LV.filter(l=>stars(l.id)>0);
 const addDays=n=>{const d=new Date();d.setHours(12);d.setDate(d.getDate()+n);return M().dstr(d)};
 
@@ -3027,7 +3029,8 @@ function mixQs(n,src){const e=E(),qs=[],used=new Set(),add=q=>{if(q&&!used.has(q
  const one=l=>{const L=l.items.filter(x=>!x.tx&&!used.has(x.k)),s=e.seen[l.id]||[],f=L.filter(x=>!s.includes(x.k));return L.length?make(l,pk(f.length?f:L)):null};
  return{qs,add,one}}
 function daily(){const e=E(),y=M().P().year,td=M().dstr(),B=mixQs();Object.values(e.rev).filter(r=>!r.due||r.due<=td).sort((a,b)=>b.n-a.n).slice(0,3).forEach(r=>B.add(Object.assign({},r.q,{rv:1})));
- const now=ROUTES.filter(r=>r.id!=='c').map(r=>curLv(r.id)),old=passed().filter(l=>!l.tids);let g=0;const seq=mix(now);
+ /* a trail that stops before the child's year has nothing new for them */
+ const now=ROUTES.filter(r=>r.id!=='c'&&routeLv(r.id).some(l=>l.y>=y)).map(r=>curLv(r.id)),old=passed().filter(l=>!l.tids);let g=0;const seq=mix(now);
  while(B.qs.length<10&&g++<60)B.add(B.one(old.length&&g%3===0?pk(old):seq[g%seq.length]));
  S={mode:'daily',title:"Today's quest",c:'#e8590c',qs:mix(B.qs),back:open};quiz()}
 function boss(){const pa=passed().filter(l=>!l.tids);if(passed().length<3||!pa.length)return M().modal('<h3>Boss climb</h3><p>Finish 3 levels first. Then the boss climb mixes them all together. Get a level right on two different climbs to win its crown.</p>',[{t:'OK'}]);
@@ -3113,8 +3116,8 @@ const GOOD=['Well done!','Brilliant!','Super work!','You got it!','Amazing!','Sp
  ENDS=['You jumped ahead!','Not yet! Keep practising.','Superstar!','Level complete!','So close! Try again soon.','Quest complete!','You beat the boss climb!','Good practice!'];
 let lastSaid='';
 const fresh=a=>lastSaid=pk(a.filter(x=>x!==lastSaid));
-/* spoken praise follows the sound effects switch */
-const cheer=(t,rest)=>[...(M().P().sound===false?[]:[t]),...(rest?['~',...[].concat(rest)]:[])]
+/* spoken praise is quiet only when both sounds and reading aloud are off */
+const cheer=(t,rest)=>[...(M().P().sound===false&&!M().P().read?[]:[t]),...(rest?['~',...[].concat(rest)]:[])]
 const ansText=q=>({mc:()=>q.ch[q.a].t||'',build:()=>q.a.join(''),type:()=>q.a,order:()=>q.a[0],ladder:()=>q.a[0].replace(/ > /g,' → '),tap:()=>q.a.map(i=>q.capit?cap(q.words[i]):q.words[i].replace(/[.,!?]$/,'')).join(', '),pun:()=>{let o='';for(let i=0;i<=q.words.length;i++){const m=q.a[i],op=m&&/[“(]/.test(m),w=q.words[i];if(m&&!op)o+=(m==='–'?' ':'')+m;if(w!=null)o+=(w[0]==='\u2060'||!i?'':' ')+(op?m:'')+w.replace('\u2060','')}return o}}[q.t]||(()=>''))();
 function done(ok,note){const q=S.q,e=E(),l=BY[q.lv];S.lock=true;hush();$('#e-card').classList.add('lockd');
  const first=!q.fu;if(first){S.res.push(ok);if(ok)S.score++}
