@@ -21,4 +21,4 @@ KOREAN (Supertonic 3, voice F2)
 5. Add the new keys to docs/voice/index.json.
 
 To re-record a clip that is already published, change its file name: tablets keep clips for good.
-The prefixes in spFile ('v1|' English, 'v2|' Korean) exist for that. Raise the one you re-record, in both copies.
+The prefixes in spFile ('v1|' English, 'v3|' Korean) exist for that. Raise the one you re-record, in both copies.

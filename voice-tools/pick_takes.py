@@ -12,6 +12,8 @@ jobs = json.load(open(sys.argv[1])); src, out = sys.argv[2:4]
 part, parts = (int(sys.argv[4]), int(sys.argv[5])) if len(sys.argv) > 5 else (0, 1)
 torch.set_num_threads(max(1, 4 // parts))
 
+LOUD = 10 ** (-18 / 20)  # the same level as the English clips
+
 def listen(f):
     a, _ = librosa.load(f, sr=16000)
     with torch.inference_mode():
@@ -29,14 +31,34 @@ def pace(f, text):
     per_sec = n / librosa.get_duration(path=f)
     return max(.72, top / per_sec) if per_sec > top else min(1.35, 4.4 / per_sec) if n > 4 and per_sec < 4.4 else 1
 
+def finish(f, text, dest):
+    """Trim, set the pace, stretch very short sounds, bring every clip to the same loudness, write AAC."""
+    x, sr = librosa.load(f, sr=24000); e = librosa.feature.rms(y=x, frame_length=480, hop_length=120)[0]
+    on = np.where(e > .04 * e.max())[0]; dur = (on[-1] - on[0] + 1) * 120 / sr; t = pace(f, text)
+    if dur < .24: t = min(t, max(.6, dur / .24))
+    y = subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-i', f, '-af', f'atempo={t:.3f}' if abs(t - 1) > .002 else 'anull', '-ac', '1', '-ar', '24000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout
+    y = np.frombuffer(y, np.float32); e = librosa.feature.rms(y=y, frame_length=480, hop_length=120)[0]
+    y = y * (LOUD / np.sqrt(np.mean(e[e > .1 * e.max()] ** 2))); y = np.where(np.abs(y) > .7, np.sign(y) * (.7 + .28 * np.tanh((np.abs(y) - .7) / .28)), y)
+    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', '24000', '-ac', '1', '-i', '-', '-c:a', 'aac', '-b:a', '32k', '-movflags', '+faststart', '-map_metadata', '-1', dest], input=y.astype(np.float32).tobytes(), check=True)
+
+def length(f):
+    x, sr = librosa.load(f, sr=24000); e = librosa.feature.rms(y=x, frame_length=480, hop_length=120)[0]; on = np.where(e > .04 * e.max())[0]
+    return (on[-1] - on[0] + 1) * 120 / sr
+
+# takes chosen in an earlier run are kept, except for jobs marked "redo"
+old = {x['key']: x for f in sorted(glob.glob('report*.json')) for x in json.load(open(f))}
 rep = []
 for j in jobs[part::parts]:
-    want = ''.join(c for c in j['text'] if c.isalnum() or c == ' ').strip(); best = None
-    for f in sorted(glob.glob(f"{src}/{j['file']}_*.wav")):
-        lp = listen(f); s = score(lp, want)
-        if best is None or s > best[0]: best = (s, f, P.batch_decode(lp.argmax(-1)[None])[0])
+    want = ''.join(c for c in j['text'] if c.isalnum() or c == ' ').strip(); best = None; o = old.get(j['key'])
+    files = sorted(glob.glob(f"{src}/{j.get('take', j['file'])}_*.wav"))
+    if o and not j.get('redo'): best = (o['score'], [f for f in files if f[-5] == o['take']][0], o['heard'])
+    else:
+        ls = {f: length(f) for f in files}; ok = [f for f in files if ls[f] >= .17] or sorted(files, key=ls.get)[-2:]  # a clipped take is no use
+        for f in ok:
+            lp = listen(f); s = score(lp, want)
+            if best is None or s > best[0]: best = (s, f, P.batch_decode(lp.argmax(-1)[None])[0])
     if best is None: print('missing', j['key']); continue
-    subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', best[1], '-af', f"atempo={pace(best[1], j['text']):.3f}", '-ac', '1', '-ar', '24000', '-c:a', 'aac', '-b:a', '32k', '-movflags', '+faststart', '-map_metadata', '-1', f"{out}/{j['file']}.m4a"], check=True)
+    finish(best[1], j['text'], f"{out}/{j['file']}.m4a")
     rep.append(dict(key=j['key'], take=best[1][-5], heard=best[2], score=round(best[0], 2)))
 json.dump(rep, open(f'report_{part}.json', 'w'), ensure_ascii=False, indent=0)
 print(len(rep), 'clips')

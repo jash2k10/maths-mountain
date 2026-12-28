@@ -18,7 +18,7 @@ Play it at https://jash2k10.github.io/maths-mountain/
   Korean game progress is stored by stage id (`a1`, `b1` and so on), so never change or reuse an id.
 - Keep offline play working.
 - Keep the "Why?" line on every quiz answer.
-- Keep the Korean side free of English, and write it the way Korean children's apps talk (warm 반말, short lines).
+- Keep the Korean side free of English, and have 범이 speak warm, encouraging 존댓말 (해요체) in short lines.
 - Every line the Korean games can say must be listed by `koLines()`, so that it gets recorded.
 
 ## Credits

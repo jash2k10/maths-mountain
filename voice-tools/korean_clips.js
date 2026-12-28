@@ -7,7 +7,7 @@ Object.assign(globalThis,{document:stub,localStorage:{getItem:()=>null,setItem()
 eval(fs.readFileSync(process.argv[2],'utf8'));
 const have=new Set(JSON.parse(fs.readFileSync(process.argv[4])).keys),need=new Map();
 const say=x=>{const t=String(x).replace(/[“”"]/g,'').trim(),k='k:'+t.replace(/[.,!?~·]+$/,'');if(!have.has(k)&&!need.has(k))need.set(k,t)};
-T.koLines().forEach(say);say('안녕! 나는 범이야. 같이 놀자!');
+T.koLines().forEach(say);say('안녕하세요! 저는 범이예요. 우리 같이 놀아요!');
 T.TOP.kor.L.forEach((l,i)=>{const n=+process.argv[3]*(l[0]==='말로 하는 계산'?10:1);for(let k=0;k<n;k++){const q=T.genQ('kor',i);q.say.forEach(x=>say(x[0]));say(q.ko);
  ((q.p||'')+(q.h||'')+(q.w||'')).replace(/data-ko="([^"]+)"/g,(_,z)=>{say(z);return''})}});
 const files=new Map([...have].map(k=>[SP.spFile(k),k]));
