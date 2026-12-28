@@ -322,8 +322,136 @@ padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 
 .exw{display:grid;gap:10px;justify-items:center;width:100%}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50;display:none}
 @media(max-width:600px){.prow{grid-template-columns:96px minmax(0,1fr) 72px}.log div{grid-template-columns:70px minmax(0,1fr) 54px 46px;font-size:14px}}
+
+/* sides: the front door */
+.doors{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;align-content:center;flex:1}
+.door{border-radius:32px;padding:18px 20px 22px;color:#fff;display:grid;gap:4px;justify-items:center;text-align:center;align-content:center;box-shadow:0 8px 0 rgba(0,0,0,.2);background:linear-gradient(160deg,var(--a),var(--b));min-height:clamp(150px,30vh,320px)}
+.door:active{transform:translateY(4px);box-shadow:0 3px 0 rgba(0,0,0,.2)}
+.door .pic{height:clamp(84px,17vh,150px);display:grid;place-items:center;font-size:clamp(70px,14vh,120px);line-height:1}
+.door .pic svg{height:100%;width:auto}
+.door b{font-size:clamp(28px,4.6vw,42px);line-height:1.05;font-weight:600}
+.door .dsub{font-size:18px;font-weight:500;opacity:.96}
+
+/* 한글 나라 */
+@font-face{font-family:Jua;src:url(jua.woff2) format("woff2");font-display:swap}
+:lang(ko){font-family:Jua,"Apple SD Gothic Neo","Noto Sans KR",var(--f);font-synthesis:none}
+body[data-sky=hangul]{--sky1:#ffd98a;--sky2:#fff3d6}
+.kg{--card:#fffdf7;--ink:#3d2a1c;--mute:#7d6753;--soft:#fbeed3;--line:#ecd9b4;--kf:Jua,"Apple SD Gothic Neo","Noto Sans KR",var(--f);color:var(--ink);font-family:var(--kf);word-break:keep-all;overflow-x:clip}
+.kg .bar h2{color:var(--ink);text-shadow:none}
+.bm{width:100%;height:100%;overflow:visible;display:block}
+.bm .bmh,.bm .bmb{transform-box:fill-box;transform-origin:50% 90%}
+.bm .bmh{animation:nod 3.2s ease-in-out infinite}
+.bm .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}
+.bm .m2{opacity:0}.bm.talk .m2,.bm.open .m2,.bm.jump .m2{opacity:1}.bm.talk .m1,.bm.open .m1,.bm.jump .m1{opacity:0}
+.bm.talk .m2{animation:chat .26s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+.bm.jump{animation:kj .45s ease-out 2}.bm.jump.loop{animation:kj .7s ease-out infinite}
+.bm.shakeh .bmh{animation:kno .5s}
+@keyframes nod{50%{transform:rotate(-3deg)}}@keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+@keyframes chat{from{transform:scaleY(.35)}}@keyframes kj{40%{transform:translateY(-16px)}}@keyframes kno{25%,75%{transform:rotate(-9deg)}50%{transform:rotate(9deg)}}
+.ktop{display:flex;align-items:center;gap:16px}
+.kpath{position:relative;flex:1;height:16px;border-radius:9px;background:#fff;box-shadow:inset 0 2px 0 rgba(0,0,0,.08);display:flex;justify-content:space-around;align-items:center}
+.kpath>i{position:absolute;left:0;top:0;bottom:0;border-radius:9px;background:#ff9f43;transition:width .5s}
+.kpath b{position:relative;width:8px;height:8px;border-radius:50%;background:#ecd9b4}.kpath b.on{background:#fff}
+#kwalk{position:absolute;top:50%;font-size:26px;transform:translate(-50%,-50%) rotate(90deg);transition:left .5s;line-height:1}
+.ktalk{display:flex;align-items:center;gap:14px;max-width:760px;width:100%;margin:0 auto}
+.ktalk button{width:clamp(76px,13vw,112px);height:clamp(82px,14vw,120px);flex:none}
+.kbub{position:relative;background:var(--card);border-radius:24px;padding:14px 22px;margin:0;font-size:clamp(20px,3.2vw,28px);line-height:1.3;box-shadow:0 5px 0 rgba(120,80,20,.13)}
+.kbub:before{content:"";position:absolute;left:-13px;top:50%;margin-top:-10px;border:10px solid transparent;border-right-color:var(--card);border-left:0;border-right-width:15px}
+.kstage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(12px,2.6vh,24px);min-height:320px;position:relative}
+.kfield{overflow:hidden;border-radius:32px;min-height:min(58vh,520px);display:block;box-shadow:inset 0 0 0 5px rgba(255,255,255,.6)}
+.ksky{background:linear-gradient(#8ed4ff,#e3f6ff)}.ksea{background:linear-gradient(#54c8ea,#1c7fb8)}
+.kgoal{position:absolute;left:0;right:0;top:12px;display:flex;gap:8px;justify-content:center;z-index:3;pointer-events:none}
+.kgoal i,.kpips i{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.75);box-shadow:inset 0 0 0 3px rgba(120,80,20,.22);display:block}
+.kgoal i.on,.kpips i.on{background:#ffc93c;box-shadow:inset 0 0 0 3px #f59f00}
+.kpips{display:flex;gap:8px;justify-content:center}
+.kball,.kfish{position:absolute;left:0;top:0;color:#fff;touch-action:none;will-change:transform}
+.kball span{display:grid;place-items:center;width:92px;height:106px;border-radius:50% 50% 48% 48%;background:radial-gradient(circle at 32% 26%,rgba(255,255,255,.75) 0 9%,transparent 22%),hsl(var(--h) 78% 56%);font-size:46px;text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.kball span:after{content:"";position:absolute;top:104px;width:2px;height:28px;background:rgba(0,0,0,.25)}
+.kball.long span{font-size:25px}
+.kfish span{display:grid;place-items:center;width:112px;height:76px;border-radius:50%;background:hsl(var(--h) 82% 60%);font-size:40px;text-shadow:0 2px 0 rgba(0,0,0,.2);position:relative}
+.kfish span:before{content:"";position:absolute;left:-20px;top:16px;border:22px solid transparent;border-left-color:hsl(var(--h) 82% 50%);border-right:0}
+.kfish span:after{content:"";position:absolute;right:15px;top:22px;width:11px;height:11px;border-radius:50%;background:#222;box-shadow:0 0 0 4px #fff}
+.kfish.fl span:before{left:auto;right:-20px;border:22px solid transparent;border-right-color:hsl(var(--h) 82% 50%);border-left:0}.kfish.fl span:after{right:auto;left:15px}
+.pp span{animation:ppop .25s forwards}@keyframes ppop{to{transform:scale(1.5);opacity:0}}
+.kball.shake span,.kfish.shake span{animation:sh .4s}.kball.shake,.kfish.shake{animation:none}
+.hintg span{outline:6px solid #ffe066}
+.brst{position:fixed;z-index:45;font-style:normal;font-size:26px;pointer-events:none;transform:translate(-50%,-50%);transition:transform .65s ease-out,opacity .65s}
+.kbig{width:min(46vh,62vw,300px);aspect-ratio:1;border-radius:26%;background:hsl(calc(28 + var(--h,0)) 92% 62%);color:#fff;display:grid;place-items:center;box-shadow:0 12px 0 rgba(120,80,20,.22);transition:background .3s}
+.kbig span{font-size:min(30vh,40vw,196px);line-height:1;text-shadow:0 5px 0 rgba(0,0,0,.14)}
+.kcap{font-size:clamp(28px,5vw,42px);margin:0;display:flex;align-items:center;gap:8px;line-height:1.1}.kcap b{color:#e8590c;font-weight:400}
+.kpic{font-size:1.3em;line-height:1}.kpic.big{font-size:clamp(76px,16vh,140px);letter-spacing:.04em;text-align:center}
+.hopp{animation:kj .6s ease-out 2}
+.ktrace{width:min(56vh,86vw,480px);aspect-ratio:1;background:#fff;border-radius:32px;box-shadow:0 8px 0 rgba(120,80,20,.16);touch-action:none}
+.kholes{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:6px 12px;height:100%;padding:52px 14px 14px;align-items:end}
+.kgarden{background:linear-gradient(#bfe9a4,#74bf54);height:min(58vh,520px);border-radius:32px;flex:none;align-self:stretch;overflow:hidden}
+.khole{position:relative;height:min(23vh,205px);overflow:hidden;border-radius:0 0 50% 50%/0 0 26% 26%;touch-action:none}
+.khole:before{content:"";position:absolute;left:4%;right:4%;bottom:0;height:42px;border-radius:50%;background:#5d3a1a}
+.khole:after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:30px;border-radius:50%;background:#8a5a2b}
+.kmole{position:absolute;left:0;right:0;bottom:12px;display:grid;justify-items:center;transform:translateY(120%);transition:transform .22s cubic-bezier(.3,1.5,.6,1)}
+.up .kmole{transform:none}.kmole em{font-style:normal;font-size:clamp(56px,10vh,84px);line-height:1}
+.kmole b{background:#fff;color:#3d2a1c;border-radius:16px;padding:0 16px;font-size:clamp(34px,6vh,50px);line-height:1.2;font-weight:400;margin-top:-10px;box-shadow:0 4px 0 rgba(0,0,0,.2);position:relative}
+.kblock{display:grid;gap:8px;width:min(34vh,56vw,240px);aspect-ratio:1;background:#fff;border-radius:32px;padding:14px;box-shadow:0 8px 0 rgba(120,80,20,.16);grid-template:1fr/1fr 1fr}
+.kblock.flat{grid-template:1fr 1fr/1fr}.kblock.bat{grid-template:1fr 1fr/1fr 1fr}.kblock.flat.bat{grid-template:1.1fr .9fr 1fr/1fr}
+.kblock.bat:not(.flat) .s2{grid-column:1/-1}
+.kslot{border:4px dashed #f0b35a;border-radius:20px;font-size:clamp(38px,8vh,76px);line-height:1;display:grid;place-items:center;background:#fff8e8;min-height:0}
+.kslot.s1{border-color:#5bb8e8;background:#eef9ff}.kslot.s2{border-color:#a98be0;background:#f6f1ff}
+.kdone{grid-area:1/1/-1/-1;display:grid;place-items:center;font-size:clamp(110px,22vh,180px);line-height:1;color:#e8590c;animation:starpop .4s}
+.ktiles{display:grid;gap:10px;justify-items:center;width:100%}.ktiles>div{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.ktile{min-width:74px;height:74px;padding:0 14px;border-radius:22px;background:#ffb703;color:#fff;font-size:42px;line-height:1;display:grid;place-items:center;box-shadow:0 6px 0 rgba(120,80,20,.25);touch-action:none;text-shadow:0 2px 0 rgba(0,0,0,.14)}
+.ktile.t1{background:#38a3dc}.ktile.t2{background:#8e6bd6}.ktile.wd{font-size:clamp(24px,4vw,32px);background:#e8590c}
+.used{opacity:.25;pointer-events:none}.drg{z-index:30;position:relative;transition:none}
+.kdropin{background:#8e6bd6;transition:transform .3s}.kdropin.in{transform:translateY(-34px) scale(.8)}
+.kmem{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:min(94%,560px)}
+.kmem button{height:min(22vh,170px);border-radius:26px;background:#ff9f43;box-shadow:0 7px 0 rgba(120,80,20,.22);position:relative;transition:transform .2s}
+.kmem .bk{font-size:50px}.kmem .fr{display:none;font-size:clamp(24px,4.6vw,38px);line-height:1.1}.kmem .fr.pic{font-size:clamp(54px,10vw,80px)}
+.kmem .op{background:#fff;transform:rotate(-2deg)}.kmem .op .bk{display:none}.kmem .op .fr{display:block}.kmem .ok{background:#d3f9d8;transform:none}
+.ktrain{display:flex;align-items:flex-end;gap:6px;transition:transform 1.5s cubic-bezier(.6,0,.9,.5);max-width:100%}.gogo{transform:translateX(-130vw)}
+.keng{font-size:clamp(58px,11vw,88px);line-height:1}
+.kcar{width:clamp(50px,13vw,86px);height:clamp(52px,13vw,82px);border-radius:16px;background:#fff8e8;border:4px dashed #f0b35a;display:grid;place-items:center;font-size:clamp(32px,8vw,54px);line-height:1;position:relative;margin-bottom:12px;flex:none}
+.kcar:after{content:"";position:absolute;bottom:-16px;left:16%;right:16%;height:13px;background:radial-gradient(circle at 7px,#5d4a3a 6px,transparent 7px) left/14px no-repeat,radial-gradient(circle at 7px,#5d4a3a 6px,transparent 7px) right/14px no-repeat}
+.kcar.on{background:#51cf66;border:4px solid #37b24d;color:#fff}
+.kfeed{position:relative;width:min(36vh,48vw,260px);height:min(38vh,51vw,276px)}
+.kplate{position:absolute;left:50%;top:50%;font-size:72px;line-height:1;pointer-events:none}
+.kplate.eat{animation:eat 1.1s forwards}@keyframes eat{0%{transform:translate(-50%,170%)}45%{transform:translate(-50%,-10%)}100%{transform:translate(-50%,-10%) scale(0)}}
+.kplate.hop{left:86%;top:36%;animation:kj .5s 2}
+.kcards{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}.kcards.col{display:grid;width:min(100%,440px)}
+.kcard{background:#fff;border-radius:22px;padding:12px 24px;min-height:68px;font-size:clamp(25px,4.4vw,36px);line-height:1.15;box-shadow:0 6px 0 rgba(120,80,20,.18);touch-action:none}
+.kcard.no,.kpics .no{opacity:.35;pointer-events:none}.kcard.ok,.kpics .ok{background:#51cf66;color:#fff}
+.kword{display:flex;gap:10px;justify-content:center}.kword button{background:#fff;border-radius:24px;min-width:clamp(62px,14vw,112px);padding:10px 8px;font-size:clamp(44px,10vw,82px);line-height:1.1;box-shadow:0 7px 0 rgba(120,80,20,.18)}
+.kpics{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:560px}.kpics button{width:clamp(104px,22vw,136px);height:clamp(104px,22vw,136px);font-size:clamp(58px,12vw,80px);line-height:1;background:#fff;border-radius:30px;box-shadow:0 7px 0 rgba(120,80,20,.18)}
+.kask{font-size:clamp(23px,3.8vw,32px);line-height:1.4;text-align:center;margin:0;max-width:20em}
+.kcnt{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:620px}.kcnt button{position:relative;font-size:clamp(60px,12vw,88px);line-height:1.1;padding:8px;border-radius:24px}
+.kcnt .on{background:rgba(255,255,255,.75)}.kcnt b{position:absolute;right:-2px;top:-2px;min-width:36px;height:36px;border-radius:50%;background:#e8590c;color:#fff;font-size:22px;font-weight:400;display:none;place-items:center}.kcnt .on b{display:grid}
+.ksent{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}.ksent span{min-width:clamp(92px,24vw,150px);height:68px;padding:0 16px;border-radius:20px;border:4px dashed #f0b35a;background:#fff8e8;display:grid;place-items:center;font-size:clamp(23px,4vw,34px)}.ksent .on{background:#fff;border-style:solid}
+.kbook{background:#fff;border-radius:34px;padding:26px 24px;display:grid;gap:16px;justify-items:center;width:min(100%,620px);box-shadow:0 9px 0 rgba(120,80,20,.16)}
+.kend{margin:auto;display:grid;gap:14px;justify-items:center;text-align:center;max-width:760px}.kend h2{font-size:clamp(34px,6vw,50px);font-weight:400}.kfin{width:min(170px,20vh);height:min(182px,21.5vh)}.kcoin{font-size:30px;margin:0;display:flex;gap:8px;align-items:center}
+.knew{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.kwc{width:112px;background:#fff;border-radius:22px;border:4px solid #ffd166;padding:10px 4px;display:grid;justify-items:center;gap:4px;box-shadow:0 5px 0 rgba(120,80,20,.14);animation:starpop .5s backwards}
+.kwc span{font-size:50px;line-height:1.1}.kwc b{font-size:22px;font-weight:400;line-height:1.1}.kwc.no{opacity:.5;border-style:dashed;box-shadow:none;animation:none}
+.khero{display:flex;align-items:center;gap:18px;justify-content:center}.khero #kbm{width:clamp(110px,20vw,176px);height:clamp(118px,21.5vw,188px);flex:none}.khero>div{display:grid;gap:16px;justify-items:start}
+.kstart{font-size:clamp(22px,3.6vw,30px);min-height:66px;background:#e8590c}
+.kmenu{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.kmenu button{background:var(--card);border-radius:24px;padding:12px 8px;display:grid;justify-items:center;gap:2px;box-shadow:0 6px 0 rgba(120,80,20,.13)}
+.kmenu i{font-style:normal;font-size:42px;line-height:1.1}.kmenu b{font-size:23px;font-weight:400}.kmenu span{color:var(--mute);font-size:16px}
+.kisl{border-radius:32px;background:linear-gradient(170deg,var(--b),var(--a));padding:16px 18px 20px;box-shadow:0 7px 0 rgba(120,80,20,.16);display:grid;gap:10px}
+.kisl h3{font-size:28px;font-weight:400;background:rgba(255,255,255,.88);border-radius:999px;padding:6px 18px;justify-self:start}
+.kdeco{display:flex;flex-wrap:wrap;gap:4px;min-height:6px}.kdeco button{font-size:32px;line-height:1.2;min-width:44px;min-height:44px}
+.kisl .knew{justify-content:flex-start}
+.knodes{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.knode{width:128px;background:var(--card);border-radius:28px;padding:12px 6px 10px;display:grid;justify-items:center;gap:5px;box-shadow:0 7px 0 rgba(0,0,0,.18)}
+.knode:nth-child(even){transform:translateY(12px)}.knodes{padding-bottom:12px}
+.knode .kn{width:46px;height:46px;border-radius:50%;background:var(--a);color:#fff;display:grid;place-items:center;font-size:24px}
+.knode b{font-size:21px;font-weight:400;line-height:1.15;min-height:1.15em;text-align:center}.knode .kz{line-height:1}.knode .kz .i{width:22px;height:22px}
+.knode.lk{opacity:.62}.knode.cur{box-shadow:0 0 0 6px #fff,0 9px 0 6px rgba(0,0,0,.16)}.knode.cur .kn{animation:kj 1s ease-out infinite}
+.kabc{display:flex;flex-wrap:wrap;gap:12px;margin-top:12px}
+@media(max-width:480px){.knode{width:104px}.knode b{font-size:18px}.ktile{min-width:62px;height:64px;font-size:36px}.kbub{padding:12px 16px}.khole{height:17vh}}
+body[data-sky=hangul] .bar h2,body[data-sky=hangul] .qtitle{color:#3d2a1c;text-shadow:none}
+body[data-sky=hangul] .tbar{background:#fff}body[data-sky=hangul] .tbar span{color:#3d2a1c;text-shadow:none}
+body[data-sky=hangul] .dots i:not([class]){background:#ecd9b4}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="english.css">
+<link rel="stylesheet" href="quests.css">
 </head>
 <body>
 <script>
@@ -349,6 +477,7 @@ const fmtS=v=>v<0?'−'+fmt(-v):fmt(v);
 const pad2=n=>String(n).padStart(2,'0');
 const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+pad2(s%60)};
 const yr=y=>y?'Year '+y:'Reception',yrT=(t,y)=>t==='kor'?(y?y+'학년':'유치원'):yr(y);
+const kT=x=>{const m=Math.floor(x/60),q=x%60;return(m?m+'분':'')+(m&&q?' ':'')+(q||!m?q+'초':'')};
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const OPS={'+':(a,b)=>a+b,'−':(a,b)=>a-b,'×':(a,b)=>a*b,'÷':(a,b)=>a/b};
 const OPT={'+':'add','−':'sub','×':'mul','÷':'div'};
@@ -738,7 +867,7 @@ geo:{n:'Space & measuring',s:'📐',hex:'#1f7a8c',L:[
  ['Coordinates below zero',6,20,()=>{let x,y;do{x=R(-6,6);y=R(-6,6)}while(Math.abs(x)===Math.abs(y)||!x||!y||(x>0&&y>0));const f=(a,b)=>`(${fmtS(a)}, ${fmtS(b)})`;return C({p:grid(6,true,[x,y])+story('Where is the star?'),...mc(f(x,y),[f(y,x),f(-x,y),f(x,-y)]),fact:`The star is at ${f(x,y)}`,why:'The first number is left or right, and the second is up or down. Left and down are negative.',h:'<p>Start at 0. Go left or right first, then up or down. Left and down are negative.</p>',w:`<p>${Math.abs(x)} ${x<0?'left':'right'}, then ${Math.abs(y)} ${y<0?'down':'up'}: ${f(x,y)}</p>`})}],
  ['Circles',6,12,()=>{const r_=R(2,30),d=Math.random()<.5;return C({p:`<svg class="shp" viewBox="0 0 160 160"><circle cx="80" cy="80" r="70" fill="var(--tc)" fill-opacity=".25" stroke="var(--ink)" stroke-width="3"/><line x1="${d?80:10}" y1="80" x2="150" y2="80" stroke="#ff5d73" stroke-width="4"/><circle cx="80" cy="80" r="4" fill="var(--ink)"/><text x="${d?115:80}" y="70" text-anchor="middle" font-size="18" font-weight="700" fill="var(--ink)">${d?r_:2*r_} cm</text></svg>`+story(d?`The radius is ${r_} cm. What is the diameter?`:`The diameter is ${2*r_} cm. What is the radius?`),l:['□','cm'],ans:d?2*r_:r_,fact:d?`2 × ${r_} = ${2*r_} cm`:`${2*r_} ÷ 2 = ${r_} cm`,why:'The diameter goes right across the circle through the middle. The radius goes only halfway, so it is half as long.',h:'<p>The radius goes from the middle to the edge. The diameter goes all the way across.</p>',w:`<div class="ln">${d?`${r_} × 2 = ${2*r_}`:`${2*r_} ÷ 2 = ${r_}`}</div>`})}]]}
 });
-/* ---------- Korean mountain: everything the child sees or hears here is in Korean ---------- */
+/* ---------- Korean quiz mountain: everything the child sees or hears here is in Korean, in the warm 반말 children's apps use ---------- */
 const KO=t=>[t,'ko-KR'],EN=t=>[t,'en-GB'],isKo=t=>t==='kor';
 const hasKo=()=>{if(gvOn()&&GV.keys)return true;try{return speechSynthesis.getVoices().some(v=>/^ko/i.test(v.lang))}catch(e){return false}};
 const sayk=k=>`<button class="sayk" data-ko="${k}" aria-label="소리 듣기">${I.spk}</button>`;
@@ -746,7 +875,7 @@ const kc=k=>`<span lang="ko">${k}</span>`;
 const kst=t=>`<p class="story" lang="ko">${t}</p>`,kp=t=>`<p lang="ko">${t}</p>`,kwd=t=>`<p class="kw" lang="ko">${t}</p>`;
 /* a row of words that can each be tapped and heard: the clue for children who can't read Hangul yet */
 const hear=ws=>`<div class="hear" lang="ko">${ws.map(w=>`<span>${w}${sayk(w)}</span>`).join('')}</div>`;
-const HEAR='<p lang="ko">낱말을 하나씩 눌러서 들어 보세요.</p>';
+const HEAR='<p lang="ko">하나씩 눌러서 들어 봐!</p>';
 const NAT=['','하나','둘','셋','넷','다섯','여섯','일곱','여덟','아홉','열'];
 const CNT=['','한','두','세','네','다섯','여섯','일곱','여덟','아홉','열','열한','열두'];
 const SIN=['','일','이','삼','사','오','육','칠','팔','구'];
@@ -755,52 +884,52 @@ const syl=(l,v,t=0)=>String.fromCharCode(0xAC00+(l*21+v)*28+t);
 const jamo=ch=>{const c=ch.charCodeAt(0)-0xAC00;return[Math.floor(c/588),Math.floor(c/28)%21,c%28]};
 const topicP=w=>w+(jamo(w.slice(-1))[2]?'은':'는');
 const CONS=[['ㄱ',0,'기역'],['ㄴ',2,'니은'],['ㄷ',3,'디귿'],['ㄹ',5,'리을'],['ㅁ',6,'미음'],['ㅂ',7,'비읍'],['ㅅ',9,'시옷'],['ㅇ',11,'이응'],['ㅈ',12,'지읒'],['ㅊ',14,'치읓'],['ㅋ',15,'키읔'],['ㅌ',16,'티읕'],['ㅍ',17,'피읖'],['ㅎ',18,'히읗']];
-const VOW=[['ㅏ',0,'긴 줄 오른쪽에 짧은 줄이 하나 있어요.'],['ㅓ',4,'긴 줄 왼쪽에 짧은 줄이 하나 있어요.'],['ㅗ',8,'긴 줄 위에 짧은 줄이 하나 있어요.'],['ㅜ',13,'긴 줄 아래에 짧은 줄이 하나 있어요.'],['ㅡ',18,'옆으로 누운 긴 줄 하나예요.'],['ㅣ',20,'똑바로 선 긴 줄 하나예요.'],['ㅑ',2,'긴 줄 오른쪽에 짧은 줄이 두 개 있어요.'],['ㅕ',6,'긴 줄 왼쪽에 짧은 줄이 두 개 있어요.'],['ㅛ',12,'긴 줄 위에 짧은 줄이 두 개 있어요.'],['ㅠ',17,'긴 줄 아래에 짧은 줄이 두 개 있어요.']];
+const VOW=[['ㅏ',0,'긴 줄 오른쪽에 짧은 줄이 하나 있어.'],['ㅓ',4,'긴 줄 왼쪽에 짧은 줄이 하나 있어.'],['ㅗ',8,'긴 줄 위에 짧은 줄이 하나 있어.'],['ㅜ',13,'긴 줄 아래에 짧은 줄이 하나 있어.'],['ㅡ',18,'옆으로 누운 긴 줄 하나야.'],['ㅣ',20,'똑바로 선 긴 줄 하나야.'],['ㅑ',2,'긴 줄 오른쪽에 짧은 줄이 두 개 있어.'],['ㅕ',6,'긴 줄 왼쪽에 짧은 줄이 두 개 있어.'],['ㅛ',12,'긴 줄 위에 짧은 줄이 두 개 있어.'],['ㅠ',17,'긴 줄 아래에 짧은 줄이 두 개 있어.']];
 const ANIM=[['고양이','🐱'],['강아지','🐶'],['토끼','🐰'],['곰','🐻'],['사자','🦁'],['호랑이','🐯'],['원숭이','🐵'],['돼지','🐷'],['소','🐮'],['말','🐴'],['새','🐦'],['물고기','🐟'],['오리','🦆'],['코끼리','🐘'],['개구리','🐸']];
 const THING=[['사과','🍎'],['바나나','🍌'],['포도','🍇'],['딸기','🍓'],['우유','🥛'],['빵','🍞'],['밥','🍚'],['나무','🌳'],['꽃','🌸'],['집','🏠'],['책','📚'],['차','🚗'],['기차','🚂'],['버스','🚌'],['해','🌞'],['달','🌛'],['별','⭐'],['공','⚽'],['모자','🧢'],['신발','👟']];
 /* only things Korean really counts with 개 (books, cars and trees have counters of their own) */
 const GAE=THING.filter(x=>['사과','바나나','딸기','별','공','모자'].includes(x[0]));
 const COLS=[['빨간색','#e03131'],['파란색','#1c7ed6'],['노란색','#fcc419'],['초록색','#2f9e44'],['분홍색','#f783ac'],['주황색','#fd7e14'],['보라색','#7048e8'],['검은색','#212529'],['하얀색','#ffffff']];
 const PEOPLE=[['엄마','👩'],['아빠','👨'],['할머니','👵'],['할아버지','👴'],['아기','👶'],['친구','👫']];
-const SAYS=[['안녕하세요','👋','선생님을 만났어요. 뭐라고 인사할까요?'],['감사합니다','🎁','선물을 받았어요. 뭐라고 말할까요?'],['미안해요','😢','친구의 발을 밟았어요. 뭐라고 말할까요?'],['사랑해요','❤️','엄마를 꼭 안아 줘요. 뭐라고 말할까요?'],['잘 자요','😴','이제 잠을 잘 시간이에요. 뭐라고 인사할까요?'],['네','⭕','맞을 때는 뭐라고 대답할까요?'],['아니요','❌','틀릴 때는 뭐라고 대답할까요?'],['안녕히 가세요','🚪','손님이 집에 돌아가요. 뭐라고 인사할까요?']];
+const SAYS=[['안녕하세요','👋','선생님을 만났어. 뭐라고 할까?'],['감사합니다','🎁','선물을 받았어. 뭐라고 할까?'],['미안해','🦶','친구 발을 밟았어. 뭐라고 할까?'],['사랑해요','❤️','엄마가 정말 정말 좋아! 뭐라고 할까?'],['안녕히 주무세요','😴','할머니가 이제 주무신대. 뭐라고 할까?'],['네','⭕','밥을 다 먹었어. “밥 먹었니?” 하면 뭐라고 할까?'],['아니요','❌','밥을 아직 안 먹었어. “밥 먹었니?” 하면 뭐라고 할까?'],['안녕히 가세요','🚪','손님이 집에 가셔. 뭐라고 할까?']];
 const DAYS=['월요일','화요일','수요일','목요일','금요일','토요일','일요일'];
 const BAT=[['밥','🍚'],['곰','🐻'],['집','🏠'],['책','📚'],['꽃','🌸'],['달','🌛'],['별','⭐'],['공','⚽'],['물','💧'],['빵','🍞'],['산','🗻'],['눈','❄️'],['문','🚪'],['손','✋']];
 const HN={native:kp('1 하나 · 2 둘 · 3 셋 · 4 넷 · 5 다섯')+kp('6 여섯 · 7 일곱 · 8 여덟 · 9 아홉 · 10 열'),sino:kp('1 일 · 2 이 · 3 삼 · 4 사 · 5 오')+kp('6 육 · 7 칠 · 8 팔 · 9 구 · 10 십')};
-HN.big=HN.sino+kp('20은 이십, 3은 삼이에요. 그래서 23은 이십삼이에요.');
+HN.big=HN.sino+kp('20은 이십, 3은 삼! 그래서 23은 이십삼이야.');
 const four=l=>shuf(l).slice(0,4);
-function vocabQ(list,ask='이것은 무엇일까요?'){const L4=four(list),r1=L4[0],ch=shuf(L4);return C({p:`<div class="jl">${r1[1]}</div>`+kst(ask),ch:ch.map(x=>kc(x[0])),ans:ch.indexOf(r1),fact:`${r1[1]} ${r1[0]}`,say:[KO(ask)],ko:r1[0],h:HEAR+hear(ch.map(x=>x[0])),w:kwd(`${r1[1]} ${r1[0]}${sayk(r1[0])}`)})}
-function pictureQ(list){const L4=four(list),r1=L4[0],ch=shuf(L4);return C({p:kwd(r1[0]+sayk(r1[0]))+kst('알맞은 그림을 고르세요.'),ch:ch.map(x=>x[1]),emo:1,ans:ch.indexOf(r1),fact:`${r1[0]} ${r1[1]}`,say:[KO('알맞은 그림을 고르세요.'),KO(r1[0])],ko:r1[0],h:kp('스피커를 눌러서 다시 들어 보세요.')+hear([r1[0]]),w:kwd(`${r1[0]} ${r1[1]}`)})}
-function sayingQ(){const L4=four(SAYS),r1=L4[0],ch=shuf(L4);return C({p:`<div class="jl">${r1[1]}</div>`+kst(r1[2]),ch:ch.map(x=>kc(x[0])),ans:ch.indexOf(r1),fact:`${r1[1]} ${r1[0]}`,say:[KO(r1[2])],ko:r1[0],h:kp('말을 하나씩 눌러서 들어 보세요.')+hear(ch.map(x=>x[0])),w:kst(r1[2])+kwd(r1[0]+sayk(r1[0]))})}
-function vowelQ(list){const L4=four(list),r1=L4[0],ch=shuf(L4),s=syl(11,r1[1]),ask='잘 듣고 알맞은 모음을 고르세요.';return C({p:`<button class="bigspk" data-ko="${s}" aria-label="소리 듣기">${I.spk}</button>`+kst(ask)+(hasKo()?'':kwd(s)),ch:ch.map(x=>`<span class="jl" lang="ko">${x[0]}</span>`),listen:1,ans:ch.indexOf(r1),fact:`${s} → ${r1[0]}`,say:[KO(ask),KO(s)],ko:s,h:kp(r1[2]),w:kwd(`${r1[0]} → ${s}${sayk(s)}`)+kp(r1[2])})}
+function vocabQ(list,ask='이건 뭘까?'){const L4=four(list),r1=L4[0],ch=shuf(L4);return C({p:`<div class="jl">${r1[1]}</div>`+kst(ask),ch:ch.map(x=>kc(x[0])),ans:ch.indexOf(r1),fact:`${r1[1]} ${r1[0]}`,say:[KO(ask)],ko:r1[0],h:HEAR+hear(ch.map(x=>x[0])),w:kwd(`${r1[1]} ${r1[0]}${sayk(r1[0])}`)})}
+function pictureQ(list){const L4=four(list),r1=L4[0],ch=shuf(L4),ask='어떤 그림일까?';return C({p:kwd(r1[0]+sayk(r1[0]))+kst(ask),ch:ch.map(x=>x[1]),emo:1,ans:ch.indexOf(r1),fact:`${r1[0]} ${r1[1]}`,say:[KO(r1[0]),KO(ask)],ko:r1[0],h:kp('소리 버튼을 눌러서 다시 들어 봐!')+hear([r1[0]]),w:kwd(`${r1[0]} ${r1[1]}`)})}
+function sayingQ(){const L4=four(SAYS),r1=L4[0],ch=shuf(L4);return C({p:`<div class="jl">${r1[1]}</div>`+kst(r1[2]),ch:ch.map(x=>kc(x[0])),ans:ch.indexOf(r1),fact:`${r1[1]} ${r1[0]}`,say:[KO(r1[2])],ko:r1[0],h:HEAR+hear(ch.map(x=>x[0])),w:kst(r1[2])+kwd(r1[0]+sayk(r1[0]))})}
+function vowelQ(list){const L4=four(list),r1=L4[0],ch=shuf(L4),s=syl(11,r1[1]),ask='잘 듣고 찾아봐!';return C({p:`<button class="bigspk" data-ko="${s}" aria-label="소리 듣기">${I.spk}</button>`+kst(ask)+(hasKo()?'':kwd(s)),ch:ch.map(x=>`<span class="jl" lang="ko">${x[0]}</span>`),listen:1,ans:ch.indexOf(r1),fact:`${s} → ${r1[0]}`,say:[KO(ask),KO(s)],ko:s,h:kp(r1[2]),w:kwd(`${r1[0]} → ${s}${sayk(s)}`)+kp(r1[2])})}
 function numQ(n,cands,f,sys){const o=shuf([...new Set(cands)].filter(x=>x!==n&&x>0)).slice(0,3),ch=shuf([n,...o]),k=f(n);
- return Math.random()<.5?C({p:`<div class="jl">${n}</div>`+kst('이 수는 어떻게 읽을까요?'),ch:ch.map(x=>kc(f(x))),ans:ch.indexOf(n),fact:`${n} = ${k}`,say:[KO('이 수는 어떻게 읽을까요?')],ko:k,h:HN[sys],w:kwd(`${n} = ${k}${sayk(k)}`)})
- :C({p:kwd(k+sayk(k))+kst('어떤 수일까요?'),ans:n,fact:`${k} = ${n}`,say:[KO('어떤 수일까요?'),KO(k)],ko:k,h:HN[sys],w:kwd(`${k} = ${n}`)})}
+ return Math.random()<.5?C({p:`<div class="jl">${n}</div>`+kst('어떻게 읽을까?'),ch:ch.map(x=>kc(f(x))),ans:ch.indexOf(n),fact:`${n} = ${k}`,say:[KO('어떻게 읽을까?')],ko:k,h:HN[sys],w:kwd(`${n} = ${k}${sayk(k)}`)})
+ :C({p:kwd(k+sayk(k))+kst('숫자로 써 볼까?'),ans:n,fact:`${k} = ${n}`,say:[KO(k),KO('숫자로 써 볼까?')],ko:k,h:HN[sys],w:kwd(`${k} = ${n}`)})}
 const to10=Array.from({length:10},(_,i)=>i+1);
 TOP.kor={n:'한국어',en:'Korean',s:'한',hex:'#0b7285',L:[
- ['하나부터 다섯까지',0,12,()=>{const n=R(1,5),e=pick(OBJ),o=shuf([1,2,3,4,5].filter(x=>x!==n)).slice(0,3),ch=shuf([n,...o]),ask='수를 세어 보세요. 몇일까요?';return C({p:pics(n,e)+kst(ask),ch:ch.map(x=>kc(NAT[x])),ans:ch.indexOf(n),fact:`${n} = ${NAT[n]}`,say:[KO(ask)],ko:NAT[n],h:kp('하나씩 짚으면서 세어 보세요.')+hear(NAT.slice(1,6)),w:countW(n,e)+kwd(`${n} = ${NAT[n]}${sayk(NAT[n])}`)})}],
- ['색깔',0,12,()=>{const L4=four(COLS),r1=L4[0],ch=shuf(L4),blob=`<div class="blob" style="background:${r1[1]}"></div>`;return C({p:blob+kst('무슨 색일까요?'),ch:ch.map(x=>kc(x[0])),ans:ch.indexOf(r1),fact:`🎨 ${r1[0]}`,say:[KO('무슨 색일까요?')],ko:r1[0],h:HEAR+hear(ch.map(x=>x[0])),w:blob+kwd(r1[0]+sayk(r1[0]))})}],
- ['동물',0,12,()=>vocabQ(ANIM,'이 동물은 무엇일까요?')],
- ['듣고 찾기',0,12,()=>{const L4=four([...ANIM,...THING]),r1=L4[0],ch=shuf(L4),ask='잘 듣고 알맞은 그림을 고르세요.';return C({p:`<button class="bigspk" data-ko="${r1[0]}" aria-label="소리 듣기">${I.spk}</button>`+kst(ask)+(hasKo()?'':kwd(r1[0])),ch:ch.map(x=>x[1]),emo:1,listen:1,ans:ch.indexOf(r1),fact:`${r1[0]} ${r1[1]}`,say:[KO(ask),KO(r1[0])],ko:r1[0],h:kp('큰 스피커를 눌러서 다시 들어 보세요.'),w:kwd(`${r1[1]} ${r1[0]}${sayk(r1[0])}`)})}],
+ ['하나부터 다섯까지',0,12,()=>{const n=R(1,5),e=pick(['🍎','⭐','🎈','🍓','🍪','⚽','🍌','🧁']),o=shuf([1,2,3,4,5].filter(x=>x!==n)).slice(0,3),ch=shuf([n,...o]),ask='몇 개일까? 세어 봐!';return C({p:pics(n,e)+kst(ask),ch:ch.map(x=>kc(NAT[x])),ans:ch.indexOf(n),fact:`${n} = ${NAT[n]}`,say:[KO(ask)],ko:NAT[n],h:kp('손가락으로 하나씩 짚어 봐!')+hear(NAT.slice(1,6)),w:countW(n,e)+kwd(`${n} = ${NAT[n]}${sayk(NAT[n])}`)})}],
+ ['색깔',0,12,()=>{const L4=four(COLS),r1=L4[0],ch=shuf(L4),blob=`<div class="blob" style="background:${r1[1]}"></div>`;return C({p:blob+kst('무슨 색일까?'),ch:ch.map(x=>kc(x[0])),ans:ch.indexOf(r1),fact:`🎨 ${r1[0]}`,say:[KO('무슨 색일까?')],ko:r1[0],h:HEAR+hear(ch.map(x=>x[0])),w:blob+kwd(r1[0]+sayk(r1[0]))})}],
+ ['동물',0,12,()=>vocabQ(ANIM,'누굴까?')],
+ ['듣고 찾기',0,12,()=>{const L4=four([...ANIM,...THING]),r1=L4[0],ch=shuf(L4),ask='잘 듣고 찾아봐!';return C({p:`<button class="bigspk" data-ko="${r1[0]}" aria-label="소리 듣기">${I.spk}</button>`+kst(ask)+(hasKo()?'':kwd(r1[0])),ch:ch.map(x=>x[1]),emo:1,listen:1,ans:ch.indexOf(r1),fact:`${r1[0]} ${r1[1]}`,say:[KO(ask),KO(r1[0])],ko:r1[0],h:kp('소리 버튼을 눌러서 다시 들어 봐!'),w:kwd(`${r1[1]} ${r1[0]}${sayk(r1[0])}`)})}],
  ['모음 ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ',0,12,()=>vowelQ(VOW.slice(0,6))],
  ['하나부터 열까지',1,12,()=>numQ(R(1,10),to10,x=>NAT[x],'native')],
- ['자음 ㄱ ㄴ ㄷ',1,12,()=>{const L4=four(CONS),r1=L4[0],ch=shuf(L4),v=pick(VOW.slice(0,6)),s=syl(r1[1],v[1]),ask='이 글자는 어떤 자음으로 시작할까요?';return C({p:kwd(s+sayk(s))+kst(ask),ch:ch.map(x=>`<span class="jl" lang="ko">${x[0]}</span>`),ans:ch.indexOf(r1),fact:`${s} = ${r1[0]} + ${v[0]}`,say:[KO(ask),KO(s)],ko:s,h:kp('글자는 자음으로 시작해요. 손가락으로 모음을 가려 보세요.'),w:kwd(`${r1[0]} + ${v[0]} = ${s}${sayk(s)}`)+kp(`${r1[0]}의 이름은 “${r1[2]}”이에요.`+(r1[0]==='ㅇ'?' 글자 앞에 오면 소리가 나지 않아요.':''))})}],
- ['글자 만들기 가 나 다',1,12,()=>{const c=pick(CONS),v=pick(VOW.slice(0,6)),s=syl(c[1],v[1]),wr=shuf([...VOW.slice(0,6).filter(x=>x!==v).map(x=>syl(c[1],x[1])),...CONS.filter(x=>x!==c).map(x=>syl(x[1],v[1]))]).slice(0,3),ch=shuf([s,...wr]);return C({p:kst('자음과 모음을 합쳐 보세요.'),l:[kc(c[0]),'+',kc(v[0]),'=','□'],ch:ch.map(x=>`<span class="jl" lang="ko">${x}</span>`),ans:ch.indexOf(s),fact:`${c[0]} + ${v[0]} = ${s}`,say:[KO('자음과 모음을 합쳐 보세요.')],ko:s,h:kp(`${c[0]} 모양과 ${v[0]} 모양이 모두 있는 글자를 찾아보세요.`)+hear(ch),w:kwd(`${c[0]} + ${v[0]} = ${s}${sayk(s)}`)})}],
+ ['자음 ㄱ ㄴ ㄷ',1,12,()=>{const L4=four(CONS),r1=L4[0],ch=shuf(L4),v=pick(VOW.slice(0,6)),s=syl(r1[1],v[1]),ask='어떤 글자로 시작할까?';return C({p:kwd(s+sayk(s))+kst(ask),ch:ch.map(x=>`<span class="jl" lang="ko">${x[0]}</span>`),ans:ch.indexOf(r1),fact:`${s} = ${r1[0]} + ${v[0]}`,say:[KO(s),KO(ask)],ko:s,h:kp('손가락으로 모음을 살짝 가려 봐!'),w:kwd(`${r1[0]} + ${v[0]} = ${s}${sayk(s)}`)+kp(`${r1[0]}의 이름은 “${r1[2]}”이야.`+(r1[0]==='ㅇ'?' 앞에 오면 소리가 안 나!':''))})}],
+ ['글자 만들기 가 나 다',1,12,()=>{const c=pick(CONS),v=pick(VOW.slice(0,6)),s=syl(c[1],v[1]),wr=shuf([...VOW.slice(0,6).filter(x=>x!==v).map(x=>syl(c[1],x[1])),...CONS.filter(x=>x!==c).map(x=>syl(x[1],v[1]))]).slice(0,3),ch=shuf([s,...wr]),ask='둘이 만나면 무슨 글자가 될까?';return C({p:kst(ask),l:[kc(c[0]),'+',kc(v[0]),'=','□'],ch:ch.map(x=>`<span class="jl" lang="ko">${x}</span>`),ans:ch.indexOf(s),fact:`${c[0]} + ${v[0]} = ${s}`,say:[KO(ask)],ko:s,h:kp(`${c[0]}도 있고 ${v[0]}도 있는 글자를 찾아봐!`)+hear(ch),w:kwd(`${c[0]} + ${v[0]} = ${s}${sayk(s)}`)})}],
  ['음식과 물건',1,12,()=>vocabQ(THING)],
- ['가족과 인사',1,12,()=>{const k=Math.random();return k<.25?vocabQ(PEOPLE,'누구일까요?'):k<.65?sayingQ():k<.85?pictureQ(PEOPLE):pictureQ(SAYS.slice(1,7))}],
- ['낱말 읽기',2,15,()=>{const L4=four([...ANIM,...THING]),r1=L4[0],ch=shuf(L4),ask='낱말을 읽고 알맞은 그림을 고르세요.';return C({p:kwd(r1[0])+kst(ask),ch:ch.map(x=>x[1]),emo:1,ans:ch.indexOf(r1),fact:`${r1[0]} ${r1[1]}`,say:[KO(ask)],ko:r1[0],h:kp('한 글자씩 천천히 읽어 보세요.')+kwd([...r1[0]].join(' · ')),w:kwd(`${r1[1]} ${r1[0]}${sayk(r1[0])}`)})}],
+ ['가족과 인사',1,12,()=>{const k=Math.random();return k<.25?vocabQ(PEOPLE,'누굴까?'):k<.65?sayingQ():k<.85?pictureQ(PEOPLE):pictureQ(SAYS.slice(1,5))}],
+ ['낱말 읽기',2,15,()=>{const L4=four([...ANIM,...THING]),r1=L4[0],ch=shuf(L4),ask='혼자 읽고 찾아봐!';return C({p:kwd(r1[0])+kst(ask),ch:ch.map(x=>x[1]),emo:1,ans:ch.indexOf(r1),fact:`${r1[0]} ${r1[1]}`,say:[KO(ask)],ko:r1[0],h:kp('한 글자씩 천천히 읽어 봐!')+kwd([...r1[0]].join(' · ')),w:kwd(`${r1[1]} ${r1[0]}${sayk(r1[0])}`)})}],
  ['모음 ㅑ ㅕ ㅛ ㅠ',2,12,()=>vowelQ(Math.random()<.6?VOW.slice(6):VOW)],
  ['숫자 일, 이, 삼',2,12,()=>numQ(R(1,10),to10,sino,'sino')],
  ['요일',2,15,()=>{const i=R(0,6),m=R(0,2),nx=DAYS[(i+1)%7],pv=DAYS[(i+6)%7],d=DAYS[i],a=m===0?nx:m===1?pv:d,show=m===2?[pv,nx]:[d],ch=shuf([a,...shuf(DAYS.filter(x=>x!==a&&!show.includes(x))).slice(0,3)]),
-  ask=m===0?`${d} 다음 날은 무슨 요일일까요?`:m===1?`${d} 전날은 무슨 요일일까요?`:'가운데에 들어갈 요일은 무엇일까요?',line=m===0?`${d} → ${a}`:m===1?`${a} → ${d}`:`${pv} → ${d} → ${nx}`;
-  return C({p:(m===2?`<p class="kw days" lang="ko">${pv} → ? → ${nx}</p>`:'')+kst(ask),ch:ch.map(kc),ans:ch.indexOf(a),fact:line,say:[KO(ask)],ko:a,h:kp('월 · 화 · 수 · 목 · 금 · 토 · 일')+kp('차례대로 말해 보세요.'),w:`<p class="kw days" lang="ko">${line}</p>`+hear([a])})}],
- ['개와 마리로 세기',2,15,()=>{const n=R(1,10),an=Math.random()<.5,it=pick(an?ANIM:GAE),u=an?'마리':'개',ok=CNT[n]+' '+u,wr=[...new Set([NAT[n],sino(n),CNT[n%10+1],CNT[n>1?n-1:3],CNT[n>2?n-2:4]].map(x=>x+' '+u))].filter(x=>x!==ok).slice(0,3),ch=shuf([ok,...wr]),ask=`모두 몇 ${u}일까요?`;
-  return C({p:pics(n,it[1])+kst(ask),l:[kc(it[0]),'□'],ch:ch.map(kc),ans:ch.indexOf(ok),fact:`${it[0]} ${ok}`,say:[KO(ask)],ko:`${it[0]} ${ok}`,h:kp('하나씩 세어 보세요.')+kp(`하나는 “한 ${u}”, 둘은 “두 ${u}”, 셋은 “세 ${u}”, 넷은 “네 ${u}”라고 말해요.`),w:countW(n,it[1])+kwd(`${it[0]} ${ok}${sayk(it[0]+' '+ok)}`)})}],
+  ask=m===0?`${d} 다음 날은 무슨 요일?`:m===1?`${d} 전날은 무슨 요일?`:'가운데는 무슨 요일일까?',line=m===0?`${d} → ${a}`:m===1?`${a} → ${d}`:`${pv} → ${d} → ${nx}`;
+  return C({p:(m===2?`<p class="kw days" lang="ko">${pv} → ? → ${nx}</p>`:'')+kst(ask),ch:ch.map(kc),ans:ch.indexOf(a),fact:line,say:[KO(ask)],ko:a,h:kp('월 · 화 · 수 · 목 · 금 · 토 · 일')+kp('월요일부터 차례대로 말해 봐!'),w:`<p class="kw days" lang="ko">${line}</p>`+hear([a])})}],
+ ['몇 개? 몇 마리?',2,15,()=>{const n=R(1,10),an=Math.random()<.5,it=pick(an?ANIM:GAE),u=an?'마리':'개',ok=CNT[n]+' '+u,wr=[...new Set([NAT[n],sino(n),CNT[n%10+1],CNT[n>1?n-1:3],CNT[n>2?n-2:4]].map(x=>x+' '+u))].filter(x=>x!==ok).slice(0,3),ch=shuf([ok,...wr]),ask=`모두 몇 ${u}일까?`;
+  return C({p:pics(n,it[1])+kst(ask),l:[kc(it[0]),'□'],ch:ch.map(kc),ans:ch.indexOf(ok),fact:`${it[0]} ${ok}`,say:[KO(ask)],ko:`${it[0]} ${ok}`,h:kp('하나씩 짚으면서 세어 봐!')+kp(`한 ${u}, 두 ${u}, 세 ${u}, 네 ${u}, 다섯 ${u}…`),w:countW(n,it[1])+kwd(`${it[0]} ${ok}${sayk(it[0]+' '+ok)}`)})}],
  ['큰 수 읽기',3,15,()=>{const n=R(11,99);return numQ(n,[n+1,n-1,n+2,n-2,n+10,n-10,n+20,(n%10)*10+Math.floor(n/10)].filter(x=>x>10&&x<100),sino,'big')}],
- ['한국어로 계산하기',3,20,()=>{const op=pick(['더하기','빼기','곱하기']),sym={'더하기':'+','빼기':'−','곱하기':'×'}[op];let a,b,c;if(op==='더하기'){a=R(1,20);b=R(1,20);c=a+b}else if(op==='빼기'){a=R(5,30);b=R(1,a-1);c=a-b}else{a=R(2,10);b=R(2,5);c=a*b}const t=`${sino(a)} ${op} ${topicP(sino(b))}?`;
-  return C({p:kwd(t+sayk(t)),ans:c,fact:`${a} ${sym} ${b} = ${c}`,say:[KO(t)],ko:sino(c),h:kp('더하기는 +, 빼기는 −, 곱하기는 ×예요.')+kp(`${sino(a)} = ${a} · ${sino(b)} = ${b}`),w:kwd(`${sino(a)} ${op} ${sino(b)}`)+`<div class="ln">${a} ${sym} ${b} = ${c}</div>`+kwd(sino(c)+sayk(sino(c)))})}],
- ['시계 보기',3,15,()=>{const h=R(1,12),m=pick([0,30]),hf=x=>CNT[x]+' 시'+(m?' 반':''),right=hf(h),wr=[...new Set([hf(h%12+1),hf(h===1?12:h-1),sino(h)+' 시'+(m?' 반':''),CNT[h]+' 시'+(m?'':' 반')])].filter(x=>x!==right).slice(0,3),ch=shuf([right,...wr]);
-  return C({p:clock(h,m)+kst('몇 시일까요?'),ch:ch.map(kc),ans:ch.indexOf(right),fact:`${h}:${pad2(m)} = ${right}`,say:[KO('몇 시일까요?')],ko:right,h:kp('짧은바늘은 “시”를 가리켜요. 긴바늘이 6에 있으면 “반”이라고 말해요.'),w:clock(h,m)+kwd(right+sayk(right))})}],
- ['받침 있는 낱말',3,15,()=>{const[k,e]=pick(BAT),[l,v,t]=jamo(k),wr=shuf([0,1,4,8,16,17,21].filter(x=>x!==t).map(x=>syl(l,v,x))).slice(0,3),ch=shuf([k,...wr]),ask='잘 듣고 알맞은 글자를 고르세요.';return C({p:`<div class="jl">${e}${sayk(k)}</div>`+kst(ask),ch:ch.map(x=>`<span class="jl" lang="ko">${x}</span>`),ans:ch.indexOf(k),fact:`${e} ${k}`,say:[KO(ask),KO(k)],ko:k,h:kp('글자 아래에 있는 받침은 마지막에 나는 소리예요. 끝소리를 잘 들어 보세요.'),w:kwd(`${e} ${k}${sayk(k)}`)})}]]};
+ ['말로 하는 계산',3,20,()=>{const op=pick(['더하기','빼기','곱하기']),sym={'더하기':'+','빼기':'−','곱하기':'×'}[op];let a,b,c;if(op==='더하기'){a=R(1,20);b=R(1,20);c=a+b}else if(op==='빼기'){a=R(5,30);b=R(1,a-1);c=a-b}else{a=R(2,10);b=R(2,5);c=a*b}const t=`${sino(a)} ${op} ${topicP(sino(b))}?`;
+  return C({p:kwd(t+sayk(t)),ans:c,fact:`${a} ${sym} ${b} = ${c}`,say:[KO(t)],ko:sino(c),h:kp('더하기는 +, 빼기는 −, 곱하기는 ×야.')+kp(`${sino(a)} = ${a} · ${sino(b)} = ${b}`),w:kwd(`${sino(a)} ${op} ${sino(b)}`)+`<div class="ln">${a} ${sym} ${b} = ${c}</div>`+kwd(sino(c)+sayk(sino(c)))})}],
+ ['시계 보기',3,15,()=>{const h=R(1,12),m=pick([0,30]),hf=x=>CNT[x]+' 시'+(m?' 반':''),right=hf(h),ask='지금 몇 시일까?',wr=[...new Set([hf(h%12+1),hf(h===1?12:h-1),sino(h)+' 시'+(m?' 반':''),CNT[h]+' 시'+(m?'':' 반')])].filter(x=>x!==right).slice(0,3),ch=shuf([right,...wr]);
+  return C({p:clock(h,m)+kst(ask),ch:ch.map(kc),ans:ch.indexOf(right),fact:`${h}:${pad2(m)} = ${right}`,say:[KO(ask)],ko:right,h:kp('짧은바늘이 어디 있는지 먼저 봐! 긴바늘이 6에 있으면 “반”이야.'),w:clock(h,m)+kwd(right+sayk(right))})}],
+ ['받침 있는 낱말',3,15,()=>{const[k,e]=pick(BAT),[l,v,t]=jamo(k),wr=shuf([0,1,4,8,16,17,21].filter(x=>x!==t).map(x=>syl(l,v,x))).slice(0,3),ch=shuf([k,...wr]),ask='어떤 글자일까? 잘 들어 봐!';return C({p:`<div class="jl">${e}${sayk(k)}</div>`+kst(ask),ch:ch.map(x=>`<span class="jl" lang="ko">${x}</span>`),ans:ch.indexOf(k),fact:`${e} ${k}`,say:[KO(ask),KO(k)],ko:k,h:kp('맨 끝에 무슨 소리가 나는지 잘 들어 봐! 그게 바로 받침이야.'),w:kwd(`${e} ${k}${sayk(k)}`)})}]]};
 const ALL=Object.keys(TOP),FOUR=['add','sub','mul','div'],MATH=ALL.filter(t=>t!=='kor');
 /* ---------- short "why" for every answer, in words a young child can follow ---------- */
 function arithWhy(q){const{a,op,b,c,rem,miss}=q,F=fmt,int=!q.dec,lo=Math.min(a,b),hi=Math.max(a,b),P10=[10,100,1000];
@@ -833,7 +962,7 @@ function arithWhy(q){const{a,op,b,c,rem,miss}=q,F=fmt,int=!q.dec,lo=Math.min(a,b
  if(b===2&&int)return`Dividing by 2 is halving. ${F(c)} + ${F(c)} = ${F(a)}, so half of ${F(a)} is ${F(c)}.`;
  return`${F(a)} ÷ ${b} asks how many ${b}s make ${F(a)}. ${b} × ${F(c)} = ${F(a)}, so the answer is ${F(c)}.`}
 const storyWhy=q=>{const f=tag(q.fact||'');return/[+]/.test(f)&&/−/.test(f)?'Do one step at a time: first the adding, then the taking away.':/×/.test(f)&&/÷/.test(f)?'Do one step at a time: share first to find one group, then times to get the rest.':/×/.test(f)?'The story has equal groups, so you can times instead of adding again and again.':/÷/.test(f)?'The story shares things into equal groups, so you divide.':/−/.test(f)?'Things going away, or finding how many more, means take away.':'Putting things together means add.'};
-const SAME={count:'Touch each one as you count, just once. The last number you say tells you how many.',jumps:q=>/^Count back/.test(tag(q.p))?'Each jump back takes away the same amount, so keep taking away that number.':'Each jump adds the same amount, so keep adding that number.',shape:'Shapes get their names from how many sides and corners they have.',clock:'The short hand shows the hour. The long hand shows the minutes, and each number it passes is 5 more minutes.',parts:'The bottom number says how many equal parts there are. The top number says how many are shaded.',amt:'Divide by the bottom number to find one part, then times by the top number to get that many parts.',coins:'Start with the biggest coin, then count on as you add each coin.',change:'Change is the money you get back. Count up from the price to the money you paid.',word:q=>{const k=[...q.ko];return k.length>1?`한 글자씩 읽어 보세요: ${k.join(' · ')}`:'한 글자 낱말이에요. 한 번에 읽어요.'},vow:q=>`첫소리 ㅇ은 소리가 나지 않아요. 그래서 “${q.ko}”에서는 모음 소리만 들려요.`};
+const SAME={count:'Touch each one as you count, just once. The last number you say tells you how many.',jumps:q=>/^Count back/.test(tag(q.p))?'Each jump back takes away the same amount, so keep taking away that number.':'Each jump adds the same amount, so keep adding that number.',shape:'Shapes get their names from how many sides and corners they have.',clock:'The short hand shows the hour. The long hand shows the minutes, and each number it passes is 5 more minutes.',parts:'The bottom number says how many equal parts there are. The top number says how many are shaded.',amt:'Divide by the bottom number to find one part, then times by the top number to get that many parts.',coins:'Start with the biggest coin, then count on as you add each coin.',change:'Change is the money you get back. Count up from the price to the money you paid.',word:q=>{const k=[...q.ko];return k.length>1?`한 글자씩 읽어 봐! ${k.join(' · ')}`:'한 글자 낱말이야. 한 번에 읽어!'},vow:q=>`첫소리 ㅇ은 소리가 안 나. 그래서 “${q.ko}”에서는 모음 소리만 들려!`};
 const WHY={
  num:{'Count to 5':SAME.count,'Count to 10':SAME.count,'Count to 20':'Count the full ten first, then count on the rest. 10 and some more is a teen number.','Dice dots':'Dice always put their dots in the same pattern, so you can spot the number without counting.','One more':'One more is the next number when you count up.','One less':'One less is the number just before, when you count back.','Which is more?':'The number that comes later when you count is the bigger one.','Make 5':'The two parts join together to make 5. Count them all and you get 5.','Make 10':'Ten friends always make 10 together, like 7 and 3 or 6 and 4.','Before and after':'Counting goes up by 1 each time. The number before is 1 less, and the number after is 1 more.','Count in 2s, 5s and 10s':SAME.jumps,'Tens and ones':'Each ten is worth 10 and each one is worth 1. Add them together.','Compare with < > =':'The open mouth of < or > always faces the bigger number, because it wants to eat the most!','Odd or even?':'Even numbers share into pairs with none left over. Just look at the last digit: 0, 2, 4, 6 or 8 means even.','Number line to 100':'Every jump between the marks is the same size, so count the jumps from the last number you know.','Place value to 100':'Where a digit sits tells you what it is worth. A digit in the tens place counts tens.','Hundreds, tens and ones':'The hundreds, tens and ones add together to make the whole number.','Count in 3s, 4s, 8s, 50s and 100s':SAME.jumps,'Number line to 1000':'Every jump between the marks is the same size, so count the jumps from the last number you know.','10 or 100 more or less':'Look at the tens digit for 10 more or less, and the hundreds digit for 100 more or less. Going past 9 or below 0 changes the next digit too.','Rounding':'Round to whichever ten or hundred is nearer. If it is exactly halfway, we round up.','Square numbers':'A square number is a number times itself, like dots making a square.','Negative numbers':'Numbers keep going below 0 with a minus sign, like a thermometer on a very cold day.','Factors, multiples and primes':'A factor goes into a number exactly, with nothing left over. A prime number has only 2 factors: 1 and itself.'},
  add:{'Add three numbers':'Add two of the numbers first, then add the third. Look for two that make 10 to make it easier.'},
@@ -842,7 +971,7 @@ const WHY={
  frac:{'Halves and quarters of shapes':SAME.parts,'Half of a number':'Half means 2 equal groups. Share them into 2 and count one group.','Quarter of a number':'A quarter means 4 equal groups. Share them into 4 and count one group.','Halves, quarters and thirds':SAME.parts,'Fractions of amounts':'To find one part, divide by the bottom number. That shares it into equal groups.','Fractions of shapes':SAME.parts,'Unit fractions of amounts':'To find one part, divide by the bottom number. That shares it into equal groups.','Compare fractions':'If the pieces are the same size, more pieces is bigger. If the top numbers match, a smaller bottom number means bigger pieces.','Add and subtract fractions':'When the bottom numbers match, the pieces are the same size, so just add or take away the top numbers.','Equivalent fractions':'Multiplying the top and bottom by the same number cuts the pieces smaller, but the amount stays the same.','Non-unit fractions of amounts':SAME.amt,'Fractions and decimals':'Decimals are another way to write tenths and hundredths, so they match a fraction.','Percentages':'Per cent means out of 100, so 1% is one part out of every 100.','Simplify fractions':'Dividing the top and bottom by the same number makes bigger pieces, but the amount stays the same.','Harder fractions of amounts':SAME.amt},
  shape:{'Name the shape':SAME.shape,'Count the sides':SAME.shape,'Sides and corners':'A flat shape has the same number of corners as sides, because every side ends at a corner.',"O'clock and half past":SAME.clock,'Name 2D shapes':SAME.shape,'Quarter past and quarter to':SAME.clock,'Measure with a ruler':'Line the start up with 0. The number at the other end tells you how long it is.','Time to 5 minutes':SAME.clock,'Perimeter':'The perimeter is the distance all the way round, so add up every side.','How long does it take?':'Count on from the start time to the end time in easy jumps.','Units of measure':'There are 10 mm in 1 cm, 100 cm in 1 m, and 1000 in a kilo, so times or divide by those numbers.','Area by counting squares':'Area is how much space is inside, so count every square inside the shape.','24-hour clock':'After 12 noon, the 24-hour clock keeps counting: 1 pm is 13:00. So add 12 to afternoon and evening times.','Area and perimeter of rectangles':q=>/Perimeter/.test(q.fact)?'The perimeter is the distance all the way round, so add up every side.':'Area is how many squares fit inside. For a rectangle, the rows times the columns.','Angles on a straight line':'Angles on a straight line always add up to 180°, so take the one you know away from 180°.','Angles in a triangle':'The three angles in any triangle always add up to 180°.'},
  money:{'Picture stories':storyWhy,'Story sums to 20':storyWhy,'Count the coins':SAME.coins,'Story problems to 100':storyWhy,'Coins to £1':SAME.coins,'Giving change':SAME.change,'Groups and sharing stories':storyWhy,'Two-step stories':storyWhy,'Pounds and pence':'100p makes £1. Count the pounds first, then count on the pence.','Times-table stories':storyWhy,'Change from £5 and £10':SAME.change,'Multiplication stories':storyWhy,'Shopping with decimals':'Line up the dots so pounds add to pounds and pence add to pence.','Ratio and multi-step':storyWhy},
- kor:{'하나부터 다섯까지':'마지막에 센 수가 모두 몇인지 알려 줘요.','색깔':'색깔 이름은 모두 “색”으로 끝나요.','동물':SAME.word,'듣고 찾기':SAME.word,'모음 ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ':SAME.vow,'하나부터 열까지':'하나, 둘, 셋은 물건을 세거나 나이를 말할 때 써요.','자음 ㄱ ㄴ ㄷ':'글자는 언제나 자음으로 시작해요. 모음은 자음의 오른쪽이나 아래에 있어요.','글자 만들기 가 나 다':'자음과 모음이 만나면 한 글자가 돼요. 한 번에 이어서 읽어요.','음식과 물건':SAME.word,'가족과 인사':'잘 듣고 큰 소리로 따라 말해 보세요.','낱말 읽기':SAME.word,'모음 ㅑ ㅕ ㅛ ㅠ':SAME.vow,'숫자 일, 이, 삼':'일, 이, 삼은 계산할 때나 날짜를 말할 때 써요.','요일':'월요일부터 일요일까지 모두 일곱 날이에요. 일요일 다음에는 다시 월요일이 와요.','개와 마리로 세기':'물건은 “개”로 세고, 동물은 “마리”로 세어요.','큰 수 읽기':'십의 자리를 먼저 읽고, 일의 자리를 읽어요.','한국어로 계산하기':'먼저 숫자로 바꾸고, 그다음에 계산해요.','시계 보기':'몇 시인지 말할 때는 한 시, 두 시, 세 시라고 해요. 30분은 “반”이라고 해요.','받침 있는 낱말':'받침은 글자의 맨 아래에 있고, 마지막에 소리가 나요.'}};
+ kor:{'하나부터 다섯까지':'마지막에 센 수가 바로 전부야!','색깔':'색깔 이름은 다 “색”으로 끝나!','동물':SAME.word,'듣고 찾기':SAME.word,'모음 ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ':SAME.vow,'하나부터 열까지':'하나, 둘, 셋은 물건을 셀 때나 나이를 말할 때 써.','자음 ㄱ ㄴ ㄷ':'글자는 늘 자음으로 시작해. 모음은 자음 오른쪽이나 아래에 있어.','글자 만들기 가 나 다':'자음이랑 모음이 만나면 한 글자가 돼. 한 번에 쭉 이어서 읽어!','음식과 물건':SAME.word,'가족과 인사':'잘 듣고 큰 소리로 따라 해 봐!','낱말 읽기':SAME.word,'모음 ㅑ ㅕ ㅛ ㅠ':SAME.vow,'숫자 일, 이, 삼':'일, 이, 삼은 계산할 때나 날짜를 말할 때 써.','요일':'월요일부터 일요일까지 모두 일곱 날이야. 일요일이 지나면 다시 월요일이 와!','몇 개? 몇 마리?':'사과 같은 물건은 “개”, 동물은 “마리”라고 세.','큰 수 읽기':'앞에 있는 십의 자리부터 읽고, 그다음 일의 자리를 읽어.','말로 하는 계산':'먼저 숫자로 바꾼 다음에 계산하면 쉬워!','시계 보기':'시간을 말할 땐 한 시, 두 시, 세 시라고 해. 30분은 “반”이라고 해.','받침 있는 낱말':'받침은 글자 맨 아래에 있고, 맨 마지막에 소리 나.'}};
 function whyOf(q){if(q.why)return q.why;if(q.op)return arithWhy(q);return''}
 function genQ(t,i){const q=TOP[t].L[i][3]();if(t!=='mix'){q.tp=t;if(!q.why){const w=(WHY[t]||{})[TOP[t].L[i][0]];q.why=typeof w==='function'?w(q):w||(q.op?arithWhy(q):'')}}return q}
 const pool=ys=>MATH.flatMap(t=>TOP[t].L.map((l,i)=>[t,i,l]).filter(x=>ys.includes(x[2][1])));
@@ -878,10 +1007,10 @@ const PETS=[['pup','🐶','Pup',40],['kit','🐱','Kitten',40],['bun','🐰','Bu
 const SKIES=[['day','Sunny day',0,'#3aa0ff','#a8dcff'],['sunset','Sunset',80,'#ff6a5c','#ffc48a'],['ocean','Ocean',100,'#0077b6','#5fd3ea'],['night','Starry night',120,'#081238','#2b3f86'],['candy','Candy',150,'#ff7fbf','#ffd3ea'],['space','Outer space',250,'#05030f','#2a1858']].map(([id,n,p,c1,c2])=>({id,n,p,c1,c2}));
 const BADGES=[['first','🥾','First climb','Finish a level'],['perfect','💯','Perfect','10 out of 10 in a level'],['speedy','⚡','Speedy','3 stars on a level'],['streak10','🔥','Hot streak','10 right in a row'],['streak25','🌋','Volcano','25 right in a row'],['explorer','🧭','Explorer','Pass a level on every mountain'],['tables','👑','Tables champion','3 stars on All times tables'],['divide','🔍','Division detective','Pass All division facts'],['clock20','⏱️','Clock beater','20 in a 60-second challenge'],['tricky10','🧠','Brain builder','Fix 10 tricky ones'],['stars50','🌟','Star collector','Earn 50 stars'],['stars150','🌠','Star catcher','Earn 150 stars'],['coins500','💰','Treasure hunter','Earn 500 coins'],['allround','🏔️','All-rounder','Pass a Year 3 level in adding, subtracting, multiplying and dividing'],['summit','🚩','Summit!','Pass the top level of a mountain'],['daily3','📅','Daily climber','Do the daily climb 3 days in a row'],['daily7','🗓️','Super streak','Do the daily climb 7 days in a row'],['hangul','🌸','Hangul hero','Pass 5 Korean levels']].map(([id,e,n,d])=>({id,e,n,d}));
 /* Korean versions, used whenever a Korean question or the Korean mountain is on screen */
-const PRAISE_K=['참 잘했어요!','최고예요!','맞았어요!','멋져요!','훌륭해요!','대단해요!','정답이에요!','아주 좋아요!'];
-const TRY_K=['아쉬워요. 다시 해 볼까요?','거의 맞았어요! 힌트를 보세요.','틀려도 괜찮아요. 다시 해 봐요!','조금만 더 생각해 봐요!'];
-const CHEER_K=['야호!','신난다!','힘내요!','계속 올라가요!','똑똑해요!','짝짝짝!'];
-const BADGE_K={first:'첫 등반',perfect:'만점',speedy:'번개',streak10:'열 번 연속 정답',streak25:'화산',explorer:'탐험가',tables:'곱셈 왕',divide:'나눗셈 탐정',clock20:'시계 이기기',tricky10:'생각 쑥쑥',stars50:'별 모으기',stars150:'별 부자',coins500:'보물 사냥꾼',allround:'만능 등반가',summit:'정상!',daily3:'매일 등반가',daily7:'일주일 연속',hangul:'한글 영웅'};
+const PRAISE_K=['잘했어!','딩동댕!','우와, 대단해!','정답이야!','최고야!','멋지다!','바로 그거야!'];
+const TRY_K=['아깝다! 다시 해 볼까?','거의 다 왔어! 힌트를 봐!','괜찮아, 다시 해 보자!','조금만 더 생각해 봐!'];
+const CHEER_K=['야호!','신난다!','힘내!','똑똑해!','짝짝짝!','쑥쑥 간다!'];
+const BADGE_K={first:'첫걸음',perfect:'만점',speedy:'번개',streak10:'열 번 연속 딩동댕',streak25:'활활 화산',explorer:'탐험가',tables:'곱셈 왕',divide:'나눗셈 탐정',clock20:'시계 이기기',tricky10:'생각 쑥쑥',stars50:'별 모으기',stars150:'별 부자',coins500:'보물 사냥꾼',allround:'뭐든지 척척',summit:'정상!',daily3:'사흘 연속',daily7:'일주일 연속',hangul:'한글 영웅'};
 const PRAISE=['Brilliant!','Super!','You got it!','Amazing!','Fantastic!','Spot on!','Great thinking!','Nailed it!','Wonderful!'];
 const TRY=['Not quite. Have another go!','Nearly! Use the clue.','Mistakes help your brain grow!','Good try! Have another go.'];
 const CHEER=['Yay!','Woohoo!','Go you!','Keep climbing!','So clever!','High five!'];
@@ -895,14 +1024,14 @@ if(!db||!Array.isArray(db.profiles))db={profiles:[],cur:null,ver:2};
 db.voice=db.voice||{};
 db.profiles=db.profiles.map(p=>Object.assign(blank(p.name,p.avatar,p.year),p));
 if(db.ver!==2){db.profiles.forEach(p=>{p.stars={};p.stickers=[];p.clock={};p.log=[]});db.ver=2}/* levels were reorganised in version 2 */
-/* Korean questions saved for review before the mountain became all-Korean are swapped for new ones on the same word */
-function koreanise(){if(db.kov===1)return;db.profiles.forEach(p=>{Object.keys(p.tricky).forEach(key=>{const f=p.tricky[key];if(!f.q||f.q.tp!=='kor')return;delete p.tricky[key];
- for(let i=0;i<TOP.kor.L.length;i++)for(let n=0;n<700;n++){const q=genQ('kor',i);if(q.ko===f.q.ko&&!!q.ch===!!f.q.ch&&!p.tricky[q.key]){p.tricky[q.key]=Object.assign({},f,{q});return}}})});db.kov=1;save()}
+/* Korean questions saved for review by an older version are swapped for freshly worded ones on the same word */
+function koreanise(){if(db.kov===2)return;const OLD={'미안해요':'미안해','잘 자요':'안녕히 주무세요'};db.profiles.forEach(p=>{Object.keys(p.tricky).forEach(key=>{const f=p.tricky[key];if(!f.q||f.q.tp!=='kor')return;delete p.tricky[key];
+ for(let i=0;i<TOP.kor.L.length;i++)for(let n=0;n<700;n++){const q=genQ('kor',i);if(q.ko===(OLD[f.q.ko]||f.q.ko)&&!!q.ch===!!f.q.ch&&!p.tricky[q.key]){p.tricky[q.key]=Object.assign({},f,{q});return}}})});db.kov=2;save()}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
 const P=()=>db.profiles.find(p=>p.id===db.cur);
 const st=(p,t,i)=>(p.stars[t]||[])[i]||0;
 const tStars=(p,t)=>TOP[t].L.reduce((s,_,i)=>s+st(p,t,i),0);
-const allStars=p=>TKEYS.reduce((s,t)=>s+tStars(p,t),0);
+const allStars=p=>TKEYS.reduce((s,t)=>s+tStars(p,t),0)+kStars(p);
 const passed=(p,t)=>TOP[t].L.filter((_,i)=>st(p,t,i)>0).length;
 function unlocked(p,t,i){if(p.unlockAll||i===0||st(p,t,i-1)>0||(p.open||{})[t+i])return true;const L=TOP[t].L,y=p.year;return L[i][1]<y||(L[i][1]===y&&L[i-1][1]<y)}
 function cur(p,t){let c=0;TOP[t].L.forEach((_,i)=>{if(unlocked(p,t,i))c=i});return c}
@@ -976,7 +1105,7 @@ function spKO(text,has){var t=String(text).replace(/[“”"]/g,'').trim(),w=t.r
 function spText(k){var b=k.slice(2);if(k[0]==='n')return spUnder100(+b);if(k[0]==='s')return spPlural(spUnder100(+b));
  if(k[0]==='h'){var a=b.slice(-1)==='a';return SP_SMALL[parseInt(b,10)]+' hundred'+(a?' and':'')}return b}
 /* file name for a key: FNV-1a hash, so the game and the recorder agree without a big table */
-function spFile(k){var h=0x811c9dc5;k='v1|'+k;for(var i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return('0000000'+h.toString(16)).slice(-8)}
+function spFile(k){var h=0x811c9dc5;k=(k[0]==='k'?'v2|':'v1|')+k;for(var i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return('0000000'+h.toString(16)).slice(-8)}
 /* ---------- the game's own recorded voice: the same on every device ---------- */
 const GV={keys:null,loading:0,buf:new Map(),src:[],tok:0};
 const gvOn=()=>db.voice.mode!=='device';
@@ -985,7 +1114,7 @@ function gvLoad(){if(GV.keys||GV.loading||!/^https?:$/.test(location.protocol))r
  fetch('voice/index.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>{GV.keys=new Set(j.keys);GV.all=j.keys;gvSave()}).catch(()=>{GV.loading=0})}
 /* save every clip on the device in the background, so the voice works offline */
 function gvSave(){if(!window.caches||GV.saving)return;GV.saving=1;setTimeout(()=>{caches.open('mmvoice-1').then(c=>c.keys().then(have=>{
- const got=new Set(have.map(r=>r.url.split('/').pop())),todo=GV.all.map(spFile).filter(f=>!got.has(f+'.m4a'));GV.left=todo.length;let i=0;
+ const got=new Set(have.map(r=>r.url.split('/').pop())),want=new Set(GV.all.map(f=>spFile(f)+'.m4a')),todo=GV.all.map(spFile).filter(f=>!got.has(f+'.m4a'));GV.left=todo.length;let i=0;have.forEach(r=>{const u=r.url;if(/\/voice\//.test(u)&&!want.has(u.split('/').pop()))c.delete(r)});/* drop recordings that were replaced */
  const one=()=>{if(i>=todo.length)return;const f=todo[i++];return c.add('voice/'+f+'.m4a').then(()=>{GV.left--},()=>{}).then(one)};for(let n=0;n<4;n++)one()})).catch(()=>{})},4000)}
 function gvGet(k){const f=spFile(k);if(GV.buf.has(f)){const b=GV.buf.get(f);GV.buf.delete(f);GV.buf.set(f,b);return Promise.resolve(b)}
  return fetch('voice/'+f+'.m4a').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((ok,no)=>actx().decodeAudioData(a,ok,no))).then(b=>{
@@ -1130,9 +1259,13 @@ const show=html=>{app.innerHTML=html;app.scrollTop=0};
 const chips=p=>`<span class="chip">${star(1)}<b>${allStars(p)}</b></span><span class="chip">${I.coin}<b id="coins">${p.coins}</b></span>`;
 const symCls=t=>TOP[t].s.length>1?' mini':'';
 
+/* the side the child is on, so shared screens (rewards) can go back to it */
+let side=home;
+const koOn=()=>!!S&&(isKo(S.t)||!!S.ko),sideHome=ko=>ko?kHome():mathsHome();
+
 function who(){
  if(!db.profiles.length)return newPlayer();document.body.dataset.sky='day';
- show(`<div class="scr"><div class="bar"><h2>Who's climbing today?</h2></div>
+ show(`<div class="scr"><div class="bar"><h2>Who's playing today?</h2></div>
  <div class="who">${db.profiles.map(p=>`<button class="pcard" data-id="${p.id}"><span class="av">${avH(p.avatar)}</span><b>${esc(p.name)}</b><span class="small">${yr(p.year)} · ${allStars(p)} stars</span></button>`).join('')}
  <button class="pcard new" id="np"><span class="av">+</span><b>New player</b></button></div>
  <span class="sp"></span><button class="link" id="grown">Grown-ups</button></div>`);
@@ -1142,13 +1275,13 @@ function who(){
 
 function newPlayer(){
  let av=pick(AVS),y=1;document.body.dataset.sky='day';
- show(`<div class="scr"><div class="bar">${db.profiles.length?`<button class="ico" id="back" aria-label="Back">${I.back}</button>`:''}<h2>New climber</h2></div>
+ show(`<div class="scr"><div class="bar">${db.profiles.length?`<button class="ico" id="back" aria-label="Back">${I.back}</button>`:''}<h2>New player</h2></div>
  <div class="form card">
   <div><label for="pname">What's your name?</label><input id="pname" maxlength="14" autocomplete="off" placeholder="Your name"></div>
   <div><label>Pick your climber</label><div class="choice" id="avs">${ALLAV.map(a=>`<button data-a="${a}" class="${a===av?'on':''}" aria-label="${avName(a)}">${avH(a)}</button>`).join('')}</div><p class="small">The robots transform into vehicles: tap one to see!</p></div>
   <div><label>Which school year are you in?</label><div class="choice yrs" id="yrs">${[0,1,2,3,4,5,6].map(n=>`<button data-y="${n}" class="${n===y?'on':''}">${yr(n)}</button>`).join('')}</div>
   <p class="small">This opens the right starting camp on each mountain. Earlier camps stay open for practice, and you can keep climbing higher.</p></div>
-  <button class="btn go" id="go">Start climbing</button>
+  <button class="btn go" id="go">Let's go</button>
  </div></div>`);
  const b=$('#back');b&&(b.onclick=who);
  $('#avs').onclick=e=>{const t=e.target.closest('button');if(!t)return;av=t.dataset.a;$('#avs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===t))};
@@ -1157,55 +1290,73 @@ function newPlayer(){
   const p=blank(n,av,y);db.profiles.push(p);db.cur=p.id;save();home()};
 }
 
+/* front door: one big door for each side. english.js adds window.English when it has loaded */
 function home(){
- const p=P();if(!p)return who();document.body.dataset.sky=p.sky;
- const tk=Object.keys(p.tricky).length;
+ const p=P();if(!p)return who();side=home;S=null;document.body.dataset.sky=p.sky;const k=kp0(p),nm=TKEYS.filter(t=>!isKo(t)),ms=nm.reduce((n,t)=>n+tStars(p,t),0);
  show(`<div class="scr">
  <div class="bar"><button class="chip" id="who"><span class="av">${avH(p.avatar)}</span>${esc(p.name)}</button><span class="sp"></span>${chips(p)}</div>
+ <div class="bar"><h2>Hi ${esc(p.name)}! What shall we play?</h2></div>
+ <div class="doors">
+  <button class="door" id="dM" style="--a:#2d7ff0;--b:#1fb56b"><span class="pic">🏔️</span><b>Maths</b><span class="dsub">${ms} stars</span></button>
+  <button class="door" id="dK" lang="ko" style="--a:#ff9f1c;--b:#e8590c"><span class="pic">${beomi()}</span><b>한국어</b><span class="dsub">별 ${kStars(p)+tStars(p,'kor')}개 · 낱말 카드 ${Object.keys(k.w).length}장</span></button>
+  <button class="door" id="dE" style="--a:#8e5bd6;--b:#d6336c" ${window.English?'':'hidden'}><span class="pic">📖</span><b>English</b><span class="dsub">Read, spell and write</span></button>
+ </div>
+ <div class="acts"><button class="act" id="rewB">${I.trophy}<b>Rewards</b><span>${p.stickers.length} stickers · ${p.badges.length} badges · shop</span></button><div class="act">${I.flame.replace('class="i"','')}<b>${liveStreak(p)} day streak</b>${weekHTML(p)}</div></div>
+ <button class="link" id="grown">Grown-ups</button></div>`);
+ $('#who').onclick=who;$('#grown').onclick=gate;$('#rewB').onclick=()=>rewards('stickers');$('#dM').onclick=mathsHome;$('#dK').onclick=kHome;$('#dE').onclick=()=>window.English&&window.English.open();
+}
+
+function mathsHome(){
+ const p=P();if(!p)return who();side=mathsHome;S=null;document.body.dataset.sky=p.sky;
+ const MT=TKEYS.filter(t=>!isKo(t)),tk=Object.values(p.tricky).filter(f=>!(f.q&&isKo(f.q.tp))).length;
+ show(`<div class="scr">
+ <div class="bar"><button class="ico" id="back" aria-label="Back">${I.back}</button><button class="chip" id="who"><span class="av">${avH(p.avatar)}</span>${esc(p.name)}</button><span class="sp"></span>${chips(p)}</div>
  <div class="hero">${heroSVG(p)}<div class="htxt"><h1>Maths Mountain</h1><p>Hi ${esc(p.name)}! Pick a mountain to climb.</p></div></div>
- <div class="topics">${TKEYS.map(t=>{const T=TOP[t],d=passed(p,t),n=T.L.length;return`<button class="topic" data-t="${t}" style="--tc:${T.hex}"><span class="sym${symCls(t)}">${T.s}</span><b>${esc(T.n)}</b><span class="pbar"><i style="width:${d/n*100}%"></i></span><span class="small">${isKo(t)?`캠프 ${d}/${n} · 별 ${tStars(p,t)}개`:`${d} of ${n} camps · ${tStars(p,t)} stars`}</span></button>`}).join('')}</div>
+ ${window.Quests?Quests.card(p):''}
+ <div class="topics">${MT.map(t=>{const T=TOP[t],d=passed(p,t),n=T.L.length;return`<button class="topic" data-t="${t}" style="--tc:${T.hex}"><span class="sym${symCls(t)}">${T.s}</span><b>${esc(T.n)}</b><span class="pbar"><i style="width:${d/n*100}%"></i></span><span class="small">${d} of ${n} camps · ${tStars(p,t)} stars</span></button>`}).join('')}</div>
  <div class="acts">
-  <button class="act daily" id="dayB">${I.sun}<b>Today's climb</b><span>${p.days[dstr()]?'Done today! Play again for extra practice':'10 questions picked for you'} · ${liveStreak(p)} day streak</span>${weekHTML(p)}</button>
+  <button class="act daily" id="dayB">${I.sun}<b>Today's climb</b><span>${p.mday===dstr()?'Done today! Play again for extra practice':'10 questions picked for you'} · ${liveStreak(p)} day streak</span>${weekHTML(p)}</button>
   <button class="act" id="clockB">${I.clock}<b>60-second challenge</b><span>Answer as many as you can</span></button>
   <button class="act" id="trickB">${I.brain}<b>Tricky ones</b><span>${tk?tk+' to practise':'Nothing tricky yet'}</span></button>
   <button class="act" id="rewB">${I.trophy}<b>Rewards</b><span>${p.stickers.length} stickers · ${p.badges.length} badges · shop</span></button>
  </div>
  <button class="link" id="grown">Grown-ups</button></div>`);
  app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>mountain(b.dataset.t));
- $('#who').onclick=who;$('#grown').onclick=gate;$('#rewB').onclick=()=>rewards('stickers');
- $('#trickB').onclick=startTricky;$('#dayB').onclick=startDaily;
- $('#clockB').onclick=()=>{modal(`<h3>60-second challenge</h3><p>Pick a mountain. You'll get questions from your current camp.</p><div class="topics" style="width:100%">${TKEYS.map(t=>`<button class="topic" data-ct="${t}" style="--tc:${TOP[t].hex}"><span class="sym${symCls(t)}" style="font-size:30px">${TOP[t].s}</span><b style="font-size:18px">${esc(TOP[t].n)}</b></button>`).join('')}</div>`,[{t:'Cancel',c:'alt'}]);
+ window.Quests&&Quests.wire();
+ $('#back').onclick=home;$('#who').onclick=who;$('#grown').onclick=gate;$('#rewB').onclick=()=>rewards('stickers');
+ $('#trickB').onclick=()=>startTricky();$('#dayB').onclick=startDaily;
+ $('#clockB').onclick=()=>{modal(`<h3>60-second challenge</h3><p>Pick a mountain. You'll get questions from your current camp.</p><div class="topics" style="width:100%">${MT.map(t=>`<button class="topic" data-ct="${t}" style="--tc:${TOP[t].hex}"><span class="sym${symCls(t)}" style="font-size:30px">${TOP[t].s}</span><b style="font-size:18px">${esc(TOP[t].n)}</b></button>`).join('')}</div>`,[{t:'Cancel',c:'alt'}]);
  document.querySelectorAll('[data-ct]').forEach(b=>b.onclick=()=>{closeModal();startClock(b.dataset.ct,cur(p,b.dataset.ct))})};
 }
 
 function mountain(t){
  const p=P(),T=TOP[t],L=T.L,c=cur(p,t),best=p.clock[t+c],k=isKo(t);
  show(`<div class="scr" ${k?'lang="ko"':''} style="--tc:${T.hex}">
- <div class="bar"><button class="ico" id="back" aria-label="${k?'뒤로':'Back'}">${I.back}</button><h2>${k?'한국어 산':esc(T.n)+' mountain'}</h2><span class="sp"></span><span class="chip">${star(1)}<b>${tStars(p,t)} / ${L.length*3}</b></span><span class="chip">${I.coin}<b>${p.coins}</b></span></div>
+ <div class="bar"><button class="ico" id="back" aria-label="${k?'뒤로':'Back'}">${I.back}</button><h2>${k?'퀴즈 산':esc(T.n)+' mountain'}</h2><span class="sp"></span><span class="chip">${star(1)}<b>${tStars(p,t)} / ${L.length*3}</b></span><span class="chip">${I.coin}<b>${p.coins}</b></span></div>
  <div class="mgrid">
-  <div class="side card"><span class="small">${k?'다음 캠프':'Your next camp'}</span><h3>${k?`${c+1}단계`:`Level ${c+1}`}: ${esc(L[c][0])}</h3>
-   <p>${k?`${yrT(t,L[c][1])} · 문제 10개 · ${mmss(L[c][2]*10)} 안에 끝내면 별 3개`:`${yr(L[c][1])} · 10 questions · beat ${mmss(L[c][2]*10)} for 3 stars`}</p>
-   <button class="btn go" id="climb">${k?'올라가기!':'Climb!'}</button>
-   <button class="btn alt" id="how">${k?'어떻게 해요?':'Show me how'}</button>
+  <div class="side card"><span class="small">${k?'이번에 오를 곳':'Your next camp'}</span><h3>${k?`${c+1}단계`:`Level ${c+1}`}: ${esc(L[c][0])}</h3>
+   <p>${k?`${yrT(t,L[c][1])} · 열 문제 · ${kT(L[c][2]*10)} 안에 끝내면 별 세 개!`:`${yr(L[c][1])} · 10 questions · beat ${mmss(L[c][2]*10)} for 3 stars`}</p>
+   <button class="btn go" id="climb">${k?'출발!':'Climb!'}</button>
+   <button class="btn alt" id="how">${k?'어떻게 하는 거야?':'Show me how'}</button>
    <button class="btn alt" id="clock">${k?'60초 도전':'60-second challenge'}</button>
-   <span class="small">${k?(best!=null?'이 캠프 최고 기록: 60초에 '+best+'개':'아직 60초 도전 기록이 없어요'):best!=null?'Your best at this camp: '+best+' in 60 seconds':'No 60-second score at this camp yet'}</span>
+   <span class="small">${k?(best!=null?'내 최고 기록: 60초에 '+best+'개':'60초 도전, 아직 안 해 봤어!'):best!=null?'Your best at this camp: '+best+' in 60 seconds':'No 60-second score at this camp yet'}</span>
    <ol class="lvl">${L.map((l,i)=>{const u=unlocked(p,t,i);return`${i===0||l[1]!==L[i-1][1]?`<li class="yh">${yrT(t,l[1])}</li>`:''}<li class="${u?'':'lk'}"><button data-i="${i}" class="${i===c?'cur':''}"><span class="n">${i+1}</span><span class="t">${esc(l[0])}</span><span class="s">${u?[0,1,2].map(z=>star(z<st(p,t,i))).join(''):k?'잠김':'Locked'}</span></button></li>`}).join('')}</ol>
   </div>
   <div class="msvg">${mtnSVG(p,t)}</div>
  </div></div>`);
- $('#back').onclick=home;$('#climb').onclick=()=>startLevel(t,c);$('#clock').onclick=()=>startClock(t,c);$('#how').onclick=()=>example(t,c);
- const pickL=i=>{const l=L[i];if(!unlocked(p,t,i))return k?modal(`<h3 lang="ko">${i+1}번 캠프는 잠겨 있어요</h3><p lang="ko">${i}단계를 통과하면 길이 열려요.</p>`,[{t:'알겠어요'}]):modal(`<h3>Camp ${i+1} is locked</h3><p>Pass level ${i} to open the path to this camp.</p>`,[{t:'OK'}]);
-  modal(`<h3>${k?`${i+1}단계`:`Level ${i+1}`}: ${esc(l[0])}</h3><p>${yrT(t,l[1])} · ${k?'문제 10개':'10 questions'}</p><div class="bigstars">${[0,1,2].map(z=>star(z<st(p,t,i))).join('')}</div>
-  <p class="small">${k?`6개 맞으면 별 1개 · 8개 맞으면 별 2개 · ${mmss(l[2]*10)} 안에 9개 넘게 맞으면 별 3개`:`6 right = 1 star · 8 right = 2 stars · 9 or 10 right in under ${mmss(l[2]*10)} = 3 stars`}</p>`,[{t:k?'시작':'Start',c:'go',f:()=>startLevel(t,i)},{t:k?'어떻게 해요?':'Show me how',c:'alt',f:()=>example(t,i)},{t:k?'나중에':'Not now',c:'alt'}])};
+ $('#back').onclick=()=>sideHome(k);$('#climb').onclick=()=>startLevel(t,c);$('#clock').onclick=()=>startClock(t,c);$('#how').onclick=()=>example(t,c);
+ const pickL=i=>{const l=L[i];if(!unlocked(p,t,i))return k?modal(`<h3 lang="ko">${i+1}단계는 아직 잠겨 있어!</h3><p lang="ko">${i}단계를 끝내면 길이 열려.</p>`,[{t:'알겠어!'}]):modal(`<h3>Camp ${i+1} is locked</h3><p>Pass level ${i} to open the path to this camp.</p>`,[{t:'OK'}]);
+  modal(`<h3>${k?`${i+1}단계`:`Level ${i+1}`}: ${esc(l[0])}</h3><p>${yrT(t,l[1])} · ${k?'열 문제':'10 questions'}</p><div class="bigstars">${[0,1,2].map(z=>star(z<st(p,t,i))).join('')}</div>
+  <p class="small">${k?`6개 맞히면 별 하나 · 8개 맞히면 별 둘 · ${kT(l[2]*10)} 안에 9개 맞히면 별 셋!`:`6 right = 1 star · 8 right = 2 stars · 9 or 10 right in under ${mmss(l[2]*10)} = 3 stars`}</p>`,[{t:k?'시작':'Start',c:'go',f:()=>startLevel(t,i)},{t:k?'어떻게 하는 거야?':'Show me how',c:'alt',f:()=>example(t,i)},{t:k?'나중에':'Not now',c:'alt'}])};
  app.querySelectorAll('.node,.lvl button').forEach(n=>{n.onclick=()=>pickL(+n.dataset.i);n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickL(+n.dataset.i)}}});
  const node=app.querySelector('.node.cur');if(node)setTimeout(()=>{const r=node.getBoundingClientRect();app.scrollTop+=r.top-innerHeight*.6},60);
  const lc=app.querySelector('.lvl button.cur');if(lc&&innerWidth>=900)setTimeout(()=>{const sd=app.querySelector('.side');if(!sd)return;const r=lc.getBoundingClientRect(),rs=sd.getBoundingClientRect();sd.scrollTop+=r.top-rs.top-rs.height/2},80);
 }
 
 /* worked example before a level */
-const whyBox=q=>{const w=whyOf(q);return w?`<p class="why"${isKo(q.tp)?' lang="ko"':''}><b>${isKo(q.tp)?'왜 그럴까요?':'Why?'}</b> ${w}</p>`:''};
-function example(t,i){const q=genQ(t,i),k=isKo(t);modal(`<h3>${k?'이렇게 해요':"Here's how"}</h3><p class="small">${esc(TOP[t].L[i][0])}</p><div class="exw" style="--tc:${TOP[t].hex}">${q.p?`<div class="qp">${q.p}</div>`:''}<div class="qtext ex">${qHTML(q,revealStr(q),'ok')}</div><div class="help ex">${whyBox(q)}${help(q,true)}</div></div>`,
- [{t:k?'시작':'Start',c:'go',f:()=>startLevel(t,i)},{t:k?'하나 더 보기':'Another example',c:'alt',f:()=>example(t,i)},{t:k?'뒤로':'Back',c:'alt'}])}
+const whyBox=q=>{const w=whyOf(q);return w?`<p class="why"${isKo(q.tp)?' lang="ko"':''}><b>${isKo(q.tp)?'왜 그럴까?':'Why?'}</b> ${w}</p>`:''};
+function example(t,i){const q=genQ(t,i),k=isKo(t);modal(`<h3>${k?'이렇게 하는 거야!':"Here's how"}</h3><p class="small">${esc(TOP[t].L[i][0])}</p><div class="exw" style="--tc:${TOP[t].hex}">${q.p?`<div class="qp">${q.p}</div>`:''}<div class="qtext ex">${qHTML(q,revealStr(q),'ok')}</div><div class="help ex">${whyBox(q)}${help(q,true)}</div></div>`,
+ [{t:k?'시작':'Start',c:'go',f:()=>startLevel(t,i)},{t:k?'하나 더 볼래!':'Another example',c:'alt',f:()=>example(t,i)},{t:k?'뒤로':'Back',c:'alt'}])}
 
 /* ---------- quiz engine ---------- */
 const now=()=>performance.now();
@@ -1216,19 +1367,19 @@ function makeQs(gen,n){const out=[],seen=new Set();let g=0;while(out.length<n&&g
 function base(o){return Object.assign({n:0,score:0,res:[],coins:0,input:'',tries:0,t0:now(),paused:0,pauseAt:0,lock:false,over:false,hold:false},o)}
 function startLevel(t,i,jump){const l=TOP[t].L[i];S=base({mode:'level',t,i,jump:!!jump,title:isKo(t)?`${jump?'건너뛰기 · ':''}${i+1}단계 · ${l[0]}`:`${jump?'Jump ahead · ':''}Level ${i+1} · ${l[0]}`,qs:makeQs(()=>genQ(t,i),10),secs:l[2]*10,per:l[2]});quiz()}
 function startClock(t,i){const l=TOP[t].L[i];S=base({mode:'clock',t,i,title:isKo(t)?`60초 · ${l[0]}`:`60 seconds · ${TOP[t].n} · ${l[0]}`,gen:()=>genQ(t,i),secs:60,per:6});quiz()}
-function startTricky(){const p=P();const facts=Object.values(p.tricky).sort((a,b)=>b.n-a.n).slice(0,10);
+function startTricky(ko){ko=ko==='kor';const p=P();const facts=Object.values(p.tricky).filter(f=>!!(f.q&&isKo(f.q.tp))===ko).sort((a,b)=>b.n-a.n).slice(0,10);
  if(!facts.length)return modal('<h3>No tricky ones yet</h3><p>When a question catches you out, it comes here so you can practise it again until it sticks.</p>',[{t:'OK'}]);
  const qs=facts.map(f=>f.q||Q(f.a,f.op,f.b,{miss:f.miss})),seen=new Set(qs.map(q=>q.key));let g=0;
- while(qs.length<10&&g++<100){const t=pick(ALL),q=genQ(t,cur(p,t));if(!seen.has(q.key)){seen.add(q.key);qs.push(q)}}
- S=base({mode:'tricky',t:null,title:'Tricky ones',qs:shuf(qs),secs:200,per:20});quiz()}
+ while(qs.length<10&&g++<100){const t=ko?'kor':pick(MATH),q=genQ(t,cur(p,t));if(!seen.has(q.key)){seen.add(q.key);qs.push(q)}}
+ S=base({mode:'tricky',t:null,ko,title:ko?'다시 풀기':'Tricky ones',qs:shuf(qs),secs:200,per:20});quiz()}
 /* daily mix: due reviews first, then current camps and some older camps */
 function startDaily(){const p=P(),td=dstr(),qs=[],seen=new Set(),add=q=>{if(q&&!seen.has(q.key)){seen.add(q.key);qs.push(q)}};
- Object.values(p.tricky).filter(f=>!f.due||f.due<=td).sort((a,b)=>b.n-a.n).slice(0,3).forEach(f=>add(f.q||Q(f.a,f.op,f.b,{miss:f.miss})));
- const ts=shuf(ALL);let g=0;while(qs.length<10&&g++<80){const t=ts[g%ts.length],c=cur(p,t),done=TOP[t].L.map((_,i)=>i).filter(i=>i<c&&st(p,t,i)>0);add(genQ(t,done.length&&Math.random()<.35?pick(done):c))}
+ Object.values(p.tricky).filter(f=>!(f.q&&isKo(f.q.tp))&&(!f.due||f.due<=td)).sort((a,b)=>b.n-a.n).slice(0,3).forEach(f=>add(f.q||Q(f.a,f.op,f.b,{miss:f.miss})));
+ const ts=shuf(MATH);let g=0;while(qs.length<10&&g++<80){const t=ts[g%ts.length],c=cur(p,t),done=TOP[t].L.map((_,i)=>i).filter(i=>i<c&&st(p,t,i)>0);add(genQ(t,done.length&&Math.random()<.35?pick(done):c))}
  S=base({mode:'daily',t:null,title:"Today's climb",qs:shuf(qs.slice(0,10)),secs:150,per:15});quiz()}
 
 function quiz(){
- const p=P(),k=isKo(S.t),col=S.t?TOP[S.t].hex:S.mode==='daily'?'#e8590c':'#7b61ff';
+ const p=P(),k=koOn(),col=S.ko?TOP.kor.hex:S.t?TOP[S.t].hex:S.mode==='daily'?'#e8590c':'#7b61ff';
  show(`<div class="scr quiz" ${k?'lang="ko"':''} style="--tc:${col}">
  <div class="qtop"><button class="ico" id="quit" aria-label="${k?'그만하기':'Stop'}">${I.x}</button><div class="qtitle">${esc(S.title)}</div><span class="chip" id="streak">${I.flame}<b>${p.streak}</b></span><span class="chip">${I.coin}<b id="coins">${p.coins}</b></span></div>
  ${S.mode==='clock'?`<div class="chip" style="align-self:center" id="cs">${k?'점수':'Score'}: <b>0</b></div>`:'<div class="dots" id="dots"></div>'}
@@ -1238,15 +1389,15 @@ function quiz(){
   ${p.pet?`<div class="petbox"><span class="bubble" id="bubble" hidden></span><span class="pet" id="pet">${PETS.find(x=>x.id===p.pet).e}</span></div>`:''}
   <div class="help" id="help" hidden></div>
  </div><div class="pad" id="pad"></div></div></div>`);
- $('#quit').onclick=()=>{pause();S.hold=true;modal(k?'<h3 lang="ko">그만할까요?</h3><p lang="ko">지금까지 푼 문제는 기록되지 않아요.</p>':'<h3>Stop climbing?</h3><p>Your answers in this round won\'t count.</p>',[{t:k?'계속하기':'Keep going',c:'go',f:()=>{S.hold=false;resume()}},{t:k?'그만하기':'Stop',c:'red',f:()=>{endTimer();S=null;home()}}])};
+ $('#quit').onclick=()=>{pause();S.hold=true;modal(k?'<h3 lang="ko">그만할까?</h3><p lang="ko">지금 나가면 처음부터 다시 풀어야 해.</p>':'<h3>Stop climbing?</h3><p>Your answers in this round won\'t count.</p>',[{t:k?'계속할래!':'Keep going',c:'go',f:()=>{S.hold=false;resume()}},{t:k?'그만하기':'Stop',c:'red',f:()=>{endTimer();S=null;sideHome(k)}}])};
  $('#pad').onclick=e=>{const b=e.target.closest('button');if(b)key(b.dataset.k)};
  $('#say').onclick=()=>S&&S.q&&speak(sayText(S.q));
  clearInterval(timer);timer=setInterval(tick,200);next(true);
 }
 function endTimer(){clearInterval(timer);timer=null;if(S)S.over=true;hush()}
-function tick(){if(!S||S.over)return;const e=el(),f=$('#tfill'),l=$('#tlab'),k=isKo(S.t);if(!f)return;
+function tick(){if(!S||S.over)return;const e=el(),f=$('#tfill'),l=$('#tlab'),k=koOn();if(!f)return;
  if(S.mode==='clock'){const left=Math.max(0,60-e);f.style.width=left/60*100+'%';l.textContent=Math.ceil(left)+(k?'초':' seconds');f.classList.toggle('low',left<10);if(left<=0)finishClock()}
- else{const left=S.secs-e;f.style.width=Math.max(0,left)/S.secs*100+'%';l.textContent=k?(left>=0?'별 3개까지 '+mmss(Math.ceil(left))+' 남았어요':mmss(-left)+' 지났어요. 계속해요!'):left>=0?mmss(Math.ceil(left))+' left for 3 stars':'Over time by '+mmss(-left)+'. Keep going!';$('#tbar').classList.toggle('over',left<0)}}
+ else{const left=S.secs-e;f.style.width=Math.max(0,left)/S.secs*100+'%';l.textContent=k?(left>=0?'별 세 개까지 '+mmss(Math.ceil(left)):'괜찮아, 천천히 해!'):left>=0?mmss(Math.ceil(left))+' left for 3 stars':'Over time by '+mmss(-left)+'. Keep going!';$('#tbar').classList.toggle('over',left<0)}}
 
 function pad(q){const P_=$('#pad'),kr=isKo(q.tp),hintB=S.mode==='clock'?'':`<button class="k hint" data-k="hint">${kr?'힌트':'Hint'}</button>`;
  if(q.ch){P_.className='pad pick';P_.innerHTML=q.ch.map((c,i)=>`<button class="k ch${q.emo?' emo':''}" data-k="p${i}">${c}</button>`).join('')+hintB;return}
@@ -1295,7 +1446,7 @@ function submit(){const q=S.q,s=S.input,kr=isKo(q.tp);if(s==='')return;const p=P
   if(first){S.score++;p.streak++;p.bestStreak=Math.max(p.bestStreak,p.streak);fixTricky(q);stat(q,true,tq)}
   if(q.ch)addC(chBtn(+s),'yes');
   S.res.push({q,r:first?'ok':'2nd'});S.coins+=gain;addCoins(gain);draw('ok');bump('#qtext');
-  setMsg(kr?(first?pick(PRAISE_K):'두 번째에 맞았어요!')+` 코인 +${gain}${fast?' · 빨라요!':''}`:(first?pick(PRAISE):'You got it on the second go!')+` +${gain} coin${gain>1?'s':''}${fast?' · speedy!':''}`,'good');snd('ok');petSay(pick(kr?CHEER_K:CHEER));if(q.ko)setTimeout(()=>speak([KO(q.ko)]),300);
+  setMsg(kr?(first?pick(PRAISE_K):'두 번 만에 성공!')+` 코인 +${gain}${fast?' · 진짜 빠르다!':''}`:(first?pick(PRAISE):'You got it on the second go!')+` +${gain} coin${gain>1?'s':''}${fast?' · speedy!':''}`,'good');snd('ok');petSay(pick(kr?CHEER_K:CHEER));if(q.ko)setTimeout(()=>speak([KO(q.ko)]),300);
   save();dots();setTimeout(()=>{if(S&&!S.over)next()},first?850:1100);
  }else{snd('bad');p.streak=0;updChips();const qc=$('#qcard');qc.classList.remove('shake');void qc.offsetWidth;qc.classList.add('shake');
   if(q.ch)addC(chBtn(+s),'no');
@@ -1303,10 +1454,10 @@ function submit(){const q=S.q,s=S.input,kr=isKo(q.tp);if(s==='')return;const p=P
   else{S.lock=true;S.res.push({q,r:'bad'});dots();reveal()}
   save()}}
 function hint(auto){const h=$('#help');if(!h.hidden&&!auto){h.hidden=true;$('#qcard').classList.remove('helping');fit();return}$('#qcard').classList.add('helping');
- h.innerHTML=`<div class="ht">${isKo(S.q.tp)?(auto?'힌트를 볼까요?':'힌트'):auto?'Here\'s a clue':'Hint'}</div>`+help(S.q,false);h.hidden=false;h.scrollTop=0;fit();
+ h.innerHTML=`<div class="ht">${isKo(S.q.tp)?(auto?'힌트 줄까?':'힌트'):auto?'Here\'s a clue':'Hint'}</div>`+help(S.q,false);h.hidden=false;h.scrollTop=0;fit();
  if(innerWidth<820||matchMedia('(orientation:portrait)').matches)h.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})}
-function reveal(){pause();S.hold=true;$('#qcard').classList.add('helping');S.input=revealStr(S.q);draw('bad');if(S.q.ch)addC(chBtn(S.q.ans),'yes');setMsg(isKo(S.q.tp)?'함께 알아봐요':'Let\'s see how it works','bad');if(S.q.ko)speak([KO(S.q.ko)]);
- const h=$('#help'),wy=whyOf(S.q);h.innerHTML=`<div class="ht">${isKo(S.q.tp)?'정답: ':'The answer is '}${ansHTML(S.q)}</div>${whyBox(S.q)}${help(S.q,true)}<button class="btn go" id="gotit">${isKo(S.q.tp)?'알겠어요':'Got it'}</button>`;if(wy&&P().read&&!S.q.ko)speak(tag(wy).replace(/−/g,' take away ').replace(/×/g,' times ').replace(/÷/g,' divided by '));h.hidden=false;h.scrollTop=0;fit();
+function reveal(){pause();S.hold=true;$('#qcard').classList.add('helping');S.input=revealStr(S.q);draw('bad');if(S.q.ch)addC(chBtn(S.q.ans),'yes');setMsg(isKo(S.q.tp)?'같이 알아보자!':'Let\'s see how it works','bad');if(S.q.ko)speak([KO(S.q.ko)]);
+ const h=$('#help'),wy=whyOf(S.q);h.innerHTML=`<div class="ht">${isKo(S.q.tp)?'정답: ':'The answer is '}${ansHTML(S.q)}</div>${whyBox(S.q)}${help(S.q,true)}<button class="btn go" id="gotit">${isKo(S.q.tp)?'알겠어!':'Got it'}</button>`;if(wy&&P().read&&!S.q.ko)speak(tag(wy).replace(/−/g,' take away ').replace(/×/g,' times ').replace(/÷/g,' divided by '));h.hidden=false;h.scrollTop=0;fit();
  $('#gotit').onclick=()=>{S.hold=false;resume();next()};h.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})}
 function clockAns(ok,tq){const p=P(),q=S.q;stat(q,ok,tq);S.res.push({q,r:ok?'ok':'bad'});S.lock=true;
  if(ok){S.score++;p.streak++;p.bestStreak=Math.max(p.bestStreak,p.streak);fixTricky(q);addCoins(1);S.coins++;snd('ok');if(q.ch)addC(chBtn(+S.input),'yes');draw('ok');$('#cs').innerHTML=(isKo(S.t)?'점수':'Score')+': <b>'+S.score+'</b>';bump('#cs');setTimeout(()=>{if(S&&!S.over)next()},q.ch?450:280)}
@@ -1329,7 +1480,7 @@ function finish(){endTimer();const p=P(),time=el(),sc=S.score,n=S.qs.length;let 
   if(S.jump&&stars)for(let k=Math.max(0,S.i-2);k<=S.i;k++)p.open[S.t+k]=1;
   if(stars)delete p.fails[sid];else p.fails[sid]=(p.fails[sid]||0)+1;fails=p.fails[sid]||0;
   unlockNext=S.i<last&&!wasU&&unlocked(p,S.t,S.i+1);}
- else{bonus=sc;if(S.mode==='daily'){daily=markDay(p);if(daily)bonus+=10+Math.min(p.dstreak,10)*2}}
+ else{bonus=sc;if(S.mode==='daily'){markDay(p);daily=p.mday!==dstr();p.mday=dstr();if(daily)bonus+=10+Math.min(p.dstreak,10)*2}}
  if(bonus){addCoins(bonus);S.coins+=bonus}
  p.log.unshift({d:Date.now(),m:S.mode,t:S.t,i:S.i,s:sc,n,sec:Math.round(time),st:stars});p.log=p.log.slice(0,60);
  const nb=badgeCheck({level:S.mode==='level',score:sc,stars});save();
@@ -1338,13 +1489,14 @@ function finishClock(){endTimer();const p=P(),k=S.t+S.i,prev=p.clock[k],best=pre
  p.log.unshift({d:Date.now(),m:'clock',t:S.t,i:S.i,s:S.score,n:S.res.length,sec:60,st:0});p.log=p.log.slice(0,60);
  const nb=badgeCheck({clock:S.score});save();closeModal();results({clock:true,sc:S.score,best,prev,nb})}
 
-function results(r){const p=P(),s=S,k=isKo(S.t),col=s.t?TOP[s.t].hex:s.mode==='daily'?'#e8590c':'#7b61ff';
+function results(r){const p=P(),s=S,k=koOn(),col=s.ko?TOP.kor.hex:s.t?TOP[s.t].hex:s.mode==='daily'?'#e8590c':'#7b61ff';
  const wrong=s.res.filter(x=>x.r!=='ok');
- const headK=()=>r.clock?`<h2>60초 동안 ${r.sc}개 맞았어요!</h2><p>${r.best&&r.prev!=null?`최고 기록이에요! 지난 기록은 ${r.prev}개였어요.`:r.best?'이 캠프의 첫 기록이에요.':`최고 기록은 ${p.clock[s.t+s.i]}개예요. 다시 도전해 볼까요?`}</p>`
-  :`<h2>${r.stars===3?'최고의 등반가예요!':r.stars?'캠프에 도착했어요!':'아까워요! 연습하고 다시 해 봐요.'}</h2>
+ const headK=()=>r.clock?`<h2>60초 동안 ${r.sc}개 맞혔어!</h2><p>${r.best&&r.prev!=null?`신기록이야! 지난번엔 ${r.prev}개였어.`:r.best?'첫 기록이야!':`최고 기록은 ${p.clock[s.t+s.i]}개야. 다시 도전해 볼래?`}</p>`
+  :s.mode==='tricky'?`<h2>다시 풀기 끝!</h2><div class="score">${r.sc} / ${r.n}</div><p>${Object.values(p.tricky).some(f=>f.q&&isKo(f.q.tp))?'또 만나면 더 잘할 수 있어!':'어려운 문제를 다 풀었어. 대단해!'}</p>`
+  :`<h2>${r.stars===3?'우와, 최고야!':r.stars?'해냈어!':'아깝다! 한 번 더 해 보자.'}</h2>
    <div class="bigstars">${[0,1,2].map(z=>`<span class="${z<r.stars?'on':''}" style="animation-delay:${.2+z*.25}s">${star(z<r.stars)}</span>`).join('').replace(/class="i"/g,'')}</div>
-   <div class="score">${r.sc} / ${r.n}</div><p>걸린 시간 ${mmss(r.time)} · 별 3개 시간 ${mmss(s.secs)}</p>
-   ${r.stars<3?`<p class="small">${r.sc<6?'6개 맞으면 캠프에 도착해요.':r.sc<8?'8개 맞으면 별 2개예요.':r.sc<9?'9개 맞으면 별 3개예요.':'조금 더 빨리 풀면 별 3개예요.'}</p>`:''}`;
+   <div class="score">${r.sc} / ${r.n}</div><p>${kT(Math.round(r.time))} 걸렸어</p>
+   ${r.stars<3?`<p class="small">${r.sc<6?'6개 맞히면 다음으로 갈 수 있어!':r.sc<8?'8개 맞히면 별 두 개!':r.sc<9?'9개 맞히면 별 세 개!':`${kT(s.secs)} 안에 풀면 별 세 개!`}</p>`:''}`;
  const head=k?headK():r.clock?`<h2>${r.sc} right in 60 seconds!</h2><p>${r.best&&r.prev!=null?'New personal best! Your old best was '+r.prev+'.':r.best?'That\'s your first score at this camp.':'Your best here is '+p.clock[s.t+s.i]+'. Can you beat it?'}</p>`
   :s.mode==='daily'?`<h2>Today's climb done!</h2><div class="score">${r.sc} / ${r.n}</div><p>${I.flame} ${p.dstreak} day${p.dstreak===1?'':'s'} in a row${r.daily?'':'. Today was already counted, so this was extra practice.'}</p>${weekHTML(p)}`
   :s.mode==='tricky'?`<h2>Tricky ones done!</h2><div class="score">${r.sc} / ${r.n}</div><p>${Object.keys(p.tricky).length?Object.keys(p.tricky).length+' tricky ones left to practise':'All your tricky ones are fixed. Amazing!'}</p>`
@@ -1354,27 +1506,27 @@ function results(r){const p=P(),s=S,k=isKo(S.t),col=s.t?TOP[s.t].hex:s.mode==='d
    ${r.stars<3?`<p class="small">${r.sc<6?'Get 6 right to reach the camp.':r.sc<8?'Get 8 right for 2 stars.':r.sc<9?'Get 9 right for 3 stars.':'Answer a bit faster for 3 stars.'}</p>`:''}`;
  const gains=[`<div class="gain"><span class="e">${I.coin.replace('class="i"','width="44" height="44"')}</span><b>${k?'코인 +'+s.coins:'+'+s.coins+' coins'}</b></div>`];
  if(r.sticker)gains.push(`<div class="gain"><span class="e">${r.sticker}</span><b>${k?'새 스티커!':'New sticker!'}</b></div>`);
- if(r.unlockNext)gains.push(`<div class="gain"><span class="e">⛺</span><b>${k?`${s.i+2}번 캠프가 열렸어요!`:`Camp ${s.i+2} open!`}</b></div>`);
+ if(r.unlockNext)gains.push(`<div class="gain"><span class="e">⛺</span><b>${k?`${s.i+2}단계가 열렸어!`:`Camp ${s.i+2} open!`}</b></div>`);
  r.nb.forEach(b=>gains.push(`<div class="gain"><span class="e">${b.e}</span><b>${k?BADGE_K[b.id]:b.n}</b><span class="small">${k?'새 배지':'New badge'}</span></div>`));
  const canNext=s.mode==='level'&&s.i<TOP[s.t].L.length-1&&unlocked(p,s.t,s.i+1),canJump=s.mode==='level'&&r.stars===3&&r.sc===10&&s.i+2<TOP[s.t].L.length&&!unlocked(p,s.t,s.i+2);
  const rev=list=>list.map(x=>`<details><summary>${esc(factStr(x.q))}</summary><div class="help" style="box-shadow:none;padding:8px 0;background:none">${x.q.p||''}${whyBox(x.q)}${help(x.q,true)}</div></details>`).join('');
  show(`<div class="scr" ${k?'lang="ko"':''} style="--tc:${col}"><div class="res">
   <div class="card"><div class="resav">${avH(p.avatar)}</div>${head}<div class="gains">${gains.join('')}</div>
-   ${canJump?`<p class="small">${k?'너무 쉬웠나요? 더 어려운 캠프에 도전해서 건너뛰어 보세요.':'Too easy? Take the jump challenge: pass a harder camp to skip ahead.'}</p>`:''}${r.fails>=2?k?'<p class="small">조금 어려운 캠프예요. 어떻게 하는지 보고 다시 해 봐요. 틀리면서 배우는 거예요!</p>':'<p class="small">This camp is a tricky one. Watch how it works, then have another go. Mistakes help your brain grow!</p>':''}
-   <div class="rbtns">${canJump?`<button class="btn go" id="jump">${k?`${s.i+3}단계로 건너뛰기`:`Jump to level ${s.i+3}`}</button>`:''}${r.fails>=2?`<button class="btn go" id="howB">${k?'어떻게 해요?':'Show me how'}</button>`:''}${canNext?`<button class="btn go" id="nx">${k?'다음 단계':'Next level'}</button>`:''}<button class="btn ${canNext?'alt':'go'}" id="again">${k?'다시 하기':r.clock?'Go again':'Try again'}</button><button class="btn alt" id="done">${k?'산으로 돌아가기':s.t?'Back to the mountain':'Home'}</button></div></div>
-  ${wrong.length?`<div class="card review"><h3>${k?'다시 살펴봐요':r.clock?'Ones to remember':'Let\'s look again'}</h3>${rev(wrong.slice(0,12))}</div>`:''}
+   ${canJump?`<p class="small">${k?'너무 쉬웠어? 그럼 두 단계 건너뛰어 볼래?':'Too easy? Take the jump challenge: pass a harder camp to skip ahead.'}</p>`:''}${r.fails>=2?k?'<p class="small">여긴 좀 어렵지? 어떻게 하는지 보고 다시 해 보자. 틀려도 괜찮아!</p>':'<p class="small">This camp is a tricky one. Watch how it works, then have another go. Mistakes help your brain grow!</p>':''}
+   <div class="rbtns">${canJump?`<button class="btn go" id="jump">${k?`${s.i+3}단계로 건너뛰기`:`Jump to level ${s.i+3}`}</button>`:''}${r.fails>=2?`<button class="btn go" id="howB">${k?'어떻게 하는 거야?':'Show me how'}</button>`:''}${canNext?`<button class="btn go" id="nx">${k?'다음 단계':'Next level'}</button>`:''}<button class="btn ${canNext?'alt':'go'}" id="again">${k?'다시 하기':r.clock?'Go again':'Try again'}</button><button class="btn alt" id="done">${k?(s.ko?'지도로 가기':'산으로 가기'):s.t?'Back to the mountain':'Home'}</button></div></div>
+  ${wrong.length?`<div class="card review"><h3>${k?'다시 한번 볼까?':r.clock?'Ones to remember':'Let\'s look again'}</h3>${rev(wrong.slice(0,12))}</div>`:''}
  </div></div>`);
  if(r.stars||r.clock&&r.best||s.mode==='tricky'&&r.sc>=7||r.daily){snd('win');confetti()}
  setTimeout(()=>{const b=app.querySelector('.resav .bot');if(b&&(r.stars||r.clock||s.mode!=='level')){b.classList.add('tf');snd('tf')}},1100);
  const t=s.t,i=s.i,m=s.mode;S=null;
  const nx=$('#nx');nx&&(nx.onclick=()=>startLevel(t,i+1));const jb=$('#jump');jb&&(jb.onclick=()=>startLevel(t,i+2,true));const hb=$('#howB');hb&&(hb.onclick=()=>example(t,i));
- $('#again').onclick=()=>m==='clock'?startClock(t,i):m==='tricky'?startTricky():m==='daily'?startDaily():startLevel(t,i);
- $('#done').onclick=()=>t?mountain(t):home();
+ $('#again').onclick=()=>m==='clock'?startClock(t,i):m==='tricky'?startTricky(s.ko?'kor':0):m==='daily'?startDaily():startLevel(t,i);
+ $('#done').onclick=()=>t?mountain(t):sideHome(s.ko);
 }
 
 /* ---------- rewards ---------- */
 function rewards(tab){const p=P();
- const body={stickers:()=>TKEYS.map(t=>`<div class="sec"><h3>${isKo(t)?'한국어 산':esc(TOP[t].n)+' mountain'}</h3><div class="stk">${TOP[t].st.map((e,i)=>p.stickers.includes(t+i)?`<div title="${isKo(t)?`${i+1}단계`:`Level ${i+1}`}">${e}</div>`:`<div class="no">${i+1}</div>`).join('')}</div></div>`).join('')+'<p class="small">Pass a level to win its sticker.</p>',
+ const body={stickers:()=>TKEYS.map(t=>`<div class="sec"><h3>${isKo(t)?'한국어 퀴즈 산':esc(TOP[t].n)+' mountain'}</h3><div class="stk">${TOP[t].st.map((e,i)=>p.stickers.includes(t+i)?`<div title="${isKo(t)?`${i+1}단계`:`Level ${i+1}`}">${e}</div>`:`<div class="no">${i+1}</div>`).join('')}</div></div>`).join('')+'<p class="small">Pass a level to win its sticker.</p>',
  badges:()=>`<div class="grid">${BADGES.map(b=>`<div class="it ${p.badges.includes(b.id)?'':'no'}"><span class="e">${b.e}</span><b>${b.n}</b><span class="small">${b.d}</span></div>`).join('')}</div>`,
  shop:()=>`<div class="sec"><h3>Your climber</h3><p class="small">Swap any time. Tap a robot to make it transform!</p><div class="choice" id="avpick">${ALLAV.map(a=>`<button data-a="${a}" class="${a===p.avatar?'on':''}" aria-label="${avName(a)}">${avH(a)}</button>`).join('')}</div></div>
   <div class="sec"><h3>Climbing buddies</h3><p class="small">A buddy cheers you on during quizzes.</p><div class="grid">
@@ -1384,7 +1536,7 @@ function rewards(tab){const p=P();
  show(`<div class="scr"><div class="bar"><button class="ico" id="back" aria-label="Back">${I.back}</button><h2>Rewards</h2><span class="sp"></span>${chips(p)}</div>
  <div class="tabs">${[['stickers',`Stickers (${p.stickers.length}/${NLEV})`],['badges','Badges ('+p.badges.length+'/'+BADGES.length+')'],['shop','Shop']].map(([k,l])=>`<button class="tab ${k===tab?'on':''}" data-tab="${k}">${l}</button>`).join('')}</div>
  <div class="card sec">${body[tab]()}</div></div>`);
- $('#back').onclick=home;app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>rewards(b.dataset.tab));
+ $('#back').onclick=()=>side();app.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>rewards(b.dataset.tab));
  const ap=$('#avpick');ap&&(ap.onclick=e=>{const b=e.target.closest('button[data-a]');if(!b)return;p.avatar=b.dataset.a;save();setTimeout(()=>rewards('shop'),isBot(p.avatar)?700:0)});
  const buy=(owned,price,use,label)=>{if(owned)return use();
   if(p.coins<price)return modal(`<h3>Not enough coins yet</h3><p>You need ${price-p.coins} more coins for ${label}. Climb some levels to earn more!</p>`,[{t:'OK'}]);
@@ -1406,7 +1558,7 @@ function parents(id){const p=db.profiles.find(x=>x.id===id)||db.profiles[0];
  if(!p)return show(`<div class="scr"><div class="bar"><button class="ico" id="back">${I.back}</button><h2>Grown-ups</h2></div><div class="card">No players yet.</div></div>`),$('#back').onclick=who;
  const S2=Object.values(p.stats),tot=sum(S2.map(x=>x.n)),ok=sum(S2.map(x=>x.ok));
  const tricks=Object.values(p.tricky).sort((a,b)=>b.n-a.n).map(f=>esc(factStr(f.q||Q(f.a,f.op,f.b,{miss:f.miss}))));
- const act=l=>l.m==='clock'?`60-second · ${TOP[l.t].en||TOP[l.t].n} L${l.i+1}`:l.m==='tricky'?'Tricky ones':l.m==='daily'?"Today's climb":`${TOP[l.t].en||TOP[l.t].n} level ${l.i+1}`;
+ const act=l=>l.m==='ko'?'Korean games · '+l.n:l.m==='clock'?`60-second · ${TOP[l.t].en||TOP[l.t].n} L${l.i+1}`:l.m==='tricky'?'Tricky ones':l.m==='daily'?"Today's climb":`${TOP[l.t].en||TOP[l.t].n} level ${l.i+1}`;
  const when=d=>{const x=new Date(d);return x.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+x.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
  const tog=(id,v)=>`<button class="btn alt" id="${id}">${v?'On':'Off'}</button>`;
  show(`<div class="scr"><div class="bar"><button class="ico" id="back" aria-label="Back">${I.back}</button><h2>Grown-ups</h2></div>
@@ -1415,6 +1567,7 @@ function parents(id){const p=db.profiles.find(x=>x.id===id)||db.profiles[0];
   <div class="figs"><div class="fig"><b>${tot?Math.round(ok/tot*100)+'%':'–'}</b>right first time</div><div class="fig"><b>${tot}</b>questions answered</div><div class="fig"><b>${TKEYS.reduce((s,t)=>s+passed(p,t),0)}</b>of ${NLEV} camps passed</div><div class="fig"><b>${p.bestStreak}</b>best answer streak</div><div class="fig"><b>${liveStreak(p)}</b>days in a row (best ${p.dbest})</div></div></div>
  <div class="card sec"><h3>By topic</h3><p class="small">The bar shows the share answered right first time. Time is the average per question.</p>
   ${ALL.map(t=>{const s=p.stats[t]||{n:0,ok:0,ms:0},pc=s.n?Math.round(s.ok/s.n*100):0,ps=passed(p,t),hi=TOP[t].L.map((_,i)=>st(p,t,i)>0).lastIndexOf(true);return`<div class="prow" style="--tc:${TOP[t].hex}"><b>${esc(TOP[t].en||TOP[t].n)}</b><span class="bt"><i style="width:${pc}%"></i></span><span>${s.n?pc+'% · '+(s.ms/s.n/1000).toFixed(1)+'s':'not yet'}</span></div><div class="small" style="margin:-4px 0 6px">${ps} of ${TOP[t].L.length} levels passed${hi>=0?' · highest: '+esc(TOP[t].L[hi][0])+' ('+yr(TOP[t].L[hi][1])+')':''}</div>`}).join('')}</div>
+ ${(k=>{const hard=Object.keys(k.miss).sort((a,b)=>k.miss[b]-k.miss[a]).slice(0,12);return`<div class="card sec"><h3>Korean games (한글 나라)</h3><div class="figs"><div class="fig"><b>${KST.filter(x=>k.st[x.id]).length}</b>of ${KST.length} stages finished</div><div class="fig"><b>${Object.keys(k.w).length}</b>words collected</div><div class="fig"><b>${k.plays}</b>sessions played</div></div>${hard.length?`<p class="small">Letters and words to practise. 오늘의 놀이 brings these back:</p><div class="tricks">${hard.map(x=>`<span lang="ko">${esc(x)}</span>`).join('')}</div>`:''}${(k.log||[]).length?`<div class="log">${k.log.slice(0,6).map(l=>`<div><span>${when(l.d)}</span><span lang="ko">${esc(l.n)}</span><span></span><span>${l.st}★</span></div>`).join('')}</div>`:''}<p class="small">The order follows how Hangul is usually taught: vowels, consonants, final consonants (받침), then double letters and combined vowels, and last sentences and stories. Each session is about 5 minutes and nobody can fail it.</p></div>`})(kp0(p))}
  <div class="card sec"><h3>Tricky facts (${tricks.length})</h3>${tricks.length?`<div class="tricks">${tricks.slice(0,30).map(x=>`<span>${x}</span>`).join('')}</div><p class="small">Missed questions stay here until answered right twice. Children practise them with "Tricky ones".</p>`:'<p>None at the moment.</p>'}</div>
  <div class="card sec"><h3>Recent activity</h3>${p.log.length?`<div class="log">${p.log.slice(0,15).map(l=>`<div><span>${when(l.d)}</span><span>${esc(act(l))}</span><span>${l.s}${l.m==='clock'?'':' / '+l.n}</span><span>${l.m==='level'?l.st+'★':mmss(l.sec)}</span></div>`).join('')}</div>`:'<p>No rounds played yet.</p>'}</div>
  <div class="card sec"><h3>Settings for ${esc(p.name)}</h3>
@@ -1430,12 +1583,12 @@ function parents(id){const p=db.profiles.find(x=>x.id===id)||db.profiles[0];
   <div class="set"><span>Start again from scratch</span><button class="btn red" id="reset">Reset progress</button></div>
   <div class="set"><span>Remove this player</span><button class="btn red" id="delp">Delete player</button></div>
   <p class="small">Progress is saved in this browser on this device only. Each tablet keeps its own players. ${offline()?'Offline play is ready on this device.':'Offline play turns on after the game has been opened once from its web address with internet.'}</p></div>
- <div class="card sec"><h3>How it works</h3><p>There are ${TKEYS.length} mountains with ${NLEV} levels, running from Reception to Year 6 and weighted towards Reception to Year 3. Besides number facts, children count pictures, read number lines, clocks, rulers and coins, build numbers from tens and ones blocks, work with fraction pictures and shapes, and solve word problems with bar models. A round is 10 questions. 6 right opens the next camp, 8 right earns 2 stars, and 9 or 10 right inside the target time earns 3 stars. A wrong answer gets a clue and a second try; a second miss shows a worked explanation while the timer pauses. "Show me how" gives a worked example before starting. Missed questions come back for review over the next few days, in "Tricky ones" and in "Today's climb". Today's climb is 10 questions a day mixing current camps, older camps and due reviews, and it builds a daily streak. Scoring 10 out of 10 with 3 stars offers a jump challenge that skips two camps. After two misses on the same camp, the game suggests the worked example. The Korean mountain is entirely in Korean, with no English words or English spellings: pictures, sounds and simple Korean explain everything. It covers Hangul vowels and consonants, building syllable blocks, reading words, native and Sino-Korean numbers, colours, animals, family words and greetings, days of the week, counting words and telling the time. A recorded natural voice reads English and Korean aloud, sounding the same on every tablet, and keeps working offline once it has been saved.</p></div>
+ <div class="card sec"><h3>How it works</h3><p>The game has separate sides for maths and Korean, and coins, badges and the daily streak are shared. Maths has ${TKEYS.length-1} mountains, and the Korean side has its own quiz mountain, with ${NLEV} levels in all, running from Reception to Year 6 and weighted towards Reception to Year 3. Besides number facts, children count pictures, read number lines, clocks, rulers and coins, build numbers from tens and ones blocks, work with fraction pictures and shapes, and solve word problems with bar models. A round is 10 questions. 6 right opens the next camp, 8 right earns 2 stars, and 9 or 10 right inside the target time earns 3 stars. A wrong answer gets a clue and a second try; a second miss shows a worked explanation while the timer pauses. "Show me how" gives a worked example before starting. Missed questions come back for review over the next few days, in "Tricky ones" and in "Today's climb". Today's climb is 10 questions a day mixing current camps, older camps and due reviews, and it builds a daily streak. Scoring 10 out of 10 with 3 stars offers a jump challenge that skips two camps. After two misses on the same camp, the game suggests the worked example. The Korean side, 한글 나라, is entirely in Korean. 범이 the tiger cub leads short game sessions: meeting letters, tracing them in the right stroke order, popping balloons by sound, building syllable blocks, matching pairs, spelling words onto a train, making sentences and listening to stories. Words learned become cards to collect. The quiz mountain adds numbers, colours, days, counting words and the clock. A natural recorded voice reads English and Korean aloud, sounding the same on every tablet, and keeps working offline once it has been saved. Both voices are computer-generated (Korean: Supertonic by Supertone; English: MeloTTS).</p></div>
  </div>`);
  $('#back').onclick=()=>P()?home():who();
  app.querySelectorAll('[data-pid]').forEach(b=>b.onclick=()=>parents(b.dataset.pid));
  $('#snd').onclick=()=>{p.sound=!p.sound;save();parents(p.id)};
- const EN_T='Well done! 8 plus 5 makes 13, because 8 needs 2 more to make 10.',KO_T='안녕하세요! 하나, 둘, 셋. 사과, 고양이.';
+ const EN_T='Well done! 8 plus 5 makes 13, because 8 needs 2 more to make 10.',KO_T='안녕! 나는 범이야. 같이 놀자!';
  if($('#ven')){$('#ven').onchange=e=>{db.voice.en=e.target.value;save();speak(EN_T)};$('#vko').onchange=e=>{db.voice.ko=e.target.value;save();speak([KO(KO_T)])}}
  $('#vmode').onclick=e=>{const t=e.target.closest('button');if(!t)return;db.voice.mode=t.dataset.m;save();parents(p.id)};
  $('#ten').onclick=()=>speak(EN_T);$('#tko').onclick=()=>speak([KO(KO_T)]);$('#rd').onclick=()=>{p.read=!p.read;save();parents(p.id)};$('#ua').onclick=()=>{p.unlockAll=!p.unlockAll;save();parents(p.id)};
@@ -1443,6 +1596,252 @@ function parents(id){const p=db.profiles.find(x=>x.id===id)||db.profiles[0];
  $('#reset').onclick=()=>modal(`<h3>Reset ${esc(p.name)}'s progress?</h3><p>Stars, coins, stickers, badges and stats will be wiped. This can't be undone.</p>`,[{t:'Reset',c:'red',f:()=>{const n=blank(p.name,p.avatar,p.year);n.id=p.id;Object.assign(p,n);save();parents(p.id)}},{t:'Cancel',c:'alt'}]);
  $('#delp').onclick=()=>modal(`<h3>Delete ${esc(p.name)}?</h3><p>This removes the player and all their progress. This can't be undone.</p>`,[{t:'Delete',c:'red',f:()=>{db.profiles=db.profiles.filter(x=>x.id!==p.id);if(db.cur===p.id)db.cur=null;save();db.profiles.length?parents(db.profiles[0].id):who()}},{t:'Cancel',c:'alt'}]);
 }
+
+/* =====================================================================================
+   한글 나라: the Korean side. A story map of short play sessions with 범이 the tiger cub.
+   Order follows sound-first Hangul teaching: vowels, consonants, 받침, harder letters, then sentences.
+   Every spoken line must be listed by koLines(), so the recorder can make a clip for it.
+   ===================================================================================== */
+const CHO=[...'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ'],JUNG=[...'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ'],JONG=['','ㄱ','ㄲ','ㄳ','ㄴ','ㄵ','ㄶ','ㄷ','ㄹ','ㄺ','ㄻ','ㄼ','ㄽ','ㄾ','ㄿ','ㅀ','ㅁ','ㅂ','ㅄ','ㅅ','ㅆ','ㅇ','ㅈ','ㅊ','ㅋ','ㅌ','ㅍ','ㅎ'];
+const joinJ=(c,v,j)=>syl(CHO.indexOf(c),JUNG.indexOf(v),j?JONG.indexOf(j):0);
+const splitJ=s=>{const[a,b,c]=jamo(s);return[CHO[a],JUNG[b],JONG[c]]};
+const JNAME={'ㄱ':'기역','ㄴ':'니은','ㄷ':'디귿','ㄹ':'리을','ㅁ':'미음','ㅂ':'비읍','ㅅ':'시옷','ㅇ':'이응','ㅈ':'지읒','ㅊ':'치읓','ㅋ':'키읔','ㅌ':'티읕','ㅍ':'피읖','ㅎ':'히읗','ㄲ':'쌍기역','ㄸ':'쌍디귿','ㅃ':'쌍비읍','ㅆ':'쌍시옷','ㅉ':'쌍지읒'};
+/* word -> picture */
+const KW={'아이':'🧒','오이':'🥒','여우':'🦊','우유':'🥛','아기':'👶','고기':'🥩','누나':'👧','다리':'🦵','구두':'👞','오리':'🦆','라디오':'📻','나무':'🌳','나비':'🦋','바나나':'🍌','고구마':'🍠','거미':'🕷️','모기':'🦟','바다':'🌊','사자':'🦁','소':'🐮','버스':'🚌','바지':'👖','모자':'🧢','주스':'🧃','지구':'🌏','하마':'🦛','기차':'🚂','고추':'🌶️','치마':'👗','치즈':'🧀','휴지':'🧻','코':'👃','쿠키':'🍪','토마토':'🍅','기타':'🎸','포도':'🍇','피자':'🍕','커피':'☕',
+'공':'⚽','강아지':'🐶','산':'⛰️','눈':'❄️','손':'✋','문':'🚪','우산':'☂️','사탕':'🍬','당근':'🥕','풍선':'🎈','안경':'👓','곰':'🐻','밤':'🌰','구름':'☁️','달':'🌙','별':'⭐','말':'🐴','물':'💧','귤':'🍊','얼음':'🧊','김밥':'🍙','책':'📚','수박':'🍉','악어':'🐊','밥':'🍚','집':'🏠','컵':'🥤','장갑':'🧤','약':'💊','호박':'🎃','옷':'👕','칫솔':'🪥','버섯':'🍄','로봇':'🤖','꽃':'🌸','숟가락':'🥄',
+'개':'🐕','배':'🍐','새':'🐦','해':'☀️','무지개':'🌈','게':'🦀','레몬':'🍋','케이크':'🎂','침대':'🛏️','빵':'🍞','딸기':'🍓','토끼':'🐰','코끼리':'🐘','꿀벌':'🐝','땅콩':'🥜','씨앗':'🌱','사과':'🍎','귀':'👂','돼지':'🐷','의자':'🪑','병원':'🏥','고양이':'🐱','바위':'🪨','열쇠':'🔑','전화':'☎️','왕관':'👑',
+'먹어요':'😋','자요':'😴','웃어요':'😄','울어요':'😭','달려요':'🏃','노래해요':'🎤','수영해요':'🏊','그려요':'🎨','엄마':'👩','아빠':'👨','할머니':'👵','할아버지':'👴','친구':'👫','물고기':'🐟','원숭이':'🐵','찌개':'🍲','짜장면':'🍜'};
+/* pictures that look too much alike to sit side by side in one question */
+const KSIM=[['강아지','개'],['컵','주스','커피','우유'],['김밥','밥'],['누나','아이','아기','엄마','할머니','친구'],['아빠','할아버지'],['옷','치마'],['물','바다'],['얼음','눈'],['산','바위'],['찌개','짜장면'],['나무','씨앗'],['꽃','씨앗'],['달','별'],['자요','웃어요'],['물고기','고기']];
+const clash=(a,b)=>a!==b&&(KW[a]===KW[b]||KSIM.some(g=>g.includes(a)&&g.includes(b)));
+const apart=ws=>{const o=[];ws.forEach(w=>{if(!o.some(x=>clash(x,w)))o.push(w)});return o};
+const KFOOD=new Set(['오이','우유','고기','바나나','고구마','주스','고추','치즈','쿠키','토마토','포도','피자','사탕','당근','밤','물','귤','김밥','수박','밥','버섯','배','레몬','케이크','빵','딸기','땅콩','사과','찌개','짜장면']);
+/* stage: id (never change: progress is saved under it), sign, new letters, syllables, words, special rounds */
+const KI=[
+ {n:'모음 섬',e:'🏝️',c1:'#ffb703',c2:'#ffd97a',st:[
+  {id:'a1',n:'ㅏ ㅣ',nj:['ㅏ','ㅣ'],sy:['아','이'],w:['아이']},
+  {id:'a2',n:'ㅗ ㅓ',nj:['ㅗ','ㅓ'],sy:['오','어','아','이'],w:['오이','아이']},
+  {id:'a3',n:'ㅜ ㅡ',nj:['ㅜ','ㅡ'],sy:['우','으','오','어'],w:['오이','아이']},
+  {id:'a4',n:'ㅑ ㅕ',nj:['ㅑ','ㅕ'],sy:['야','여','아','어','우'],w:['여우','오이','아이']},
+  {id:'a5',n:'ㅛ ㅠ',nj:['ㅛ','ㅠ'],sy:['요','유','오','우','여'],w:['우유','여우','오이']}]},
+ {n:'자음 섬',e:'⛵',c1:'#2a9d8f',c2:'#8fe0d3',st:[
+  {id:'b1',n:'ㄱ ㄴ',nj:['ㄱ','ㄴ'],sy:['가','거','고','구','기','나','너','노','누','니'],w:['아기','고기','누나']},
+  {id:'b2',n:'ㄷ ㄹ',nj:['ㄷ','ㄹ'],sy:['다','더','도','두','디','라','러','로','루','리'],w:['다리','구두','오리','라디오']},
+  {id:'b3',n:'ㅁ ㅂ',nj:['ㅁ','ㅂ'],sy:['마','머','모','무','미','바','버','보','부','비'],w:['나무','나비','바나나','고구마','거미','모기','바다']},
+  {id:'b4',n:'ㅅ ㅈ',nj:['ㅅ','ㅈ'],sy:['사','서','소','수','스','자','저','조','주','지'],w:['사자','버스','바지','모자','주스','지구']},
+  {id:'b5',n:'ㅊ ㅎ',nj:['ㅊ','ㅎ'],sy:['차','초','추','츠','치','하','허','호','후','휴'],w:['하마','기차','고추','치마','치즈','휴지']},
+  {id:'b6',n:'ㅋ ㅌ ㅍ',nj:['ㅋ','ㅌ','ㅍ'],sy:['카','코','쿠','키','타','토','투','파','포','피'],w:['쿠키','토마토','기타','포도','피자','커피']}]},
+ {n:'받침 섬',e:'🌋',c1:'#e76f51',c2:'#ffc2ab',st:[
+  {id:'c1',n:'받침 ㅇ ㄴ',ba:[['가','ㅇ'],['사','ㄴ']],sy:['공','강','당','풍','산','눈','손','문'],w:['강아지','우산','사탕','당근','풍선','안경','공','문']},
+  {id:'c2',n:'받침 ㅁ ㄹ',ba:[['고','ㅁ'],['다','ㄹ']],sy:['곰','밤','감','김','달','말','물','귤'],w:['구름','얼음','곰','별','말','귤','달']},
+  {id:'c3',n:'받침 ㄱ ㅂ',ba:[['바','ㄱ'],['바','ㅂ']],sy:['박','악','약','국','밥','집','컵','갑'],w:['수박','악어','장갑','호박','김밥','약','집','컵']},
+  {id:'c4',n:'받침 ㅅ ㄷ ㅊ',ba:[['오','ㅅ'],['비','ㅊ']],sy:['옷','못','빛','솥','곧','갓'],w:['칫솔','버섯','로봇','숟가락','옷']}]},
+ {n:'쌍둥이 섬',e:'🌈',c1:'#8e5bd6',c2:'#d9c2ff',st:[
+  {id:'d1',n:'ㅐ ㅔ',nj:['ㅐ','ㅔ'],sy:['개','배','해','새','네','메','테'],w:['무지개','레몬','케이크','침대','새','배','해','책']},
+  {id:'d2',n:'ㄲ ㄸ ㅃ',nj:['ㄲ','ㄸ','ㅃ'],sy:['까','끼','꼬','따','또','빠','뽀','뿌'],w:['딸기','토끼','코끼리','꿀벌','땅콩','빵','꽃']},
+  {id:'d3',n:'ㅆ ㅉ',nj:['ㅆ','ㅉ'],sy:['싸','쏘','씨','쓰','짜','쪼','찌','쭈'],w:['씨앗','찌개','짜장면','딸기']},
+  {id:'d4',n:'ㅘ ㅝ',nj:['ㅘ','ㅝ'],sy:['와','워','과','화','원','왕','권'],w:['사과','병원','전화','왕관']},
+  {id:'d5',n:'ㅟ ㅚ ㅢ',nj:['ㅟ','ㅚ','ㅢ'],sy:['위','외','의','귀','뒤','쥐','뇌'],w:['바위','의자','열쇠','사과']}]},
+ {n:'이야기 섬',e:'🏰',c1:'#d6336c',c2:'#ffb8d2',st:[
+  {id:'e1',n:'가족과 인사',w:['엄마','아빠','할머니','할아버지','아기','친구'],sp:['greet','memory','greet','feed','greet','read']},
+  {id:'e2',n:'움직이는 말',w:['먹어요','자요','웃어요','울어요','달려요','노래해요','수영해요','그려요'],sp:['memory','feed','spell','popw','read']},
+  {id:'e3',n:'몇 마리? 몇 권?',w:['강아지','고양이','나무','사과'],sp:['count','count','memory','count','count']},
+  {id:'e4',n:'문장 기차',w:['토끼','당근','우유','기차','물고기'],sp:['sentence','sentence','read','sentence','sentence']},
+  {id:'e5',n:'이야기 듣기',w:['원숭이','사과','우산','무지개','달','별'],sp:['story','sentence','story']}]}];
+const KST=KI.flatMap((I,i)=>I.st.map((s,j)=>Object.assign(s,{isl:i,no:j})));
+const KGREET=[['🙋','아침에 선생님을 만났어.','안녕하세요!'],['🎁','할머니가 선물을 주셨어.','감사합니다!'],['🦶','친구 발을 밟았어.','미안해!'],['🍚','이제 밥을 먹을 거야.','잘 먹겠습니다!'],['😋','밥을 다 먹었어.','잘 먹었습니다!'],['🌙','이제 잘 시간이야.','안녕히 주무세요!'],['💼','아빠가 회사에 가셔.','다녀오세요!'],['🏠','유치원에서 집에 돌아왔어.','다녀왔습니다!'],['🎂','오늘은 친구 생일이야.','생일 축하해!'],['👋','친구랑 헤어질 시간이야.','내일 또 만나!']];
+const KCOUNT=[['🐶','강아지','마리'],['🐱','고양이','마리'],['📕','책','권'],['🌷','꽃','송이'],['🚗','자동차','대'],['🍎','사과','개'],['✏️','연필','자루'],['🌳','나무','그루']];
+/* the last word is always the verb: that is the rule the game teaches */
+const KSENT=[['🐰🥕','토끼가','당근을','먹어요'],['👶💤','아기가','쿨쿨','자요'],['🐶💨','강아지가','신나게','달려요'],['🐦☁️','새가','하늘을','날아요'],['👧📖','누나가','책을','읽어요'],['🐟🌊','물고기가','바다에서','헤엄쳐요'],['👨🍳','아빠가','밥을','지어요'],['🧒🎨','친구가','그림을','그려요'],['🐱🥛','고양이가','우유를','마셔요'],['🚂💨','기차가','칙칙폭폭','달려요'],['🐻🍯','곰이','꿀을','좋아해요'],['👧📚','언니가','이야기를','들려줘요']];
+const KSTORY=[
+ {t:'배고픈 범이',p:[['🐯💭','범이는 배가 고팠어요.'],['🌳🍎','나무에 빨간 사과가 열렸어요.'],['🐵🍎','원숭이가 사과를 톡 따 줬어요.'],['🐯❤️🐵','둘은 사과를 사이좋게 나눠 먹었어요.']],q:[['누가 사과를 따 줬을까?','🐵',['🐰','🐻']],['둘은 뭘 나눠 먹었을까?','🍎',['🍌','🍇']]]},
+ {t:'비 오는 날',p:[['🌧️','아침부터 비가 주룩주룩 내렸어요.'],['🐰💦','토끼는 우산이 없었어요.'],['🐻☂️🐰','곰이 큰 우산을 씌워 줬어요.'],['🌈','비가 그치고 무지개가 떴어요.']],q:[['토끼는 뭐가 없었을까?','☂️',['🧢','👟']],['비가 그치고 뭐가 떴을까?','🌈',['🌙','⭐']]]},
+ {t:'아기 별',p:[['🌃','깜깜한 밤이 됐어요.'],['⭐💧','아기 별이 길을 잃었어요.'],['🌕✨','달님이 길을 환하게 비춰 줬어요.'],['🌟⭐','아기 별은 엄마 별을 꼭 안았어요.']],q:[['누가 길을 비춰 줬을까?','🌕',['☀️','🔥']],['누가 길을 잃었을까?','⭐',['🐰','🐥']]]}];
+/* 범이 talks like a friend (반말), the way Korean children's apps do */
+const KPR=['잘했어!','딩동댕!','우와, 대단해!','바로 그거야!','최고야!','멋지다!'],KNO=['다시 한번 들어 봐!','아깝다! 한 번 더!','괜찮아, 다시 해 보자!'];
+const KL={hi:'안녕! 나는 범이야. 같이 놀자!',map:'오늘은 어디로 갈까?',meet:'새 글자야! 톡톡 눌러 봐!',ba:'글자 밑에 받침이 쏙! 톡톡 눌러 봐!',trace:'손가락으로 따라 써 봐!',wrote:'우와, 잘 썼다!',pop:'잘 듣고 풍선을 터뜨려 봐!',fish:'잘 듣고 물고기를 잡아 봐!',popw:'잘 듣고 풍선을 터뜨려 봐!',mole:'두더지가 나온다! 잘 듣고 콩!',build:'글자를 만들어 볼까?',oops:'어? 다른 글자가 됐네!',memory:'똑같은 짝을 찾아봐!',spell:'글자를 순서대로 태워 줘!',go:'출발! 칙칙폭폭!',hungry:'아, 배고파!',yum:'냠냠, 맛있다!',where:'어디 있을까?',found:'찾았다!',read:'혼자 읽어 볼까?',greet:'이럴 땐 뭐라고 할까?',count:'하나씩 누르면서 세어 봐!',howmany:'이럴 땐 어떻게 셀까?',sent:'낱말을 순서대로 놓아 봐!',last:'그 말은 맨 끝에 와!',story:'이야기 들려줄게!',quiz:'잘 들었지? 맞혀 봐!',end:'끝까지 해냈어! 정말 멋지다!',card:'새 낱말 카드야!',free:'쓰고 싶은 글자를 골라 봐!',album:'눌러서 들어 봐!'};
+const KNUM=['','하나','둘','셋','넷','다섯'];
+/* sound of a letter: vowels say themselves, consonants say their name and then a syllable */
+const jSay=j=>JNAME[j]?[JNAME[j],joinJ(j,'ㅏ')]:[joinJ('ㅇ',j)];
+/* every line the Korean side can say, for the recorder and the tests */
+function koLines(){const s=new Set([...KPR,...KNO,...Object.values(KL)]);
+ KST.forEach(x=>{(x.sy||[]).forEach(y=>s.add(y));x.w.forEach(w=>{s.add(w);[...w].forEach(c=>{if(x.id[0]!=='e')s.add(c)})});(x.nj||[]).forEach(j=>jSay(j).forEach(y=>s.add(y)));(x.ba||[]).forEach(([b,j])=>{s.add(b);const[c,v]=splitJ(b);s.add(joinJ(c,v,j))})});
+ [...'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ'].forEach(c=>{jSay(c).forEach(y=>s.add(y));VOW.forEach(v=>s.add(joinJ(c,v[0])))});
+ Object.keys(KW).forEach(w=>{s.add(w);[...w].forEach(c=>s.add(c))});KFOOD.forEach(w=>s.add(w+' 줘!'));
+ KGREET.forEach(g=>{s.add(g[1]);s.add(g[2])});KNUM.slice(1).forEach(x=>s.add(x));
+ KCOUNT.forEach(([,n,u])=>{for(let i=1;i<=5;i++){s.add(CNT[i]+' '+u);s.add(n+' '+CNT[i]+' '+u)}});
+ KSENT.forEach(([,...w])=>{w.forEach(x=>s.add(x));s.add(w.join(' ')+'.')});
+ KSTORY.forEach(t=>{s.add(t.t);t.p.forEach(p=>s.add(p[1]));t.q.forEach(q=>s.add(q[0]))});return[...s]}
+
+/* ---------- letter strokes for tracing, in writing order, on a 100 x 100 square ---------- */
+const ring=(cx,cy,r)=>Array.from({length:25},(_,i)=>{const a=-Math.PI/2-i/24*2*Math.PI;return[cx+r*Math.cos(a),cy+r*Math.sin(a)]});
+const STK={'ㄱ':[[[24,24],[76,24],[70,82]]],'ㄴ':[[[27,18],[27,76],[80,76]]],'ㄷ':[[[25,24],[77,24]],[[27,24],[27,77],[79,77]]],'ㄹ':[[[25,20],[75,20],[75,48]],[[25,48],[75,48]],[[25,48],[25,79],[79,79]]],'ㅁ':[[[27,24],[27,77]],[[27,24],[75,24],[75,77]],[[27,77],[75,77]]],'ㅂ':[[[27,18],[27,80]],[[74,18],[74,80]],[[27,48],[74,48]],[[27,80],[74,80]]],'ㅅ':[[[51,18],[42,50],[19,82]],[[46,45],[81,82]]],'ㅇ':[ring(50,50,30)],'ㅈ':[[[22,22],[78,22],[50,52],[20,82]],[[50,52],[81,82]]],'ㅊ':[[[39,10],[61,10]],[[22,29],[78,29],[50,56],[20,85]],[[50,56],[81,85]]],'ㅋ':[[[24,22],[76,22],[70,83]],[[25,51],[73,51]]],'ㅌ':[[[25,20],[77,20]],[[27,48],[75,48]],[[27,20],[27,79],[79,79]]],'ㅍ':[[[20,23],[80,23]],[[38,23],[40,77]],[[62,23],[60,77]],[[16,77],[84,77]]],'ㅎ':[[[39,9],[61,9]],[[20,27],[80,27]],ring(50,63,22)],
+'ㅏ':[[[42,10],[42,90]],[[42,49],[74,49]]],'ㅑ':[[[40,10],[40,90]],[[40,37],[72,37]],[[40,62],[72,62]]],'ㅓ':[[[26,49],[58,49]],[[58,10],[58,90]]],'ㅕ':[[[28,37],[60,37]],[[28,62],[60,62]],[[60,10],[60,90]]],'ㅗ':[[[50,24],[50,66]],[[10,66],[90,66]]],'ㅛ':[[[34,26],[34,66]],[[66,26],[66,66]],[[10,66],[90,66]]],'ㅜ':[[[10,34],[90,34]],[[50,34],[50,84]]],'ㅠ':[[[10,34],[90,34]],[[34,34],[34,82]],[[66,34],[66,82]]],'ㅡ':[[[10,50],[90,50]]],'ㅣ':[[[50,10],[50,90]]],
+'ㅐ':[[[30,12],[30,88]],[[30,49],[64,49]],[[64,8],[64,92]]],'ㅔ':[[[16,49],[42,49]],[[42,12],[42,88]],[[68,8],[68,92]]],'ㅘ':[[[36,38],[36,68]],[[10,68],[62,68]],[[72,10],[72,90]],[[72,49],[92,49]]],'ㅝ':[[[8,34],[60,34]],[[34,34],[34,66]],[[46,56],[74,56]],[[74,10],[74,90]]],'ㅟ':[[[8,40],[62,40]],[[35,40],[35,78]],[[80,10],[80,90]]],'ㅚ':[[[35,30],[35,62]],[[8,62],[62,62]],[[80,10],[80,90]]],'ㅢ':[[[8,62],[62,62]],[[80,10],[80,90]]]};
+[['ㄲ','ㄱ'],['ㄸ','ㄷ'],['ㅃ','ㅂ'],['ㅆ','ㅅ'],['ㅉ','ㅈ']].forEach(([d,s])=>{STK[d]=[0,1].flatMap(k=>STK[s].map(l=>l.map(([x,y])=>[(k?51:3)+(x-18)*.7,y])))});
+
+/* ---------- 범이, drawn here: a tiger cub ---------- */
+const beomi=(c='')=>`<svg class="bm ${c}" viewBox="0 0 140 150" aria-hidden="true"><g class="bmb"><path class="tail" d="M104 122q30 2 24-26" fill="none" stroke="#f59f2c" stroke-width="11" stroke-linecap="round"/><path d="M124 104l8-1" stroke="#5b3a1e" stroke-width="5" stroke-linecap="round"/><ellipse cx="70" cy="120" rx="35" ry="28" fill="#f9a93a"/><ellipse cx="70" cy="125" rx="21" ry="20" fill="#fff3da"/><path d="M37 114l11 3M37 125l10 0M103 114l-11 3M103 125l-10 0" stroke="#5b3a1e" stroke-width="4.5" stroke-linecap="round"/><ellipse cx="52" cy="145" rx="13" ry="6.5" fill="#f9a93a"/><ellipse cx="88" cy="145" rx="13" ry="6.5" fill="#f9a93a"/></g>
+<g class="bmh"><circle cx="30" cy="25" r="15" fill="#f9a93a"/><circle cx="30" cy="25" r="8" fill="#ffd9c7"/><circle cx="110" cy="25" r="15" fill="#f9a93a"/><circle cx="110" cy="25" r="8" fill="#ffd9c7"/><ellipse cx="70" cy="56" rx="54" ry="46" fill="#f9a93a"/><ellipse cx="70" cy="74" rx="32" ry="22" fill="#fff3da"/><path d="M70 13v15M56 15l3 12M84 15l-3 12M18 50l13 3M18 64l12 0M122 50l-13 3M122 64l-12 0" stroke="#5b3a1e" stroke-width="5" stroke-linecap="round"/><g class="eye"><ellipse cx="49" cy="52" rx="6.5" ry="8.5" fill="#33241a"/><ellipse cx="91" cy="52" rx="6.5" ry="8.5" fill="#33241a"/><circle cx="51.5" cy="48.5" r="2.6" fill="#fff"/><circle cx="93.5" cy="48.5" r="2.6" fill="#fff"/></g><circle cx="34" cy="70" r="8" fill="#ff8f7a" opacity=".55"/><circle cx="106" cy="70" r="8" fill="#ff8f7a" opacity=".55"/><path d="M64 65h12l-6 7z" fill="#5b3a1e" stroke="#5b3a1e" stroke-width="2" stroke-linejoin="round"/><path class="m1" d="M70 72q-2 9-12 8M70 72q2 9 12 8" fill="none" stroke="#5b3a1e" stroke-width="3" stroke-linecap="round"/><ellipse class="m2" cx="70" cy="83" rx="13" ry="10" fill="#8c2f2f"/></g></svg>`;
+
+/* ---------- session engine ---------- */
+let G=null;
+const kp0=p=>{if(!p.ko)p.ko={st:{},w:{},miss:{},plays:0,hi:0};return p.ko};
+const kStars=p=>p.ko?sum(Object.values(p.ko.st)):0;
+const kOpen=(p,s)=>p.unlockAll||s.no===0||kp0(p).st[s.id]>0||kp0(p).st[KI[s.isl].st[s.no-1].id]>0;
+const kNext=p=>KST.find(s=>kOpen(p,s)&&!kp0(p).st[s.id])||KST[KST.length-1];
+const say=(...t)=>speak(t.map(KO));
+const kEl=(h)=>{const d=document.createElement('div');d.innerHTML=h.trim();return d.firstChild};
+const later=(f,ms)=>{const g=G;setTimeout(()=>{if(G===g&&g)f()},ms)};
+function bmDo(c,ms=900){const b=$('#kbm .bm');if(!b)return;b.classList.remove(c);void b.getBoundingClientRect();b.classList.add(c);setTimeout(()=>b.classList.remove(c),ms)}
+/* what 범이 says: shown in the bubble, and read out again with the speaker button */
+function tell(txt,...said){const b=$('#kbub');if(b)b.textContent=txt;G.again=said.length?said:[txt];say(...G.again);bmDo('talk',1500)}
+/* a child can build a block that is no real word, so it may have no recording */
+const canSay=x=>!gvOn()||!GV.keys||GV.keys.has('k:'+x);
+/* what to listen for. shown in writing only when this device has no Korean voice at all */
+function aim(...t){G.again=t;if(!hasKo()){const b=$('#kbub');if(b)b.textContent=t.join(' ')}}
+const again=()=>{if(G&&G.again){say(...G.again);bmDo('talk',1200)}};
+const good=(...next)=>{snd('ok');bmDo('jump');say(pick(KPR),...next)};
+function oops(item,...t){G.miss++;snd('bad');bmDo('shakeh');const k=kp0(P());if(item)k.miss[item]=Math.min(5,(k.miss[item]||0)+1);say(...(t.length?t:[pick(KNO),...(G.again||[]).slice(-1)]))}
+const knew=item=>{const k=kp0(P());if(k.miss[item]&&--k.miss[item]<=0)delete k.miss[item]};
+function burst(x,y,set='⭐✨💛'){if(reduce)return;const s=[...set];for(let i=0;i<8;i++){const e=kEl(`<i class="brst" style="left:${x}px;top:${y}px">${pick(s)}</i>`);document.body.appendChild(e);const a=i/8*6.28,r=50+Math.random()*40;requestAnimationFrame(()=>requestAnimationFrame(()=>{e.style.transform=`translate(${Math.cos(a)*r}px,${Math.sin(a)*r}px) scale(.3)`;e.style.opacity=0}));setTimeout(()=>e.remove(),700)}}
+const burstAt=el=>{const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)};
+
+function kPlay(o){hush();S=null;clearInterval(timer);G={rounds:o.rounds,i:0,miss:0,o,again:null};document.body.dataset.sky='hangul';
+ show(`<div class="scr kg" lang="ko"><div class="ktop"><button class="ico" id="kx" aria-label="그만하기">${I.x}</button><div class="kpath"><i id="kfill"></i>${o.rounds.map((_,i)=>`<b data-r="${i}"></b>`).join('')}<span id="kwalk">🐾</span></div><button class="ico" id="kag" aria-label="다시 듣기">${I.spk}</button></div>
+ <div class="ktalk"><button id="kbm" aria-label="다시 듣기">${beomi()}</button><p class="kbub" id="kbub"></p></div><div class="kstage" id="kst"></div></div>`);
+ $('#kx').onclick=()=>modal('<h3 lang="ko">그만할까?</h3><p lang="ko">지금 나가면 처음부터 다시 해야 해.</p>',[{t:'계속 놀기',c:'go'},{t:'나가기',c:'alt',f:()=>{G=null;hush();o.back()}}]);
+ $('#kag').onclick=$('#kbm').onclick=again;kRound()}
+function kRound(){const g=G,n=g.rounds.length;$('#kfill').style.width=g.i/n*100+'%';$('#kwalk').style.left=g.i/n*100+'%';app.querySelectorAll('.kpath b').forEach((b,i)=>b.classList.toggle('on',i<g.i));
+ if(g.i>=n)return later(()=>g.o.end(g),500);const el=$('#kst');el.className='kstage';el.innerHTML='';app.scrollTop=0;
+ let over=false;g.rounds[g.i](el,(wait=1100)=>{if(over||G!==g)return;over=true;later(()=>{g.i++;kRound()},wait)})}
+
+/* drag a tile onto a target, or just tap it. drop(target or null) returns true when the tile is used up */
+function dragger(el,targets,drop){let sx,sy,on=false,mv=false;
+ const end=e=>{if(!on)return;on=false;el.classList.remove('drg');let hit=null;if(mv&&e.type!=='pointercancel'){hit=targets().find(t=>{const r=t.getBoundingClientRect(),m=24;return e.clientX>r.left-m&&e.clientX<r.right+m&&e.clientY>r.top-m&&e.clientY<r.bottom+m})||null}
+  el.style.transform='';if(e.type==='pointercancel'||(mv&&!hit))return;drop(hit)};
+ el.addEventListener('pointerdown',e=>{if(el.disabled||el.classList.contains('used'))return;on=true;mv=false;sx=e.clientX;sy=e.clientY;try{el.setPointerCapture(e.pointerId)}catch(_){}});
+ el.addEventListener('pointermove',e=>{if(!on)return;const x=e.clientX-sx,y=e.clientY-sy;if(!mv&&Math.hypot(x,y)>9){mv=true;el.classList.add('drg')}if(mv)el.style.transform=`translate(${x}px,${y}px) scale(1.08)`});
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+ el.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&!el.classList.contains('used')){e.preventDefault();drop(null)}})}
+
+/* ---------- the mini-games. each gets (element, done) ---------- */
+const KG={
+/* tap a new letter awake */
+meet:(j,w)=>(el,done)=>{const nm=JNAME[j],sd=jSay(j);let n=0;tell(KL.meet,KL.meet,...sd);
+ el.innerHTML=`<button class="kbig" id="kb"><span>${j}</span></button><p class="kcap">${nm?`${nm} · <b>${joinJ(j,'ㅏ')}</b>`:`<b>${joinJ('ㅇ',j)}</b>`}</p><div class="kpips">${'<i></i>'.repeat(3)}</div>`;
+ $('#kb').onclick=e=>{if(n>=3)return;n++;e.currentTarget.style.setProperty('--h',n*70);bump('#kb');snd('coin');burstAt(e.currentTarget);el.querySelectorAll('.kpips i')[n-1].classList.add('on');if(n<3)say(...sd);else{if(w){el.querySelector('.kcap').innerHTML=`<span class="kpic">${KW[w]}</span> ${[...w].map(c=>splitJ(c).includes(j)?`<b>${c}</b>`:c).join('')}`;good(...sd,w)}else good(...sd);done(w?2900:2000)}}},
+/* a 받침 slides under a syllable */
+bat:(b,j)=>(el,done)=>{const[c,v]=splitJ(b),t=joinJ(c,v,j);let on=0,n=0;tell(KL.ba,KL.ba,b);
+ el.innerHTML=`<button class="kbig" id="kb"><span>${b}</span></button><button class="ktile kdropin" id="kj">${j}</button><div class="kpips">${'<i></i>'.repeat(3)}</div>`;
+ const tap=()=>{if(n>=3)return;n++;on=!on||n===3;const s=$('#kb span');s.textContent=on?t:b;$('#kj').classList.toggle('in',!!on);bump('#kb');snd('coin');el.querySelectorAll('.kpips i')[n-1].classList.add('on');if(n<3)say(on?t:b);else{good(b,t);done(2400)}};$('#kb').onclick=$('#kj').onclick=tap},
+/* write it with a finger, stroke by stroke */
+trace:(j,free)=>(el,done)=>{tell(KL.trace,KL.trace,...jSay(j));
+ el.innerHTML='<canvas class="ktrace" id="kc" width="600" height="600"></canvas>';const cv=$('#kc'),x=cv.getContext('2d'),K=6,sk=STK[j].map(l=>{const o=[];for(let i=0;i<l.length-1;i++){const[a,b]=l[i],[c,d]=l[i+1],m=Math.max(1,Math.round(Math.hypot(c-a,d-b)/4));for(let k=0;k<m;k++)o.push([a+(c-a)*k/m,b+(d-b)*k/m])}o.push(l[l.length-1]);return o});
+ let s=0,k=0,fin=false,down=false,t0=now();const col=['#ff5d73','#2d9cdb','#1fb56b','#ff8a3d','#8e5bd6','#e84393','#0b7285','#f59f00'];
+ const path=(pts,c,w)=>{x.strokeStyle=c;x.lineWidth=w*K;x.lineCap=x.lineJoin='round';x.beginPath();pts.forEach(([a,b],i)=>i?x.lineTo(a*K,b*K):x.moveTo(a*K,b*K));x.stroke()};
+ const draw=()=>{if(!cv.isConnected)return;x.clearRect(0,0,600,600);x.setLineDash([10,14]);x.strokeStyle='#d9e2ef';x.lineWidth=3;x.beginPath();x.moveTo(300,10);x.lineTo(300,590);x.moveTo(10,300);x.lineTo(590,300);x.stroke();x.setLineDash([]);
+  sk.forEach(l=>path(l,'#e4e9f2',14));sk.slice(0,s).forEach((l,i)=>path(l,col[i%8],12));
+  if(!fin){const l=sk[s];if(k>0)path(l.slice(0,k+1),col[s%8],12);const f=((now()-t0)/1400)%1.25,g=l[Math.min(l.length-1,k+Math.floor(Math.min(1,f)*(l.length-1-k)))];
+   x.fillStyle='#fff';x.strokeStyle=col[s%8];x.lineWidth=7;x.beginPath();x.arc(l[k][0]*K,l[k][1]*K,34,0,7);x.fill();x.stroke();x.fillStyle=col[s%8];x.font='700 40px Jua,sans-serif';x.textAlign='center';x.textBaseline='middle';x.fillText(s+1,l[k][0]*K,l[k][1]*K+2);
+   x.font='70px sans-serif';x.fillText('👆',g[0]*K+8,g[1]*K+48)}
+  if(!fin||down)requestAnimationFrame(draw)};
+ const at=e=>{const r=cv.getBoundingClientRect(),px=(e.clientX-r.left)/r.width*100,py=(e.clientY-r.top)/r.height*100;if(fin)return;let l=sk[s],moved=true;while(moved&&!fin){moved=false;for(let q=Math.min(l.length-1,k+3);q>=k;q--)if(Math.hypot(l[q][0]-px,l[q][1]-py)<13&&(q>k||q===l.length-1)){k=q;moved=q<l.length-1;break}
+   if(k>=l.length-1){s++;k=0;snd('coin');if(s>=sk.length){fin=true;requestAnimationFrame(draw);burstAt(cv);snd('ok');bmDo('jump');say(KL.wrote,...jSay(j).slice(-1));done(1900);return}t0=now();down=false;return}}};
+ cv.addEventListener('pointerdown',e=>{down=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}at(e)});cv.addEventListener('pointermove',e=>{if(down)at(e)});['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{down=false}));draw()},
+/* balloons float up, or fish swim by: tap the ones you hear */
+pop:(items,skin='pop',lbl)=>(el,done)=>{const L=lbl||(x=>x),need=5;let got=0,tg=pick(items),last=0,t0=now(),miss=0,alive=[];const fish=skin==='fish';
+ el.classList.add('kfield',fish?'ksea':'ksky');el.innerHTML=`<div class="kgoal">${'<i></i>'.repeat(need)}</div>`;tell(KL[skin],KL[skin],tg);aim(tg);
+ const add=y0=>{const on=alive.filter(a=>a.t===tg&&!a.dead).length,t=on<1||Math.random()<.35?tg:pick(items),W=el.clientWidth,H=el.clientHeight,b=kEl(`<button class="${fish?'kfish':'kball'}${t.length>2?' long':''}" style="--h:${R(0,11)*30}"><span>${L(t)}</span></button>`);el.appendChild(b);
+  const dir=Math.random()<.5?1:-1,o=fish?{t,b,x:y0!=null?W*y0*.8:dir>0?-130:W+20,y:R(50,Math.max(60,H-120)),vx:dir*R(55,85),vy:0}:{t,b,x:R(4,Math.max(10,W-108)),y:y0==null?H+10:H*y0,vx:0,vy:-R(55,80)};if(fish&&dir<0)b.classList.add('fl');o.ph=Math.random()*6;alive.push(o);
+  b.addEventListener('pointerdown',()=>{if(o.dead||got>=need)return;if(o.t===tg){o.dead=true;b.classList.add('pp');burstAt(b);knew(tg);setTimeout(()=>b.remove(),260);el.querySelectorAll('.kgoal i')[got].classList.add('on');got++;miss=0;if(got>=need){good();done(1200)}else{const nx=got%2?tg:pick(items);tg=nx;aim(tg);snd('ok');say(tg)}}
+   else{miss++;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');oops(tg,o.t);later(()=>{if(got<need)say(tg)},1100);if(miss>1)alive.forEach(a=>a.b.classList.toggle('hintg',a.t===tg&&!a.dead))}})};
+ let pt=now();const step=()=>{if(!el.isConnected||!G||!el.contains(el.firstChild)||got>=need)return;const t=now(),dt=Math.min(.05,(t-pt)/1000);pt=t;if(!$('#modal').hidden){requestAnimationFrame(step);return}
+  if(t-last>950&&alive.length<9){last=t;add()}
+  alive=alive.filter(o=>{o.x+=o.vx*dt;o.y+=o.vy*dt;const w=Math.sin((t-t0)/600+o.ph)*9;o.b.style.transform=`translate(${o.x+(fish?0:w)}px,${o.y+(fish?w:0)}px)`;const out=fish?(o.vx>0?o.x>el.clientWidth+20:o.x<-140):o.y<-130;if(out)o.b.remove();return!out&&!o.dead});requestAnimationFrame(step)};add(.35);add(.65);requestAnimationFrame(step)},
+/* moles pop out of their holes */
+mole:items=>(el,done)=>{const need=5;let got=0,tg=pick(items);el.classList.add('kgarden');el.innerHTML=`<div class="kgoal">${'<i></i>'.repeat(need)}</div><div class="kholes">${Array.from({length:6},(_,i)=>`<button class="khole" data-i="${i}"><span class="kmole"><em>🐹</em><b></b></span></button>`).join('')}</div>`;tell(KL.mole,KL.mole,tg);aim(tg);
+ const H=[...el.querySelectorAll('.khole')],up=H.map(()=>null);
+ const turn=()=>{if(!el.isConnected||got>=need||!G||!H[0].isConnected)return;if($('#modal').hidden){H.forEach((h,i)=>{if(up[i]&&now()>up[i].end){up[i]=null;h.classList.remove('up')}});const free=H.map((_,i)=>i).filter(i=>!up[i]);if(up.filter(Boolean).length<3&&free.length){const i=pick(free),t=!up.some(u=>u&&u.t===tg)&&Math.random()<.75?tg:pick(items);up[i]={t,end:now()+2900};H[i].querySelector('b').textContent=t;H[i].classList.add('up')}}setTimeout(turn,480)};
+ H.forEach((h,i)=>h.addEventListener('pointerdown',()=>{const u=up[i];if(!u||got>=need)return;if(u.t===tg){up[i]=null;h.classList.remove('up');burstAt(h);knew(tg);el.querySelectorAll('.kgoal i')[got].classList.add('on');got++;if(got>=need){good();done(1200)}else{tg=pick(items);aim(tg);snd('ok');say(tg)}}else{h.classList.remove('shake');void h.offsetWidth;h.classList.add('shake');oops(tg,u.t);later(()=>{if(got<need)say(tg)},1100)}}));turn()},
+/* put letters together into a block */
+build:(items,n=3)=>(el,done)=>{const T=shuf(items).slice(0,n);let r=0;const go=()=>{const t=T[r],[c,v,j]=splitJ(t),pool=items.map(splitJ),flat='ㅗㅛㅜㅠㅡ'.includes(v),mix='ㅘㅝㅚㅟㅢ'.includes(v);
+  const opt=(ok,all,ex)=>shuf([ok,...shuf([...new Set([...all,...ex])].filter(x=>x&&x!==ok)).slice(0,2)]),cs=opt(c,pool.map(x=>x[0]),['ㄱ','ㄴ','ㅇ']),vs=opt(v,pool.map(x=>x[1]).filter(x=>'ㅗㅛㅜㅠㅡ'.includes(x)===flat&&'ㅘㅝㅚㅟㅢ'.includes(x)===mix&&!('ㅐㅔ'.includes(x)&&'ㅐㅔ'.includes(v))),flat?['ㅗ','ㅜ','ㅡ']:mix?['ㅘ','ㅝ','ㅟ']:['ㅏ','ㅓ','ㅣ']),same=[['ㅐ','ㅔ'],['ㅚ','ㅙ','ㅞ'],['ㄷ','ㅅ','ㅆ','ㅈ','ㅊ','ㅌ','ㅎ'],['ㄱ','ㄲ','ㅋ'],['ㅂ','ㅍ']],heard=(x,y)=>x!==y&&same.some(q=>q.includes(x)&&q.includes(y)),js=j?opt(j,pool.map(x=>x[2]).filter(x=>!heard(x,j)),['ㅇ','ㄴ','ㄹ']):[];
+  if(!r)tell(KL.build,KL.build,t);aim(t);
+  el.innerHTML=`<div class="kblock ${flat?'flat':mix?'mix':'side'}${j?' bat':''}"><button class="kslot s0" data-s="0" aria-label="첫 글자"></button><button class="kslot s1" data-s="1" aria-label="모음"></button>${j?'<button class="kslot s2" data-s="2" aria-label="받침"></button>':''}</div><div class="ktiles">${[[cs,0],[vs,1],[js,2]].map(([a,s])=>a.length?`<div>${a.map(x=>`<button class="ktile t${s}" data-s="${s}">${x}</button>`).join('')}</div>`:'').join('')}</div>`;
+  const put=['','',''],SL=[...el.querySelectorAll('.kslot')];
+  const chk=()=>{if(!put[0]||!put[1]||(j&&!put[2]))return;const m=joinJ(put[0],put[1],put[2]),blk=el.querySelector('.kblock');if(m===t){blk.innerHTML=`<span class="kdone">${t}</span>`;burstAt(blk);knew(t);r++;if(r<T.length){snd('ok');bmDo('jump');say(t,pick(KPR),T[r]);later(go,1900)}else{good(t);done(1700)}}
+   else{oops(t,...(canSay(m)?[m]:[]),KL.oops,t);const w=[put[0]!==c,put[1]!==v,j&&put[2]!==j];later(()=>{w.forEach((b,i)=>{if(b){el.querySelectorAll(`.ktile[data-s="${i}"]`).forEach(x=>x.classList.remove('used'));put[i]='';SL[i].textContent=''}})},900)}};
+  el.querySelectorAll('.ktile').forEach(b=>dragger(b,()=>SL,hit=>{const s=+b.dataset.s;if(put[s]||(hit&&+hit.dataset.s!==s)){return}put[s]=b.textContent;SL[s].textContent=put[s];b.classList.add('used');snd('coin');chk()}))};go()},
+/* turn over cards: word and picture make a pair */
+memory:words=>(el,done)=>{const W=apart(shuf(words)).slice(0,3),C_=shuf(W.flatMap(w=>[[w,w,0],[w,KW[w],1]]));let a=null,lock=false,left=W.length;tell(KL.memory);
+ el.innerHTML=`<div class="kmem">${C_.map(([,f,pic],i)=>`<button data-i="${i}" aria-label="카드"><span class="bk">🐾</span><span class="fr ${pic?'pic':''}">${f}</span></button>`).join('')}</div>`;const seen={};
+ el.querySelectorAll('.kmem button').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,w=C_[i][0];if(lock||b.classList.contains('op'))return;b.classList.add('op');snd('coin');if(!a){a=b;say(w);return}const p=a,pw=C_[+a.dataset.i][0];a=null;
+  if(pw===w){left--;[p,b].forEach(x=>x.classList.add('ok'));burstAt(b);knew(w);if(!left){good();done(1400)}else say(w,pick(KPR))}else{lock=true;say(w);if(seen[w]&&seen[pw])G.miss+=.5;seen[w]=seen[pw]=1;later(()=>{[p,b].forEach(x=>x.classList.remove('op'));lock=false},1100)}})},
+/* load the syllables onto the train in order */
+spell:(words,n=2)=>(el,done)=>{const W=shuf(words.filter(w=>w.length>1)).slice(0,n);let r=0;const go=()=>{const w=W[r],cs=[...w],ex=shuf([...new Set(words.join('')+'나고리마')].filter(c=>!cs.includes(c))).slice(0,2);let k=0;if(!r)tell(KL.spell,KL.spell,w);aim(w);
+  el.innerHTML=`<div class="kpic big">${KW[w]}</div><div class="ktrain"><span class="keng">🚂</span>${cs.map(()=>'<span class="kcar"></span>').join('')}</div><div class="ktiles"><div>${shuf([...cs,...ex]).map(c=>`<button class="ktile">${c}</button>`).join('')}</div></div>`;const cars=[...el.querySelectorAll('.kcar')];
+  el.querySelectorAll('.ktile').forEach(b=>dragger(b,()=>cars,()=>{if(k>=cs.length)return;if(b.textContent!==cs[k]){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');oops(w,b.textContent,pick(KNO),w);return}cars[k].textContent=cs[k];cars[k].classList.add('on');b.classList.add('used');k++;snd('coin');
+   if(k<cs.length)say(cs[k-1]);else{knew(w);r++;const last=r>=W.length;say(w,KL.go);bmDo('jump');el.querySelector('.ktrain').classList.add('gogo');burstAt(cars[0]);if(last)done(2300);else later(()=>{go();say(W[r])},2300)}}))};go()},
+/* give 범이 the word it asks for */
+feed:(words,n=3)=>(el,done)=>{const T=shuf(words).slice(0,n);let r=0;const go=()=>{const w=T[r],f=KFOOD.has(w),ch=shuf([w,...shuf(words.filter(x=>x!==w)).slice(0,2)]),ask=f?[w+' 줘!']:[w,KL.where];tell(f?KL.hungry:KL.where,...(f&&!r?[KL.hungry]:[]),...ask);aim(...ask);
+  el.innerHTML=`<div class="kfeed">${beomi('open')}<span class="kplate" id="kpl"></span></div><div class="kcards">${ch.map(x=>`<button class="kcard" data-w="${x}">${x}</button>`).join('')}</div>`;
+  el.querySelectorAll('.kcard').forEach(b=>dragger(b,()=>[el.querySelector('.kfeed')],()=>{if(b.dataset.w!==w){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');oops(w,b.dataset.w,pick(KNO),...ask.slice(0,1));return}el.querySelectorAll('.kcard').forEach(x=>x.classList.add('used'));$('#kpl').textContent=KW[w];$('#kpl').classList.add(f?'eat':'hop');burstAt(el.querySelector('.kfeed'));knew(w);snd('ok');say(f?KL.yum:KL.found,w);r++;if(r<T.length)later(go,2100);else done(2000)}))};go()},
+/* read alone, no sound until asked: which picture is it? */
+read:(words,n=3)=>(el,done)=>{const T=shuf(words).slice(0,n),all=Object.keys(KW).filter(x=>!x.endsWith('요')===!T[0].endsWith('요'));let r=0;const go=()=>{const w=T[r];let bad=0;const ch=shuf([w,...shuf([...new Set([...words,...shuf(all).slice(0,4)])].filter(x=>x!==w&&!clash(x,w))).slice(0,3)]);if(!r)tell(KL.read);G.again=[w];
+  el.innerHTML=`<div class="kword">${[...w].map(c=>`<button data-c="${c}">${c}</button>`).join('')}</div><div class="kpics">${ch.map(x=>`<button data-w="${x}">${KW[x]}</button>`).join('')}</div>`;
+  el.querySelectorAll('.kword button').forEach(b=>b.onclick=()=>say(b.dataset.c));
+  el.querySelectorAll('.kpics button').forEach(b=>b.onclick=()=>{if(b.classList.contains('no')||el.querySelector('.kpics .ok'))return;if(b.dataset.w!==w){b.classList.add('no');bad++;oops(w,...(bad>1?[w]:[pick(KNO)]));return}b.classList.add('ok');burstAt(b);if(!bad)knew(w);r++;good(w);if(r<T.length)later(go,1700);else done(1700)})};go()},
+/* what do you say? */
+greet:()=>(el,done)=>{const g=pick(KGREET.filter(x=>!(G.used||[]).includes(x)));(G.used=G.used||[]).push(g);tell(g[1],g[1],KL.greet);const ch=shuf([g,...shuf(KGREET.filter(x=>x!==g)).slice(0,2)]);
+ el.innerHTML=`<div class="kpic big">${g[0]}</div><p class="kask">${KL.greet}</p><div class="kcards col">${ch.map((x,i)=>`<button class="kcard" data-i="${i}">${x[2]}</button>`).join('')}</div>`;
+ el.querySelectorAll('.kcard').forEach(b=>b.onclick=()=>{if(b.classList.contains('no')||el.querySelector('.ok'))return;const x=ch[+b.dataset.i];if(x!==g){b.classList.add('no');oops(null,x[2],pick(KNO));return}b.classList.add('ok');burstAt(b);good(g[2]);done(2400)})},
+/* touch and count, then pick how Koreans count that thing */
+count:()=>(el,done)=>{const[e,nm,u]=pick(KCOUNT.filter(x=>!(G.used||[]).includes(x[1])));(G.used=G.used||[]).push(nm);const n=R(2,5);let k=0;tell(KL.count);
+ el.innerHTML=`<div class="kcnt">${`<button aria-label="${nm}">${e}<b></b></button>`.repeat(n)}</div><div class="kcards" id="kq" hidden></div>`;
+ el.querySelectorAll('.kcnt button').forEach(b=>b.onclick=()=>{if(b.classList.contains('on'))return;k++;b.classList.add('on');b.querySelector('b').textContent=k;snd('coin');say(KNUM[k]);if(k<n)return;
+  const ok=CNT[n]+' '+u,wu=pick(KCOUNT.filter(x=>x[2]!==u&&x[2]!=='개'))[2],ch=shuf([ok,CNT[n===5?4:n+1]+' '+u,CNT[n]+' '+wu]);later(()=>{tell(KL.howmany);const q=$('#kq');q.hidden=false;q.innerHTML=ch.map(x=>`<button class="kcard">${x}</button>`).join('');
+   q.querySelectorAll('button').forEach(c=>c.onclick=()=>{if(c.classList.contains('no')||q.querySelector('.ok'))return;if(c.textContent!==ok){c.classList.add('no');oops(null,c.textContent,pick(KNO));return}c.classList.add('ok');burstAt(c);good(`${nm} ${ok}`);done(2500)})},900)})},
+/* build a sentence: the doing word goes last */
+sentence:()=>(el,done)=>{const s=pick(KSENT.filter(x=>!(G.used||[]).includes(x)));(G.used=G.used||[]).push(s);const w=s.slice(1),full=w.join(' ')+'.';tell(KL.sent,KL.sent,full);aim(full);let put=[];
+ el.innerHTML=`<div class="kpic big" id="kp">${s[0]}</div><div class="ksent">${w.map(()=>'<span></span>').join('')}</div><div class="ktiles"><div>${shuf(w).map(x=>`<button class="ktile wd">${x}</button>`).join('')}</div></div>`;const sl=[...el.querySelectorAll('.ksent span')];
+ el.querySelectorAll('.ktile').forEach(b=>dragger(b,()=>sl,()=>{const x=b.textContent;if(put.length>=w.length)return;if(x===w[w.length-1]&&put.length<w.length-1){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');oops(null,KL.last);return}put.push(x);b.classList.add('used');sl[put.length-1].textContent=x;sl[put.length-1].classList.add('on');snd('coin');
+  if(put.length<w.length)say(x);else{sl.forEach((q,i)=>q.textContent=w[i]);$('#kp').classList.add('hopp');burstAt($('#kp'));good(full);done(3300)}}))},
+/* a very short story, then two questions */
+story:()=>(el,done)=>{const t=pick(KSTORY.filter(x=>!(G.used||[]).includes(x)));(G.used=G.used||[]).push(t);let i=-1,q=0;tell(KL.story,KL.story,t.t);el.innerHTML=`<div class="kbook"><div class="kpic big">📖</div><p class="kask">${t.t}</p><button class="btn go" id="kn">읽어 볼까?</button></div>`;
+ const page=()=>{i++;if(i>=t.p.length)return ask();const[e,x]=t.p[i];$('#kbub').textContent=t.t;G.again=[x];say(x);el.innerHTML=`<div class="kbook"><div class="kpic big hopp">${e}</div><p class="kask">${x}</p><div class="kpips">${t.p.map((_,z)=>`<i class="${z<=i?'on':''}"></i>`).join('')}</div><button class="btn go" id="kn">${i<t.p.length-1?'다음':'다 읽었다!'}</button></div>`;$('#kn').onclick=page};$('#kn').onclick=page;
+ const ask=()=>{const[x,ok,no]=t.q[q];tell(x,...(q?[]:[KL.quiz]),x);G.again=[x];el.innerHTML=`<p class="kask">${x}</p><div class="kpics">${shuf([ok,...no]).map(e=>`<button>${e}</button>`).join('')}</div>`;el.querySelectorAll('.kpics button').forEach(b=>b.onclick=()=>{if(b.classList.contains('no')||el.querySelector('.ok'))return;if(b.textContent!==ok){b.classList.add('no');oops(null);return}b.classList.add('ok');burstAt(b);good();q++;if(q<t.q.length)later(ask,1400);else done(1300)})}}
+};
+
+/* ---------- which games a stage plays: new letters first, then a changing mix ---------- */
+function kRounds(s,pl){const W=s.w,long=W.filter(w=>w.length>1),sp=n=>pl%2===n;
+ if(s.sp)return s.sp.map(k=>k==='memory'?KG.memory(W):k==='feed'?KG.feed(W):k==='read'?KG.read(W):k==='spell'?KG.spell(W):k==='popw'?KG.pop(shuf(W).slice(0,4),'popw'):KG[k]());
+ const r=[];(s.nj||[]).forEach((j,i)=>{r.push(KG.meet(j,W.find(w=>[...w].some(c=>splitJ(c).includes(j)))));if(!pl||i===pl%s.nj.length)r.push(KG.trace(j))});(s.ba||[]).forEach(([b,j])=>r.push(KG.bat(b,j)));
+ const few=shuf(s.sy).slice(0,4);r.push(KG.pop(few,sp(0)?'pop':'fish'));r.push(KG.build(s.sy,Math.min(3,s.sy.length)));if(s.sy.length>3&&r.length<8)r.push(KG.mole(shuf(s.sy).slice(0,4)));
+ if(W.length>2)r.push(sp(0)?KG.memory(W):KG.feed(W));if(long.length)r.push(KG.spell(long,Math.min(2,long.length)));if(W.length>2)r.push(sp(0)?KG.feed(W):KG.read(W));else r.push(KG.read(W,W.length));return r}
+function kStage(s){const p=P(),k=kp0(p);kPlay({rounds:kRounds(s,k.st[s.id]?R(1,9):0),back:kHome,end:g=>{const st=g.miss<=2?3:g.miss<=6?2:1,first=!k.st[s.id],nw=s.w.filter(w=>!k.w[w]);k.st[s.id]=Math.max(k.st[s.id]||0,st);nw.forEach(w=>{k.w[w]=1});kDone(st,nw,(first?10:4)+st*2,()=>kStage(s),s)}})}
+/* today's game: five rounds from what this child has met, leaning on what was missed */
+function kToday(){const p=P(),k=kp0(p),done=KST.filter(s=>k.st[s.id]),pool=done.length?done:[KST[0]],s0=pool.filter(s=>s.sy),ms=Object.keys(k.miss).sort((a,b)=>k.miss[b]-k.miss[a]),sy=[...new Set([...ms.filter(x=>x.length===1&&s0.some(s=>s.sy.includes(x))),...shuf(s0.flatMap(s=>s.sy))])].slice(0,4),wd=[...new Set([...ms.filter(x=>KW[x]&&k.w[x]),...shuf(pool.flatMap(s=>s.w))])].slice(0,5);
+ const c=[];if(sy.length>1)c.push(KG.pop(sy,pick(['pop','fish'])),KG.build(sy,Math.min(3,sy.length)),KG.mole(sy));if(wd.length>2)c.push(KG.memory(wd),KG.feed(wd),KG.read(wd));if(wd.some(w=>w.length>1))c.push(KG.spell(wd,Math.min(2,wd.filter(w=>w.length>1).length)));if(k.st.e4)c.push(KG.sentence());if(k.st.e3)c.push(KG.count());if(k.st.e1)c.push(KG.greet());
+ kPlay({rounds:shuf(c).slice(0,5),back:kHome,end:g=>{const f=k.day!==dstr();k.day=dstr();markDay(p);kDone(g.miss<=2?3:g.miss<=6?2:1,[],f?15:5,kToday)}})}
+function kDone(st,nw,coin,redo,s){const p=P(),k=kp0(p);G=null;k.plays++;p.coins+=coin;p.earned+=coin;k.log=[{d:Date.now(),n:s?s.n:'오늘의 놀이',st}].concat(k.log||[]).slice(0,30);const nb=badgeCheck({});save();document.body.dataset.sky='hangul';const nx=s&&KST[KST.indexOf(s)+1];
+ show(`<div class="scr kg" lang="ko"><div class="kend"><div class="kfin">${beomi('jump loop')}</div><h2>끝까지 해냈어!</h2><div class="bigstars">${[0,1,2].map(z=>`<span class="${z<st?'on':''}" style="animation-delay:${.2+z*.25}s">${star(z<st)}</span>`).join('').replace(/class="i"/g,'')}</div><p class="kcoin">${I.coin} +${coin}${nb.map(b=>` · ${b.e} ${BADGE_K[b.id]}`).join('')}</p>
+ <div class="rbtns">${nx?'<button class="btn go" id="kn">다음 놀이</button>':''}<button class="btn ${nx?'alt':'go'}" id="kr">한 번 더!</button><button class="btn alt" id="kh">지도로 가기</button></div>
+ ${nw.length?`<p class="kask">새 낱말 카드 ${nw.length}장!</p><div class="knew">${nw.map((w,i)=>`<button class="kwc" data-ko="${w}" style="animation-delay:${.6+i*.15}s"><span>${KW[w]}</span><b>${w}</b></button>`).join('')}</div>`:''}</div></div>`);
+ snd('win');confetti();say(...(nw.length?[KL.end,KL.card]:[KL.end]));const n=$('#kn');n&&(n.onclick=()=>kStage(nx));$('#kr').onclick=redo;$('#kh').onclick=kHome}
+
+/* ---------- Korean home: the map ---------- */
+function kHome(){G=null;S=null;const p=P();if(!p)return who();const k=kp0(p),nx=kNext(p),got=Object.keys(k.w).length,all=new Set(KST.flatMap(s=>s.w)).size,ms=Object.values(p.tricky).filter(f=>f.q&&f.q.tp==='kor').length;document.body.dataset.sky='hangul';hush();
+ show(`<div class="scr kg" lang="ko"><div class="bar"><button class="ico" id="back" aria-label="처음으로">${I.back}</button><h2>한글 나라</h2><span class="sp"></span><span class="chip">${star(1)}<b>${kStars(p)}</b></span><span class="chip">${I.coin}<b>${p.coins}</b></span></div>
+ <div class="khero"><button id="kbm" aria-label="인사하기">${beomi()}</button><div><p class="kbub" id="kbub">${k.hi?KL.map:KL.hi}</p><button class="btn go kstart" id="kgo">${k.st[nx.id]?'다시 놀기':k.plays?'이어서 놀기':'놀러 가기'} · ${nx.n}</button></div></div>
+ <div class="kmenu"><button id="kt"><i>🎲</i><b>오늘의 놀이</b><span>${k.day===dstr()?'오늘은 다 했어!':'딱 다섯 판!'}</span></button><button id="ka"><i>🃏</i><b>낱말 카드</b><span>${got} / ${all}장</span></button><button id="kw"><i>✏️</i><b>글자 쓰기</b><span>마음껏 써 봐</span></button><button id="km"><i>⛰️</i><b>퀴즈 산</b><span>${passed(p,'kor')} / ${TOP.kor.L.length}단계</span></button>${ms?`<button id="kf"><i>💪</i><b>다시 풀기</b><span>${ms}문제</span></button>`:''}</div>
+ ${KI.map(I_=>{const w=[...new Set(I_.st.filter(s=>k.st[s.id]).flatMap(s=>s.w))];return`<section class="kisl" style="--a:${I_.c1};--b:${I_.c2}"><h3>${I_.e} ${I_.n}</h3><div class="kdeco">${w.slice(0,14).map(x=>`<button data-ko="${x}" aria-label="${x}">${KW[x]}</button>`).join('')}</div><div class="knodes">${I_.st.map((s,i)=>{const o=kOpen(p,s),z=k.st[s.id]||0;return`<button class="knode${o?'':' lk'}${s===nx?' cur':''}" data-s="${s.id}" ${o?'':'aria-disabled="true"'}><span class="kn">${o?(z?'✔':i+1):'🔒'}</span><b>${s.n}</b><span class="kz">${[0,1,2].map(q=>star(q<z)).join('')}</span></button>`}).join('')}</div></section>`}).join('')}</div>`);
+ side=kHome;$('#back').onclick=home;$('#kbm').onclick=()=>{say(KL.hi);bmDo('jump')};$('#kgo').onclick=()=>kStage(nx);$('#kt').onclick=kToday;$('#ka').onclick=kAlbum;$('#kw').onclick=kWrite;$('#km').onclick=()=>mountain('kor');const kf=$('#kf');kf&&(kf.onclick=()=>startTricky('kor'));
+ app.querySelectorAll('.knode').forEach(b=>b.onclick=()=>{const s=KST.find(x=>x.id===b.dataset.s);if(kOpen(p,s))return kStage(s);snd('bad');b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');$('#kbub').textContent='앞의 놀이를 먼저 해 보자!'});
+ say(k.hi?KL.map:KL.hi);bmDo('talk',1600);if(!k.hi){k.hi=1;save()}}
+function kAlbum(){const k=kp0(P());show(`<div class="scr kg" lang="ko"><div class="bar"><button class="ico" id="back" aria-label="뒤로">${I.back}</button><h2>낱말 카드</h2></div>${KI.map(I_=>`<section class="kisl" style="--a:${I_.c1};--b:${I_.c2}"><h3>${I_.e} ${I_.n}</h3><div class="knew">${[...new Set(I_.st.flatMap(s=>s.w))].map(w=>k.w[w]?`<button class="kwc" data-ko="${w}"><span>${KW[w]}</span><b>${w}</b></button>`:'<span class="kwc no"><span>❔</span><b>?</b></span>').join('')}</div></section>`).join('')}</div>`);$('#back').onclick=kHome;if(Object.keys(k.w).length)say(KL.album)}
+function kWrite(){const L=[...'ㄱㄴㄷㄹㅁㅂㅅㅇㅈㅊㅋㅌㅍㅎ'],V=VOW.map(v=>v[0]);show(`<div class="scr kg" lang="ko"><div class="bar"><button class="ico" id="back" aria-label="뒤로">${I.back}</button><h2>글자 쓰기</h2></div>${[['자음',L],['모음',V]].map(([n,a])=>`<div class="card"><h3>${n}</h3><div class="kabc">${a.map(j=>`<button class="ktile" data-j="${j}">${j}</button>`).join('')}</div></div>`).join('')}</div>`);$('#back').onclick=kHome;say(KL.free);
+ app.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>kPlay({rounds:[KG.trace(b.dataset.j)],back:kWrite,end:()=>{G=null;kWrite()}}))}
 
 /* ---------- global events ---------- */
 addEventListener('keydown',e=>{if(!S||!$('#pad')||!$('#modal').hidden)return;const k=e.key;
@@ -1460,8 +1859,15 @@ gvLoad();
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 
 koreanise();
+/* what the English side (english.js) may use */
+window.MM={$,app,show,modal,closeModal,P,save,addCoins,snd,speak,hush,confetti,esc,shuf,pick,R,star,I,avH,PETS,markDay,liveStreak,weekHTML,dstr,actx,reduce,yr,home,get db(){return db}};
+/* and what the maths quests (quests.js) may use on top */
+Object.assign(window.MM,{TOP,genQ,cur,toks,qHTML,help,whyBox,whyOf,sayText,revealStr,ansHTML,ansStr,check,needR,noSmall,stat,addTricky,fixTricky,updChips,fmt,fmtS,F,pics,nline,avName,mathsHome});
+addEventListener('load',()=>{const e=$('#dE');if(e&&window.English)e.hidden=false});
 P()?home():who();window.__mmOK=1;
 })();
 </script>
+<script src="english.js"></script>
+<script src="quests.js"></script>
 </body>
 </html>
