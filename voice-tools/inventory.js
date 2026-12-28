@@ -14,7 +14,7 @@ speakAll('Well done! 8 plus 5 makes 13, because 8 needs 2 more to make 10.');spe
 for(const t of T.TKEYS){if(t==='mix')continue;T.TOP[t].L.forEach((l,i)=>{
  for(let k=0;k<N;k++){const q=T.genQ(t,i);speakAll(T.sayText(q));
   if(q.ko)say(q.ko,'ko-KR');const w=T.whyOf(q);if(w&&!q.ko)say(T.tag(w),'en-GB');
-  (String(q.p||'')+(q.w||'')+(q.o||[]).join(' ')).replace(/data-ko="([^"]+)"/g,(_,k2)=>{say(k2,'ko-KR');return''})}})}
+  (String(q.p||'')+(q.h||'')+(q.w||'')+(q.o||[]).join(' ')).replace(/data-ko="([^"]+)"/g,(_,k2)=>{say(k2,'ko-KR');return''})}})}
 for(let n=0;n<=100;n++){add('n:'+n,'en');}for(let n=2;n<=12;n++)add('s:'+n,'en');[20,25,50,100].forEach(n=>add('s:'+n,'en'));
 for(let h=1;h<=9;h++){add('h:'+h,'en');add('h:'+h+'a','en')}['w:point','w:thousand','w:thousand and','w:million','w:million and'].forEach(k=>add(k,'en'));
 const all=[...keys.entries()];

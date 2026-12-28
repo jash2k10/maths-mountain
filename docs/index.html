@@ -304,6 +304,11 @@ padding:max(14px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 
 .k.ch .jl{font-size:clamp(36px,5vw,52px)}
 .slot .jl{font-size:1em}
 .k.ch.emo{font-size:clamp(42px,6vw,58px)}
+:lang(ko){word-break:keep-all}
+.kw.days{font-size:clamp(24px,4.4vw,42px)}
+.hear{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.hear>span{background:var(--soft);border-radius:14px;padding:6px 8px 6px 14px;font-size:22px;font-weight:600;display:inline-flex;align-items:center}
+.hear .sayk{background:var(--card)}
 .blob{width:110px;height:110px;border-radius:50%;border:4px solid var(--line)}
 .bigspk{width:110px;height:110px;border-radius:50%;background:var(--tc);color:#fff;display:grid;place-items:center;font-size:54px;box-shadow:0 6px 0 rgba(0,0,0,.2)}
 .sayk{display:inline-grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--soft);vertical-align:middle;margin-left:8px;color:var(--ink);font-size:22px}
@@ -340,7 +345,7 @@ const fmt=n=>Math.abs(n)>=1000&&Number.isInteger(n)?n.toLocaleString('en-GB'):St
 const fmtS=v=>v<0?'−'+fmt(-v):fmt(v);
 const pad2=n=>String(n).padStart(2,'0');
 const mmss=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+pad2(s%60)};
-const yr=y=>y?'Year '+y:'Reception';
+const yr=y=>y?'Year '+y:'Reception',yrT=(t,y)=>t==='kor'?(y?y+'학년':'유치원'):yr(y);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const OPS={'+':(a,b)=>a+b,'−':(a,b)=>a-b,'×':(a,b)=>a*b,'÷':(a,b)=>a/b};
 const OPT={'+':'add','−':'sub','×':'mul','÷':'div'};
@@ -624,61 +629,69 @@ money:{n:'Stories & money',s:'£',hex:'#c2780e',L:[
  ['Ratio and multi-step',6,40,()=>{if(Math.random()<.5){const a=R(2,5),b=R(2,7),k=R(2,8),[c1,c2]=shuf(['red','blue','green','yellow']),t=`In a bag, for every ${a} ${c1} beads there are ${b} ${c2} beads. There are ${a*k} ${c1} beads. How many ${c2} beads are there?`;return C({p:story(t),say:t,l:['□',`${c2} beads`],ans:b*k,fact:`${a*k} ÷ ${a} = ${k}, ${k} × ${b} = ${b*k}`,h:`<p>How many groups of ${a} are in ${a*k}? Each group comes with ${b} ${c2} beads.</p>`,w:`<div class="ln">${a*k} ÷ ${a} = ${k} groups</div><div class="ln">${k} × ${b} = ${b*k}</div>`})}
   const g=R(2,9)*25,b=pick([2,4]),n=pick([3,5,6,8]),t=`A recipe for ${b} people uses ${g*b} g of flour. How much flour is needed for ${n} people?`;return C({p:story(t),say:t,l:['□','g'],ans:g*n,fact:`${g*b} ÷ ${b} × ${n} = ${g*n}`,h:'<p>Work out how much one person needs first.</p>',w:`<div class="ln">${g*b} ÷ ${b} = ${g} g each</div><div class="ln">${g} × ${n} = ${g*n} g</div>`})}]]}
 };
-/* ---------- Korean mountain ---------- */
-const KO=t=>[t,'ko-KR'],EN=t=>[t,'en-GB'];
+/* ---------- Korean mountain: everything the child sees or hears here is in Korean ---------- */
+const KO=t=>[t,'ko-KR'],EN=t=>[t,'en-GB'],isKo=t=>t==='kor';
 const hasKo=()=>{if(gvOn()&&GV.keys)return true;try{return speechSynthesis.getVoices().some(v=>/^ko/i.test(v.lang))}catch(e){return false}};
-const sayk=k=>`<button class="sayk" data-ko="${k}" aria-label="Hear it in Korean">${I.spk}</button>`;
-const kc=(k,r)=>`<span lang="ko">${k}</span><small>${r}</small>`;
-const NAT=['','하나','둘','셋','넷','다섯','여섯','일곱','여덟','아홉','열'],NATR=['','hana','dul','set','net','daseot','yeoseot','ilgop','yeodeol','ahop','yeol'];
+const sayk=k=>`<button class="sayk" data-ko="${k}" aria-label="소리 듣기">${I.spk}</button>`;
+const kc=k=>`<span lang="ko">${k}</span>`;
+const kst=t=>`<p class="story" lang="ko">${t}</p>`,kp=t=>`<p lang="ko">${t}</p>`,kwd=t=>`<p class="kw" lang="ko">${t}</p>`;
+/* a row of words that can each be tapped and heard: the clue for children who can't read Hangul yet */
+const hear=ws=>`<div class="hear" lang="ko">${ws.map(w=>`<span>${w}${sayk(w)}</span>`).join('')}</div>`;
+const HEAR='<p lang="ko">낱말을 하나씩 눌러서 들어 보세요.</p>';
+const NAT=['','하나','둘','셋','넷','다섯','여섯','일곱','여덟','아홉','열'];
 const CNT=['','한','두','세','네','다섯','여섯','일곱','여덟','아홉','열','열한','열두'];
-const SIN=['','일','이','삼','사','오','육','칠','팔','구'],SINR=['','il','i','sam','sa','o','yuk','chil','pal','gu'];
+const SIN=['','일','이','삼','사','오','육','칠','팔','구'];
 const sino=n=>{if(n===100)return'백';const t=Math.floor(n/10),o=n%10;return(t>1?SIN[t]:'')+(t?'십':'')+(o?SIN[o]:'')};
-const sinoR=n=>{if(n===100)return'baek';const t=Math.floor(n/10),o=n%10;return[(t>1?SINR[t]:'')+(t?'sip':''),o?SINR[o]:''].filter(Boolean).join('-')};
 const syl=(l,v,t=0)=>String.fromCharCode(0xAC00+(l*21+v)*28+t);
 const jamo=ch=>{const c=ch.charCodeAt(0)-0xAC00;return[Math.floor(c/588),Math.floor(c/28)%21,c%28]};
 const topicP=w=>w+(jamo(w.slice(-1))[2]?'은':'는');
-const CONS=[['ㄱ',0,'g'],['ㄴ',2,'n'],['ㄷ',3,'d'],['ㄹ',5,'r'],['ㅁ',6,'m'],['ㅂ',7,'b'],['ㅅ',9,'s'],['ㅇ',11,''],['ㅈ',12,'j'],['ㅊ',14,'ch'],['ㅋ',15,'k'],['ㅌ',16,'t'],['ㅍ',17,'p'],['ㅎ',18,'h']];
-const VOW=[['ㅏ',0,'a'],['ㅓ',4,'eo'],['ㅗ',8,'o'],['ㅜ',13,'u'],['ㅡ',18,'eu'],['ㅣ',20,'i'],['ㅑ',2,'ya'],['ㅕ',6,'yeo'],['ㅛ',12,'yo'],['ㅠ',17,'yu']];
-const romS=ch=>{const[l,v]=jamo(ch);return(CONS.find(c=>c[1]===l)||['','',''])[2]+(VOW.find(x=>x[1]===v)||['','',''])[2]};
-const ANIM=[['고양이','goyangi','🐱','cat'],['강아지','gangaji','🐶','puppy'],['토끼','tokki','🐰','rabbit'],['곰','gom','🐻','bear'],['사자','saja','🦁','lion'],['호랑이','horangi','🐯','tiger'],['원숭이','wonsungi','🐵','monkey'],['돼지','dwaeji','🐷','pig'],['소','so','🐮','cow'],['말','mal','🐴','horse'],['새','sae','🐦','bird'],['물고기','mulgogi','🐟','fish'],['오리','ori','🦆','duck'],['코끼리','kokkiri','🐘','elephant'],['개구리','gaeguri','🐸','frog']];
-const THING=[['사과','sagwa','🍎','apple'],['바나나','banana','🍌','banana'],['포도','podo','🍇','grapes'],['딸기','ttalgi','🍓','strawberry'],['우유','uyu','🥛','milk'],['빵','ppang','🍞','bread'],['밥','bap','🍚','rice'],['나무','namu','🌳','tree'],['꽃','kkot','🌸','flower'],['집','jip','🏠','house'],['책','chaek','📚','book'],['차','cha','🚗','car'],['기차','gicha','🚂','train'],['버스','beoseu','🚌','bus'],['해','hae','🌞','sun'],['달','dal','🌛','moon'],['별','byeol','⭐','star'],['공','gong','⚽','ball'],['모자','moja','🧢','cap'],['신발','sinbal','👟','shoes']];
-const COLS=[['빨간색','ppalgansaek','#e03131','red'],['파란색','paransaek','#1c7ed6','blue'],['노란색','noransaek','#fcc419','yellow'],['초록색','choroksaek','#2f9e44','green'],['분홍색','bunhongsaek','#f783ac','pink'],['주황색','juhwangsaek','#fd7e14','orange'],['보라색','borasaek','#7048e8','purple'],['검은색','geomeunsaek','#212529','black'],['하얀색','hayansaek','#ffffff','white']];
-const FAM=[['엄마','eomma','mum'],['아빠','appa','dad'],['할머니','halmeoni','grandma'],['할아버지','harabeoji','grandpa'],['아기','agi','baby'],['친구','chingu','friend'],['안녕하세요','annyeonghaseyo','hello'],['감사합니다','gamsahamnida','thank you'],['미안해요','mianhaeyo','sorry'],['사랑해요','saranghaeyo','I love you'],['잘 자요','jal jayo','good night'],['네','ne','yes'],['아니요','aniyo','no'],['안녕히 가세요','annyeonghi gaseyo','goodbye']];
-const DAYS=[['월요일','Monday'],['화요일','Tuesday'],['수요일','Wednesday'],['목요일','Thursday'],['금요일','Friday'],['토요일','Saturday'],['일요일','Sunday']];
-const BAT=[['밥','bap','🍚'],['곰','gom','🐻'],['집','jip','🏠'],['책','chaek','📚'],['꽃','kkot','🌸'],['달','dal','🌛'],['별','byeol','⭐'],['공','gong','⚽'],['물','mul','💧'],['빵','ppang','🍞'],['산','san','🗻'],['눈','nun','⛄'],['문','mun','🚪'],['손','son','✋']];
-const HN={native:'<p>Korean counting numbers: 하나 1, 둘 2, 셋 3, 넷 4, 다섯 5, 여섯 6, 일곱 7, 여덟 8, 아홉 9, 열 10.</p>',sino:'<p>Korean maths numbers: 일 1, 이 2, 삼 3, 사 4, 오 5, 육 6, 칠 7, 팔 8, 구 9, 십 10. For bigger numbers say the tens, then 십, then the ones: 이십삼 is 2 tens and 3, so 23.</p>'};
+const CONS=[['ㄱ',0,'기역'],['ㄴ',2,'니은'],['ㄷ',3,'디귿'],['ㄹ',5,'리을'],['ㅁ',6,'미음'],['ㅂ',7,'비읍'],['ㅅ',9,'시옷'],['ㅇ',11,'이응'],['ㅈ',12,'지읒'],['ㅊ',14,'치읓'],['ㅋ',15,'키읔'],['ㅌ',16,'티읕'],['ㅍ',17,'피읖'],['ㅎ',18,'히읗']];
+const VOW=[['ㅏ',0,'긴 줄 오른쪽에 짧은 줄이 하나 있어요.'],['ㅓ',4,'긴 줄 왼쪽에 짧은 줄이 하나 있어요.'],['ㅗ',8,'긴 줄 위에 짧은 줄이 하나 있어요.'],['ㅜ',13,'긴 줄 아래에 짧은 줄이 하나 있어요.'],['ㅡ',18,'옆으로 누운 긴 줄 하나예요.'],['ㅣ',20,'똑바로 선 긴 줄 하나예요.'],['ㅑ',2,'긴 줄 오른쪽에 짧은 줄이 두 개 있어요.'],['ㅕ',6,'긴 줄 왼쪽에 짧은 줄이 두 개 있어요.'],['ㅛ',12,'긴 줄 위에 짧은 줄이 두 개 있어요.'],['ㅠ',17,'긴 줄 아래에 짧은 줄이 두 개 있어요.']];
+const ANIM=[['고양이','🐱'],['강아지','🐶'],['토끼','🐰'],['곰','🐻'],['사자','🦁'],['호랑이','🐯'],['원숭이','🐵'],['돼지','🐷'],['소','🐮'],['말','🐴'],['새','🐦'],['물고기','🐟'],['오리','🦆'],['코끼리','🐘'],['개구리','🐸']];
+const THING=[['사과','🍎'],['바나나','🍌'],['포도','🍇'],['딸기','🍓'],['우유','🥛'],['빵','🍞'],['밥','🍚'],['나무','🌳'],['꽃','🌸'],['집','🏠'],['책','📚'],['차','🚗'],['기차','🚂'],['버스','🚌'],['해','🌞'],['달','🌛'],['별','⭐'],['공','⚽'],['모자','🧢'],['신발','👟']];
+/* only things Korean really counts with 개 (books, cars and trees have counters of their own) */
+const GAE=THING.filter(x=>['사과','바나나','딸기','별','공','모자'].includes(x[0]));
+const COLS=[['빨간색','#e03131'],['파란색','#1c7ed6'],['노란색','#fcc419'],['초록색','#2f9e44'],['분홍색','#f783ac'],['주황색','#fd7e14'],['보라색','#7048e8'],['검은색','#212529'],['하얀색','#ffffff']];
+const PEOPLE=[['엄마','👩'],['아빠','👨'],['할머니','👵'],['할아버지','👴'],['아기','👶'],['친구','👫']];
+const SAYS=[['안녕하세요','👋','선생님을 만났어요. 뭐라고 인사할까요?'],['감사합니다','🎁','선물을 받았어요. 뭐라고 말할까요?'],['미안해요','😢','친구의 발을 밟았어요. 뭐라고 말할까요?'],['사랑해요','❤️','엄마를 꼭 안아 줘요. 뭐라고 말할까요?'],['잘 자요','😴','이제 잠을 잘 시간이에요. 뭐라고 인사할까요?'],['네','⭕','맞을 때는 뭐라고 대답할까요?'],['아니요','❌','틀릴 때는 뭐라고 대답할까요?'],['안녕히 가세요','🚪','손님이 집에 돌아가요. 뭐라고 인사할까요?']];
+const DAYS=['월요일','화요일','수요일','목요일','금요일','토요일','일요일'];
+const BAT=[['밥','🍚'],['곰','🐻'],['집','🏠'],['책','📚'],['꽃','🌸'],['달','🌛'],['별','⭐'],['공','⚽'],['물','💧'],['빵','🍞'],['산','🗻'],['눈','❄️'],['문','🚪'],['손','✋']];
+const HN={native:kp('1 하나 · 2 둘 · 3 셋 · 4 넷 · 5 다섯')+kp('6 여섯 · 7 일곱 · 8 여덟 · 9 아홉 · 10 열'),sino:kp('1 일 · 2 이 · 3 삼 · 4 사 · 5 오')+kp('6 육 · 7 칠 · 8 팔 · 9 구 · 10 십')};
+HN.big=HN.sino+kp('20은 이십, 3은 삼이에요. 그래서 23은 이십삼이에요.');
 const four=l=>shuf(l).slice(0,4);
-function vocabQ(list){const L4=four(list),r1=L4[0],ch=shuf(L4);return C({p:`<div class="jl">${r1[2]}</div>`+story('What is this in Korean?'),ch:ch.map(x=>kc(x[0],x[1])),ans:ch.indexOf(r1),fact:`${r1[3]} ${r1[2]} = ${r1[0]} (${r1[1]})`,say:[EN('What is this in Korean?')],ko:r1[0],h:'<p>Read the little English letters under each word and say them out loud.</p>',w:`<p class="kw">${r1[2]} ${r1[0]}${sayk(r1[0])}<small>${r1[1]} = ${r1[3]}</small></p>`})}
-function vowelQ(list){const L4=four(list),r1=L4[0],ch=shuf(L4),s=syl(11,r1[1]);return C({p:story(`Which letter makes the sound <b>“${r1[2]}”</b>?`)+sayk(s),ch:ch.map(x=>`<span class="jl" lang="ko">${x[0]}</span>`),ans:ch.indexOf(r1),fact:`${r1[0]} says “${r1[2]}” as in ${s}`,say:[EN('Which letter makes the sound'),KO(s)],ko:s,h:'<p>Vowels are long lines with short sticks. Where the sticks point changes the sound.</p>',w:`<p class="kw">${r1[0]} → ${s}${sayk(s)}<small>${r1[2]}</small></p><p>ㅇ is silent at the start, so ${s} just says “${r1[2]}”.</p>`})}
-function numQ(n,cands,f,fr,sys){const o=shuf([...new Set(cands)].filter(x=>x!==n&&x>0)).slice(0,3),ch=shuf([n,...o]),k=f(n);
- return Math.random()<.5?C({p:`<div class="jl">${n}</div>`+story('Which Korean word is this number?'),ch:ch.map(x=>kc(f(x),fr(x))),ans:ch.indexOf(n),fact:`${n} = ${k} (${fr(n)})`,say:[EN('Which Korean word is this number?')],ko:k,h:HN[sys],w:`<p class="kw">${k}${sayk(k)}<small>${fr(n)} = ${n}</small></p>`})
- :C({p:`<p class="kw" lang="ko">${k}${sayk(k)}<small>${fr(n)}</small></p>`+story('What number is this?'),ans:n,fact:`${k} (${fr(n)}) = ${n}`,say:[EN('What number is'),KO(k)],ko:k,h:HN[sys],w:`<p class="kw">${k} = ${n}</p>`})}
+function vocabQ(list,ask='이것은 무엇일까요?'){const L4=four(list),r1=L4[0],ch=shuf(L4);return C({p:`<div class="jl">${r1[1]}</div>`+kst(ask),ch:ch.map(x=>kc(x[0])),ans:ch.indexOf(r1),fact:`${r1[1]} ${r1[0]}`,say:[KO(ask)],ko:r1[0],h:HEAR+hear(ch.map(x=>x[0])),w:kwd(`${r1[1]} ${r1[0]}${sayk(r1[0])}`)})}
+function pictureQ(list){const L4=four(list),r1=L4[0],ch=shuf(L4);return C({p:kwd(r1[0]+sayk(r1[0]))+kst('알맞은 그림을 고르세요.'),ch:ch.map(x=>x[1]),emo:1,ans:ch.indexOf(r1),fact:`${r1[0]} ${r1[1]}`,say:[KO('알맞은 그림을 고르세요.'),KO(r1[0])],ko:r1[0],h:kp('스피커를 눌러서 다시 들어 보세요.')+hear([r1[0]]),w:kwd(`${r1[0]} ${r1[1]}`)})}
+function sayingQ(){const L4=four(SAYS),r1=L4[0],ch=shuf(L4);return C({p:`<div class="jl">${r1[1]}</div>`+kst(r1[2]),ch:ch.map(x=>kc(x[0])),ans:ch.indexOf(r1),fact:`${r1[1]} ${r1[0]}`,say:[KO(r1[2])],ko:r1[0],h:kp('말을 하나씩 눌러서 들어 보세요.')+hear(ch.map(x=>x[0])),w:kst(r1[2])+kwd(r1[0]+sayk(r1[0]))})}
+function vowelQ(list){const L4=four(list),r1=L4[0],ch=shuf(L4),s=syl(11,r1[1]),ask='잘 듣고 알맞은 모음을 고르세요.';return C({p:`<button class="bigspk" data-ko="${s}" aria-label="소리 듣기">${I.spk}</button>`+kst(ask)+(hasKo()?'':kwd(s)),ch:ch.map(x=>`<span class="jl" lang="ko">${x[0]}</span>`),listen:1,ans:ch.indexOf(r1),fact:`${s} → ${r1[0]}`,say:[KO(ask),KO(s)],ko:s,h:kp(r1[2]),w:kwd(`${r1[0]} → ${s}${sayk(s)}`)+kp(r1[2])})}
+function numQ(n,cands,f,sys){const o=shuf([...new Set(cands)].filter(x=>x!==n&&x>0)).slice(0,3),ch=shuf([n,...o]),k=f(n);
+ return Math.random()<.5?C({p:`<div class="jl">${n}</div>`+kst('이 수는 어떻게 읽을까요?'),ch:ch.map(x=>kc(f(x))),ans:ch.indexOf(n),fact:`${n} = ${k}`,say:[KO('이 수는 어떻게 읽을까요?')],ko:k,h:HN[sys],w:kwd(`${n} = ${k}${sayk(k)}`)})
+ :C({p:kwd(k+sayk(k))+kst('어떤 수일까요?'),ans:n,fact:`${k} = ${n}`,say:[KO('어떤 수일까요?'),KO(k)],ko:k,h:HN[sys],w:kwd(`${k} = ${n}`)})}
 const to10=Array.from({length:10},(_,i)=>i+1);
-TOP.kor={n:'Korean 한글',s:'한',hex:'#0b7285',L:[
- ['Numbers 하나 to 다섯',0,12,()=>{const n=R(1,5),e=pick(OBJ),o=shuf([1,2,3,4,5].filter(x=>x!==n)).slice(0,3),ch=shuf([n,...o]);return C({p:pics(n,e)+story('How many? Pick the Korean number.'),ch:ch.map(x=>kc(NAT[x],NATR[x])),ans:ch.indexOf(n),fact:`${n} = ${NAT[n]} (${NATR[n]})`,say:[EN('How many? Pick the Korean number.')],ko:NAT[n],h:'<p>Count them first. 하나 hana is 1, 둘 dul is 2, 셋 set is 3, 넷 net is 4, 다섯 daseot is 5.</p>',w:countW(n,e)+`<p class="kw">${NAT[n]}${sayk(NAT[n])}<small>${NATR[n]} = ${n}</small></p>`})}],
- ['Colours 색깔',0,12,()=>{const L4=four(COLS),r1=L4[0],ch=shuf(L4);return C({p:`<div class="blob" style="background:${r1[2]}"></div>`+story('What colour is this in Korean?'),ch:ch.map(x=>kc(x[0],x[1])),ans:ch.indexOf(r1),fact:`${r1[3]} = ${r1[0]} (${r1[1]})`,say:[EN('What colour is this in Korean?')],ko:r1[0],h:'<p>Every colour word ends in 색 (saek), which means colour. Listen for the start of the word.</p>',w:`<p class="kw">${r1[0]}${sayk(r1[0])}<small>${r1[1]} = ${r1[3]}</small></p>`})}],
- ['Animals 동물',0,12,()=>vocabQ(ANIM)],
- ['Listen and find',0,12,()=>{const L4=four([...ANIM,...THING]),r1=L4[0],ch=shuf(L4);return C({p:`<button class="bigspk" data-ko="${r1[0]}" aria-label="Hear the word">${I.spk}</button>`+story('Listen. Which picture is it?')+(hasKo()?'':`<p class="kw" lang="ko">${r1[0]}<small>${r1[1]}</small></p>`),ch:ch.map(x=>x[2]),emo:1,listen:1,ans:ch.indexOf(r1),fact:`${r1[0]} (${r1[1]}) = ${r1[3]} ${r1[2]}`,say:[EN('Listen.'),KO(r1[0])],ko:r1[0],h:'<p>Tap the big speaker to hear the word again.</p>',w:`<p class="kw">${r1[2]} ${r1[0]}${sayk(r1[0])}<small>${r1[1]} = ${r1[3]}</small></p>`})}],
- ['Vowels ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ',0,12,()=>vowelQ(VOW.slice(0,6))],
- ['Numbers to 열',1,12,()=>numQ(R(1,10),to10,x=>NAT[x],x=>NATR[x],'native')],
- ['Consonants ㄱ ㄴ ㄷ',1,12,()=>{const L4=four(CONS),r1=L4[0],ch=shuf(L4),v=pick(VOW.slice(0,6)),s=syl(r1[1],v[1]);return C({p:`<p class="kw" lang="ko">${s}${sayk(s)}<small>${romS(s)}</small></p>`+story('Which letter does this block start with?'),ch:ch.map(x=>`<span class="jl" lang="ko">${x[0]}</span>`),ans:ch.indexOf(r1),fact:`${s} = ${r1[0]} + ${v[0]}`,say:[EN('Which letter does this start with?'),KO(s)],ko:s,h:'<p>Every Korean block starts with a consonant, then a vowel. Cover the vowel with your finger.</p>',w:`<p class="kw">${r1[0]} + ${v[0]} = ${s}${sayk(s)}</p><p>${r1[2]?`${r1[0]} makes the “${r1[2]}” sound.`:'ㅇ at the start of a block is silent.'}</p>`})}],
- ['Build a block 가 나 다',1,12,()=>{const c=pick(CONS),v=pick(VOW.slice(0,6)),s=syl(c[1],v[1]),wr=shuf([...VOW.slice(0,6).filter(x=>x!==v).map(x=>syl(c[1],x[1])),...CONS.filter(x=>x!==c).map(x=>syl(x[1],v[1]))]).slice(0,3),ch=shuf([s,...wr]);return C({l:[`<span lang="ko">${c[0]}</span>`,'+',`<span lang="ko">${v[0]}</span>`,'=','□'],ch:ch.map(x=>`<span class="jl" lang="ko">${x}</span><small>${romS(x)}</small>`),ans:ch.indexOf(s),fact:`${c[0]} + ${v[0]} = ${s}`,say:[EN('Put the two letters together.')],ko:s,h:`<p>${c[2]?`${c[0]} says “${c[2]}”`:'ㅇ is silent'} and ${v[0]} says “${v[2]}”. Say them together quickly.</p>`,w:`<p class="kw">${s}${sayk(s)}<small>${romS(s)}</small></p>`})}],
- ['Food and things',1,12,()=>vocabQ(THING)],
- ['Family and hello',1,12,()=>{const L4=four(FAM),r1=L4[0],ch=shuf(L4);return Math.random()<.5?C({p:story(`How do you say <b>“${r1[2]}”</b> in Korean?`),ch:ch.map(x=>kc(x[0],x[1])),ans:ch.indexOf(r1),fact:`${r1[2]} = ${r1[0]} (${r1[1]})`,say:[EN(`How do you say ${r1[2]} in Korean?`)],ko:r1[0],h:'<p>Read the little English letters under each word to help.</p>',w:`<p class="kw">${r1[0]}${sayk(r1[0])}<small>${r1[1]} = ${r1[2]}</small></p>`})
-  :C({p:`<p class="kw" lang="ko">${r1[0]}${sayk(r1[0])}<small>${r1[1]}</small></p>`+story('What does it mean?'),ch:ch.map(x=>x[2]),ans:ch.indexOf(r1),fact:`${r1[0]} (${r1[1]}) = ${r1[2]}`,say:[EN('What does this mean?'),KO(r1[0])],ko:r1[0],h:'<p>Tap the speaker to hear it. When would someone say this?</p>',w:`<p class="kw">${r1[0]}<small>${r1[1]} = ${r1[2]}</small></p>`})}],
- ['Read the word',2,15,()=>{const L4=four([...ANIM,...THING]),r1=L4[0],ch=shuf(L4);return C({p:`<p class="kw" lang="ko">${r1[0]}</p>`+story('Read the word. Which picture is it?'),ch:ch.map(x=>x[2]),emo:1,ans:ch.indexOf(r1),fact:`${r1[0]} (${r1[1]}) = ${r1[3]} ${r1[2]}`,say:[EN('Read the word. Which picture is it?')],ko:r1[0],h:`<p>Sound out one block at a time: ${[...r1[0]].join(' · ')}</p>`,w:`<p class="kw">${r1[2]} ${r1[0]}${sayk(r1[0])}<small>${r1[1]} = ${r1[3]}</small></p>`})}],
- ['More vowels ㅑ ㅕ ㅛ ㅠ',2,12,()=>vowelQ(Math.random()<.6?VOW.slice(6):VOW)],
- ['Numbers 일, 이, 삼',2,12,()=>numQ(R(1,10),to10,sino,sinoR,'sino')],
- ['Days of the week',2,15,()=>{const i=R(0,6);if(Math.random()<.5){const j=(i+1)%7,o=shuf([0,1,2,3,4,5,6].filter(x=>x!==j&&x!==i)).slice(0,3),ch=shuf([j,...o]);return C({p:`<p class="kw" lang="ko">${DAYS[i][0]}${sayk(DAYS[i][0])}<small>${DAYS[i][1]}</small></p>`+story('Which day comes next?'),ch:ch.map(x=>`<span lang="ko">${DAYS[x][0]}</span>`),ans:ch.indexOf(j),fact:`After ${DAYS[i][0]} (${DAYS[i][1]}) comes ${DAYS[j][0]} (${DAYS[j][1]})`,say:[EN('Which day comes after'),KO(DAYS[i][0])],ko:DAYS[j][0],h:'<p>The Korean week goes 월 화 수 목 금 토 일, Monday to Sunday. Every day ends in 요일.</p>',w:`<p class="kw">${DAYS[i][0]} → ${DAYS[j][0]}${sayk(DAYS[j][0])}<small>${DAYS[i][1]} → ${DAYS[j][1]}</small></p>`})}
-  const o=shuf([0,1,2,3,4,5,6].filter(x=>x!==i)).slice(0,3),ch=shuf([i,...o]);return C({p:`<p class="kw" lang="ko">${DAYS[i][0]}${sayk(DAYS[i][0])}</p>`+story('Which day is this?'),ch:ch.map(x=>DAYS[x][1]),ans:ch.indexOf(i),fact:`${DAYS[i][0]} = ${DAYS[i][1]}`,say:[EN('Which day is'),KO(DAYS[i][0])],ko:DAYS[i][0],h:'<p>The Korean week goes 월 화 수 목 금 토 일, Monday to Sunday.</p>',w:`<p class="kw">${DAYS[i][0]}<small>${DAYS[i][1]}</small></p>`})}],
- ['Counting things 개 and 마리',2,15,()=>{const n=R(1,10),an=Math.random()<.5,it=an?pick(ANIM):pick(THING.filter(x=>!['우유','밥','빵'].includes(x[0]))),u=an?'마리':'개',ok=CNT[n]+' '+u,wr=[...new Set([NAT[n],sino(n),CNT[n%10+1],CNT[n>1?n-1:3],CNT[n>2?n-2:4]].map(x=>x+' '+u))].filter(x=>x!==ok).slice(0,3),ch=shuf([ok,...wr]);
-  return C({p:pics(n,it[2])+story(`How do you count these in Korean?`),l:[`<span lang="ko">${it[0]}</span>`,'□'],ch:ch.map(x=>`<span lang="ko">${x}</span>`),ans:ch.indexOf(ok),fact:`${n} ${it[3]}: ${it[0]} ${ok}`,say:[EN('How do you count these in Korean?')],ko:`${it[0]} ${ok}`,h:'<p>Use counting numbers with 개 for things and 마리 for animals. Some numbers get shorter: 하나 → 한, 둘 → 두, 셋 → 세, 넷 → 네.</p>',w:`<p class="kw">${it[0]} ${ok}${sayk(it[0]+' '+ok)}</p>`})}],
- ['Big numbers 십 and 백',3,15,()=>{const n=R(11,99);return numQ(n,[n+1,n-1,n+2,n+10,n-10,n+20,(n%10)*10+Math.floor(n/10)].filter(x=>x>10&&x<100),sino,sinoR,'sino')}],
- ['Maths in Korean',3,20,()=>{const op=pick(['더하기','빼기','곱하기']),sym={'더하기':'+','빼기':'−','곱하기':'×'}[op];let a,b,c;if(op==='더하기'){a=R(1,20);b=R(1,20);c=a+b}else if(op==='빼기'){a=R(5,30);b=R(1,a-1);c=a-b}else{a=R(2,10);b=R(2,5);c=a*b}const t=`${sino(a)} ${op} ${topicP(sino(b))}?`;
-  return C({p:`<p class="kw" lang="ko">${t}${sayk(t)}</p>`,ans:c,fact:`${sino(a)} ${op} ${sino(b)}: ${a} ${sym} ${b} = ${c} (${sino(c)})`,say:[KO(t)],ko:sino(c),h:`<p>더하기 = plus, 빼기 = take away, 곱하기 = times. ${sino(a)} is ${a} and ${sino(b)} is ${b}.</p>`,w:`<div class="ln">${a} ${sym} ${b} = ${c}</div><p class="kw">${sino(c)}${sayk(sino(c))}<small>${sinoR(c)}</small></p>`})}],
- ['Telling the time in Korean',3,15,()=>{const h=R(1,12),m=pick([0,30]),hf=x=>CNT[x]+' 시'+(m?' 반':''),right=hf(h),wr=[...new Set([hf(h%12+1),hf(h===1?12:h-1),sino(h)+' 시'+(m?' 반':''),CNT[h]+' 시'+(m?'':' 반')])].filter(x=>x!==right).slice(0,3),ch=shuf([right,...wr]);
-  return C({p:clock(h,m)+story('What time is it in Korean?'),ch:ch.map(x=>`<span lang="ko">${x}</span>`),ans:ch.indexOf(right),fact:`${h}:${pad2(m)} = ${right}`,say:[EN('What time is it in Korean?')],ko:right,h:'<p>Hours use counting numbers: 한 시, 두 시, 세 시, 네 시… 반 means half past.</p>',w:clock(h,m)+`<p class="kw">${right}${sayk(right)}</p>`})}],
- ['Words with 받침',3,15,()=>{const[k,r,e]=pick(BAT),[l,v,t]=jamo(k),wr=shuf([0,1,4,8,16,17,21].filter(x=>x!==t).map(x=>syl(l,v,x))).slice(0,3),ch=shuf([k,...wr]);return C({p:`<div class="jl">${e}</div>`+story(`Which block says <b>“${r}”</b>?`),ch:ch.map(x=>`<span class="jl" lang="ko">${x}</span>`),ans:ch.indexOf(k),fact:`${k} = ${r} ${e}`,say:[EN('Which block says'),KO(k)],ko:k,h:'<p>The letter at the bottom of a block (받침) is the last sound. Listen to how the word ends.</p>',w:`<p class="kw">${e} ${k}${sayk(k)}<small>${r}</small></p>`})}]]};
+TOP.kor={n:'한국어',en:'Korean',s:'한',hex:'#0b7285',L:[
+ ['하나부터 다섯까지',0,12,()=>{const n=R(1,5),e=pick(OBJ),o=shuf([1,2,3,4,5].filter(x=>x!==n)).slice(0,3),ch=shuf([n,...o]),ask='수를 세어 보세요. 몇일까요?';return C({p:pics(n,e)+kst(ask),ch:ch.map(x=>kc(NAT[x])),ans:ch.indexOf(n),fact:`${n} = ${NAT[n]}`,say:[KO(ask)],ko:NAT[n],h:kp('하나씩 짚으면서 세어 보세요.')+hear(NAT.slice(1,6)),w:countW(n,e)+kwd(`${n} = ${NAT[n]}${sayk(NAT[n])}`)})}],
+ ['색깔',0,12,()=>{const L4=four(COLS),r1=L4[0],ch=shuf(L4),blob=`<div class="blob" style="background:${r1[1]}"></div>`;return C({p:blob+kst('무슨 색일까요?'),ch:ch.map(x=>kc(x[0])),ans:ch.indexOf(r1),fact:`🎨 ${r1[0]}`,say:[KO('무슨 색일까요?')],ko:r1[0],h:HEAR+hear(ch.map(x=>x[0])),w:blob+kwd(r1[0]+sayk(r1[0]))})}],
+ ['동물',0,12,()=>vocabQ(ANIM,'이 동물은 무엇일까요?')],
+ ['듣고 찾기',0,12,()=>{const L4=four([...ANIM,...THING]),r1=L4[0],ch=shuf(L4),ask='잘 듣고 알맞은 그림을 고르세요.';return C({p:`<button class="bigspk" data-ko="${r1[0]}" aria-label="소리 듣기">${I.spk}</button>`+kst(ask)+(hasKo()?'':kwd(r1[0])),ch:ch.map(x=>x[1]),emo:1,listen:1,ans:ch.indexOf(r1),fact:`${r1[0]} ${r1[1]}`,say:[KO(ask),KO(r1[0])],ko:r1[0],h:kp('큰 스피커를 눌러서 다시 들어 보세요.'),w:kwd(`${r1[1]} ${r1[0]}${sayk(r1[0])}`)})}],
+ ['모음 ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ',0,12,()=>vowelQ(VOW.slice(0,6))],
+ ['하나부터 열까지',1,12,()=>numQ(R(1,10),to10,x=>NAT[x],'native')],
+ ['자음 ㄱ ㄴ ㄷ',1,12,()=>{const L4=four(CONS),r1=L4[0],ch=shuf(L4),v=pick(VOW.slice(0,6)),s=syl(r1[1],v[1]),ask='이 글자는 어떤 자음으로 시작할까요?';return C({p:kwd(s+sayk(s))+kst(ask),ch:ch.map(x=>`<span class="jl" lang="ko">${x[0]}</span>`),ans:ch.indexOf(r1),fact:`${s} = ${r1[0]} + ${v[0]}`,say:[KO(ask),KO(s)],ko:s,h:kp('글자는 자음으로 시작해요. 손가락으로 모음을 가려 보세요.'),w:kwd(`${r1[0]} + ${v[0]} = ${s}${sayk(s)}`)+kp(`${r1[0]}의 이름은 “${r1[2]}”이에요.`+(r1[0]==='ㅇ'?' 글자 앞에 오면 소리가 나지 않아요.':''))})}],
+ ['글자 만들기 가 나 다',1,12,()=>{const c=pick(CONS),v=pick(VOW.slice(0,6)),s=syl(c[1],v[1]),wr=shuf([...VOW.slice(0,6).filter(x=>x!==v).map(x=>syl(c[1],x[1])),...CONS.filter(x=>x!==c).map(x=>syl(x[1],v[1]))]).slice(0,3),ch=shuf([s,...wr]);return C({p:kst('자음과 모음을 합쳐 보세요.'),l:[kc(c[0]),'+',kc(v[0]),'=','□'],ch:ch.map(x=>`<span class="jl" lang="ko">${x}</span>`),ans:ch.indexOf(s),fact:`${c[0]} + ${v[0]} = ${s}`,say:[KO('자음과 모음을 합쳐 보세요.')],ko:s,h:kp(`${c[0]} 모양과 ${v[0]} 모양이 모두 있는 글자를 찾아보세요.`)+hear(ch),w:kwd(`${c[0]} + ${v[0]} = ${s}${sayk(s)}`)})}],
+ ['음식과 물건',1,12,()=>vocabQ(THING)],
+ ['가족과 인사',1,12,()=>{const k=Math.random();return k<.25?vocabQ(PEOPLE,'누구일까요?'):k<.65?sayingQ():k<.85?pictureQ(PEOPLE):pictureQ(SAYS.slice(1,7))}],
+ ['낱말 읽기',2,15,()=>{const L4=four([...ANIM,...THING]),r1=L4[0],ch=shuf(L4),ask='낱말을 읽고 알맞은 그림을 고르세요.';return C({p:kwd(r1[0])+kst(ask),ch:ch.map(x=>x[1]),emo:1,ans:ch.indexOf(r1),fact:`${r1[0]} ${r1[1]}`,say:[KO(ask)],ko:r1[0],h:kp('한 글자씩 천천히 읽어 보세요.')+kwd([...r1[0]].join(' · ')),w:kwd(`${r1[1]} ${r1[0]}${sayk(r1[0])}`)})}],
+ ['모음 ㅑ ㅕ ㅛ ㅠ',2,12,()=>vowelQ(Math.random()<.6?VOW.slice(6):VOW)],
+ ['숫자 일, 이, 삼',2,12,()=>numQ(R(1,10),to10,sino,'sino')],
+ ['요일',2,15,()=>{const i=R(0,6),m=R(0,2),nx=DAYS[(i+1)%7],pv=DAYS[(i+6)%7],d=DAYS[i],a=m===0?nx:m===1?pv:d,show=m===2?[pv,nx]:[d],ch=shuf([a,...shuf(DAYS.filter(x=>x!==a&&!show.includes(x))).slice(0,3)]),
+  ask=m===0?`${d} 다음 날은 무슨 요일일까요?`:m===1?`${d} 전날은 무슨 요일일까요?`:'가운데에 들어갈 요일은 무엇일까요?',line=m===0?`${d} → ${a}`:m===1?`${a} → ${d}`:`${pv} → ${d} → ${nx}`;
+  return C({p:(m===2?`<p class="kw days" lang="ko">${pv} → ? → ${nx}</p>`:'')+kst(ask),ch:ch.map(kc),ans:ch.indexOf(a),fact:line,say:[KO(ask)],ko:a,h:kp('월 · 화 · 수 · 목 · 금 · 토 · 일')+kp('차례대로 말해 보세요.'),w:`<p class="kw days" lang="ko">${line}</p>`+hear([a])})}],
+ ['개와 마리로 세기',2,15,()=>{const n=R(1,10),an=Math.random()<.5,it=pick(an?ANIM:GAE),u=an?'마리':'개',ok=CNT[n]+' '+u,wr=[...new Set([NAT[n],sino(n),CNT[n%10+1],CNT[n>1?n-1:3],CNT[n>2?n-2:4]].map(x=>x+' '+u))].filter(x=>x!==ok).slice(0,3),ch=shuf([ok,...wr]),ask=`모두 몇 ${u}일까요?`;
+  return C({p:pics(n,it[1])+kst(ask),l:[kc(it[0]),'□'],ch:ch.map(kc),ans:ch.indexOf(ok),fact:`${it[0]} ${ok}`,say:[KO(ask)],ko:`${it[0]} ${ok}`,h:kp('하나씩 세어 보세요.')+kp(`하나는 “한 ${u}”, 둘은 “두 ${u}”, 셋은 “세 ${u}”, 넷은 “네 ${u}”라고 말해요.`),w:countW(n,it[1])+kwd(`${it[0]} ${ok}${sayk(it[0]+' '+ok)}`)})}],
+ ['큰 수 읽기',3,15,()=>{const n=R(11,99);return numQ(n,[n+1,n-1,n+2,n-2,n+10,n-10,n+20,(n%10)*10+Math.floor(n/10)].filter(x=>x>10&&x<100),sino,'big')}],
+ ['한국어로 계산하기',3,20,()=>{const op=pick(['더하기','빼기','곱하기']),sym={'더하기':'+','빼기':'−','곱하기':'×'}[op];let a,b,c;if(op==='더하기'){a=R(1,20);b=R(1,20);c=a+b}else if(op==='빼기'){a=R(5,30);b=R(1,a-1);c=a-b}else{a=R(2,10);b=R(2,5);c=a*b}const t=`${sino(a)} ${op} ${topicP(sino(b))}?`;
+  return C({p:kwd(t+sayk(t)),ans:c,fact:`${a} ${sym} ${b} = ${c}`,say:[KO(t)],ko:sino(c),h:kp('더하기는 +, 빼기는 −, 곱하기는 ×예요.')+kp(`${sino(a)} = ${a} · ${sino(b)} = ${b}`),w:kwd(`${sino(a)} ${op} ${sino(b)}`)+`<div class="ln">${a} ${sym} ${b} = ${c}</div>`+kwd(sino(c)+sayk(sino(c)))})}],
+ ['시계 보기',3,15,()=>{const h=R(1,12),m=pick([0,30]),hf=x=>CNT[x]+' 시'+(m?' 반':''),right=hf(h),wr=[...new Set([hf(h%12+1),hf(h===1?12:h-1),sino(h)+' 시'+(m?' 반':''),CNT[h]+' 시'+(m?'':' 반')])].filter(x=>x!==right).slice(0,3),ch=shuf([right,...wr]);
+  return C({p:clock(h,m)+kst('몇 시일까요?'),ch:ch.map(kc),ans:ch.indexOf(right),fact:`${h}:${pad2(m)} = ${right}`,say:[KO('몇 시일까요?')],ko:right,h:kp('짧은바늘은 “시”를 가리켜요. 긴바늘이 6에 있으면 “반”이라고 말해요.'),w:clock(h,m)+kwd(right+sayk(right))})}],
+ ['받침 있는 낱말',3,15,()=>{const[k,e]=pick(BAT),[l,v,t]=jamo(k),wr=shuf([0,1,4,8,16,17,21].filter(x=>x!==t).map(x=>syl(l,v,x))).slice(0,3),ch=shuf([k,...wr]),ask='잘 듣고 알맞은 글자를 고르세요.';return C({p:`<div class="jl">${e}${sayk(k)}</div>`+kst(ask),ch:ch.map(x=>`<span class="jl" lang="ko">${x}</span>`),ans:ch.indexOf(k),fact:`${e} ${k}`,say:[KO(ask),KO(k)],ko:k,h:kp('글자 아래에 있는 받침은 마지막에 나는 소리예요. 끝소리를 잘 들어 보세요.'),w:kwd(`${e} ${k}${sayk(k)}`)})}]]};
 const ALL=Object.keys(TOP),FOUR=['add','sub','mul','div'],MATH=ALL.filter(t=>t!=='kor');
 /* ---------- short "why" for every answer, in words a young child can follow ---------- */
 function arithWhy(q){const{a,op,b,c,rem,miss}=q,F=fmt,int=!q.dec,lo=Math.min(a,b),hi=Math.max(a,b),P10=[10,100,1000];
@@ -711,7 +724,7 @@ function arithWhy(q){const{a,op,b,c,rem,miss}=q,F=fmt,int=!q.dec,lo=Math.min(a,b
  if(b===2&&int)return`Dividing by 2 is halving. ${F(c)} + ${F(c)} = ${F(a)}, so half of ${F(a)} is ${F(c)}.`;
  return`${F(a)} ÷ ${b} asks how many ${b}s make ${F(a)}. ${b} × ${F(c)} = ${F(a)}, so the answer is ${F(c)}.`}
 const storyWhy=q=>{const f=tag(q.fact||'');return/[+]/.test(f)&&/−/.test(f)?'Do one step at a time: first the adding, then the taking away.':/×/.test(f)&&/÷/.test(f)?'Do one step at a time: share first to find one group, then times to get the rest.':/×/.test(f)?'The story has equal groups, so you can times instead of adding again and again.':/÷/.test(f)?'The story shares things into equal groups, so you divide.':/−/.test(f)?'Things going away, or finding how many more, means take away.':'Putting things together means add.'};
-const SAME={count:'Touch each one as you count, just once. The last number you say tells you how many.',jumps:'Each jump adds the same amount, so keep adding that number.',shape:'Shapes get their names from how many sides and corners they have.',clock:'The short hand shows the hour. The long hand shows the minutes, and each number it passes is 5 more minutes.',parts:'The bottom number says how many equal parts there are. The top number says how many are shaded.',amt:'Divide by the bottom number to find one part, then times by the top number to get that many parts.',coins:'Start with the biggest coin, then count on as you add each coin.',change:'Change is the money you get back. Count up from the price to the money you paid.',word:q=>{const k=[...q.ko.replace(/ /g,'')];return`${q.ko} is the Korean word for it. `+(k.length>1?`Say it one block at a time: ${k.join(' · ')}.`:'It is just one block, so say it in one beat.')},vow:'ㅇ at the start of a block is silent, so you only hear the vowel. The vowel tells your mouth what shape to make.',sino:'Korean maths numbers are built like ours: 이십삼 is 이 (2), 십 (ten), 삼 (3), so 2 tens and 3 is 23.'};
+const SAME={count:'Touch each one as you count, just once. The last number you say tells you how many.',jumps:'Each jump adds the same amount, so keep adding that number.',shape:'Shapes get their names from how many sides and corners they have.',clock:'The short hand shows the hour. The long hand shows the minutes, and each number it passes is 5 more minutes.',parts:'The bottom number says how many equal parts there are. The top number says how many are shaded.',amt:'Divide by the bottom number to find one part, then times by the top number to get that many parts.',coins:'Start with the biggest coin, then count on as you add each coin.',change:'Change is the money you get back. Count up from the price to the money you paid.',word:q=>{const k=[...q.ko];return k.length>1?`한 글자씩 읽어 보세요: ${k.join(' · ')}`:'한 글자 낱말이에요. 한 번에 읽어요.'},vow:q=>`첫소리 ㅇ은 소리가 나지 않아요. 그래서 “${q.ko}”에서는 모음 소리만 들려요.`};
 const WHY={
  num:{'Count to 5':SAME.count,'Count to 10':SAME.count,'Count to 20':'Count the full ten first, then count on the rest. 10 and some more is a teen number.','Dice dots':'Dice always put their dots in the same pattern, so you can spot the number without counting.','One more':'One more is the next number when you count up.','One less':'One less is the number just before, when you count back.','Which is more?':'The number that comes later when you count is the bigger one.','Make 5':'The two parts join together to make 5. Count them all and you get 5.','Make 10':'Ten friends always make 10 together, like 7 and 3 or 6 and 4.','Before and after':'Counting goes up by 1 each time. The number before is 1 less, and the number after is 1 more.','Count in 2s, 5s and 10s':SAME.jumps,'Tens and ones':'Each ten is worth 10 and each one is worth 1. Add them together.','Compare with < > =':'The open mouth of < or > always faces the bigger number, because it wants to eat the most!','Odd or even?':'Even numbers share into pairs with none left over. Just look at the last digit: 0, 2, 4, 6 or 8 means even.','Number line to 100':'Every jump between the marks is the same size, so count the jumps from the last number you know.','Place value to 100':'Where a digit sits tells you what it is worth. A digit in the tens place counts tens.','Hundreds, tens and ones':'The hundreds, tens and ones add together to make the whole number.','Count in 3s, 4s, 8s, 50s and 100s':SAME.jumps,'Number line to 1000':'Every jump between the marks is the same size, so count the jumps from the last number you know.','10 or 100 more or less':'Adding or taking away a ten only changes the tens digit, and a hundred only changes the hundreds digit.','Rounding':'Round to whichever ten or hundred is nearer. If it is exactly halfway, we round up.','Square numbers':'A square number is a number times itself, like dots making a square.','Negative numbers':'Numbers keep going below 0 with a minus sign, like a thermometer on a very cold day.','Factors, multiples and primes':'A factor goes into a number exactly, with nothing left over. A prime number has only 2 factors: 1 and itself.'},
  add:{'Add three numbers':'Add two of the numbers first, then add the third. Look for two that make 10 to make it easier.'},
@@ -720,7 +733,7 @@ const WHY={
  frac:{'Halves and quarters of shapes':SAME.parts,'Half of a number':'Half means 2 equal groups. Share them into 2 and count one group.','Quarter of a number':'A quarter means 4 equal groups. Share them into 4 and count one group.','Halves, quarters and thirds':SAME.parts,'Fractions of amounts':'To find one part, divide by the bottom number. That shares it into equal groups.','Fractions of shapes':SAME.parts,'Unit fractions of amounts':'To find one part, divide by the bottom number. That shares it into equal groups.','Compare fractions':'If the pieces are the same size, more pieces is bigger. If the top numbers match, a smaller bottom number means bigger pieces.','Add and subtract fractions':'When the bottom numbers match, the pieces are the same size, so just add or take away the top numbers.','Equivalent fractions':'Multiplying the top and bottom by the same number cuts the pieces smaller, but the amount stays the same.','Non-unit fractions of amounts':SAME.amt,'Fractions and decimals':'Decimals are another way to write tenths and hundredths, so they match a fraction.','Percentages':'Per cent means out of 100, so 1% is one part out of every 100.','Simplify fractions':'Dividing the top and bottom by the same number makes bigger pieces, but the amount stays the same.','Harder fractions of amounts':SAME.amt},
  shape:{'Name the shape':SAME.shape,'Count the sides':SAME.shape,'Sides and corners':'A flat shape has the same number of corners as sides, because every side ends at a corner.',"O'clock and half past":SAME.clock,'Name 2D shapes':SAME.shape,'Quarter past and quarter to':SAME.clock,'Measure with a ruler':'Line the start up with 0. The number at the other end tells you how long it is.','Time to 5 minutes':SAME.clock,'Perimeter':'The perimeter is the distance all the way round, so add up every side.','How long does it take?':'Count on from the start time to the end time in easy jumps.','Units of measure':'There are 10 mm in 1 cm, 100 cm in 1 m, and 1000 in a kilo, so times or divide by those numbers.','Area by counting squares':'Area is how much space is inside, so count every square inside the shape.','24-hour clock':'After 12 noon, the 24-hour clock keeps counting: 1 pm is 13:00. So add 12 to afternoon and evening times.','Area and perimeter of rectangles':q=>/Perimeter/.test(q.fact)?'The perimeter is the distance all the way round, so add up every side.':'Area is how many squares fit inside. For a rectangle, the rows times the columns.','Angles on a straight line':'Angles on a straight line always add up to 180°, so take the one you know away from 180°.','Angles in a triangle':'The three angles in any triangle always add up to 180°.'},
  money:{'Picture stories':storyWhy,'Story sums to 20':storyWhy,'Count the coins':SAME.coins,'Story problems to 100':storyWhy,'Coins to £1':SAME.coins,'Giving change':SAME.change,'Groups and sharing stories':storyWhy,'Two-step stories':storyWhy,'Pounds and pence':'100p makes £1. Count the pounds first, then count on the pence.','Times-table stories':storyWhy,'Change from £5 and £10':SAME.change,'Multiplication stories':storyWhy,'Shopping with decimals':'Line up the dots so pounds add to pounds and pence add to pence.','Ratio and multi-step':storyWhy},
- kor:{'Numbers 하나 to 다섯':'Korean has its own counting words: 하나, 둘, 셋, 넷, 다섯 are 1, 2, 3, 4, 5.','Colours 색깔':'색 means colour, so every colour word ends in 색.','Animals 동물':SAME.word,'Listen and find':SAME.word,'Vowels ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ':SAME.vow,'Numbers to 열':'These are the Korean counting words, used for counting things and ages: 하나, 둘, 셋 … 열.','Consonants ㄱ ㄴ ㄷ':'Every Korean block starts with a consonant, and the vowel sits next to it or under it.','Build a block 가 나 다':'A Korean block joins a consonant and a vowel, and you read it as one beat.','Food and things':SAME.word,'Family and hello':q=>`${q.ko} is what people say in Korean for this. Listen and copy the sound.`,'Read the word':SAME.word,'More vowels ㅑ ㅕ ㅛ ㅠ':'A second little stick adds a “y” sound: ㅏ “a” becomes ㅑ “ya”.','Numbers 일, 이, 삼':'These are Korean maths numbers, used for sums, money and dates: 일, 이, 삼 … 십.','Days of the week':'Every Korean day ends in 요일 (day), and the week goes 월 화 수 목 금 토 일.','Counting things 개 and 마리':'Korean adds a counting word: 개 for things and 마리 for animals.','Big numbers 십 and 백':SAME.sino,'Maths in Korean':'Change the Korean numbers into ours, then do the sum: 더하기 is +, 빼기 is −, 곱하기 is ×.','Telling the time in Korean':'Hours use counting numbers (한, 두, 세 …) and then 시. 반 means half past.','Words with 받침':'The letter at the bottom of a block is the last sound you hear.'}};
+ kor:{'하나부터 다섯까지':'마지막에 센 수가 모두 몇인지 알려 줘요.','색깔':'색깔 이름은 모두 “색”으로 끝나요.','동물':SAME.word,'듣고 찾기':SAME.word,'모음 ㅏ ㅓ ㅗ ㅜ ㅡ ㅣ':SAME.vow,'하나부터 열까지':'하나, 둘, 셋은 물건을 세거나 나이를 말할 때 써요.','자음 ㄱ ㄴ ㄷ':'글자는 언제나 자음으로 시작해요. 모음은 자음의 오른쪽이나 아래에 있어요.','글자 만들기 가 나 다':'자음과 모음이 만나면 한 글자가 돼요. 한 번에 이어서 읽어요.','음식과 물건':SAME.word,'가족과 인사':'잘 듣고 큰 소리로 따라 말해 보세요.','낱말 읽기':SAME.word,'모음 ㅑ ㅕ ㅛ ㅠ':SAME.vow,'숫자 일, 이, 삼':'일, 이, 삼은 계산할 때나 날짜를 말할 때 써요.','요일':'월요일부터 일요일까지 모두 일곱 날이에요. 일요일 다음에는 다시 월요일이 와요.','개와 마리로 세기':'물건은 “개”로 세고, 동물은 “마리”로 세어요.','큰 수 읽기':'십의 자리를 먼저 읽고, 일의 자리를 읽어요.','한국어로 계산하기':'먼저 숫자로 바꾸고, 그다음에 계산해요.','시계 보기':'몇 시인지 말할 때는 한 시, 두 시, 세 시라고 해요. 30분은 “반”이라고 해요.','받침 있는 낱말':'받침은 글자의 맨 아래에 있고, 마지막에 소리가 나요.'}};
 function whyOf(q){if(q.why)return q.why;if(q.op)return arithWhy(q);return''}
 function genQ(t,i){const q=TOP[t].L[i][3]();if(t!=='mix'){q.tp=t;if(!q.why){const w=(WHY[t]||{})[TOP[t].L[i][0]];q.why=typeof w==='function'?w(q):w||(q.op?arithWhy(q):'')}}return q}
 const pool=ys=>MATH.flatMap(t=>TOP[t].L.map((l,i)=>[t,i,l]).filter(x=>ys.includes(x[2][1])));
@@ -753,6 +766,11 @@ const avS=(a,x,y,s)=>isBot(a)?botSVG(botOf(a),`class="bot" x="${(+x).toFixed(1)}
 const PETS=[['pup','🐶','Pup',40],['kit','🐱','Kitten',40],['bun','🐰','Bunny',60],['chick','🐥','Chick',60],['fox','🦊','Fox',90],['pen','🐧','Penguin',120],['panda','🐼','Panda',150],['owl','🦉','Owl',180],['lion','🦁','Lion',220],['oct','🐙','Octopus',260],['uni','🦄','Unicorn',350],['dino','🦖','T. rex',420],['drag','🐲','Dragon',500]].map(([id,e,n,p])=>({id,e,n,p}));
 const SKIES=[['day','Sunny day',0,'#3aa0ff','#a8dcff'],['sunset','Sunset',80,'#ff6a5c','#ffc48a'],['ocean','Ocean',100,'#0077b6','#5fd3ea'],['night','Starry night',120,'#081238','#2b3f86'],['candy','Candy',150,'#ff7fbf','#ffd3ea'],['space','Outer space',250,'#05030f','#2a1858']].map(([id,n,p,c1,c2])=>({id,n,p,c1,c2}));
 const BADGES=[['first','🥾','First climb','Finish a level'],['perfect','💯','Perfect','10 out of 10 in a level'],['speedy','⚡','Speedy','3 stars on a level'],['streak10','🔥','Hot streak','10 right in a row'],['streak25','🌋','Volcano','25 right in a row'],['explorer','🧭','Explorer','Pass a level on every mountain'],['tables','👑','Tables champion','3 stars on All times tables'],['divide','🔍','Division detective','Pass All division facts'],['clock20','⏱️','Clock beater','20 in a 60-second challenge'],['tricky10','🧠','Brain builder','Fix 10 tricky ones'],['stars50','🌟','Star collector','Earn 50 stars'],['stars150','🌠','Star catcher','Earn 150 stars'],['coins500','💰','Treasure hunter','Earn 500 coins'],['allround','🏔️','All-rounder','Pass a Year 3 level in adding, subtracting, multiplying and dividing'],['summit','🚩','Summit!','Pass the top level of a mountain'],['daily3','📅','Daily climber','Do the daily climb 3 days in a row'],['daily7','🗓️','Super streak','Do the daily climb 7 days in a row'],['hangul','🌸','Hangul hero','Pass 5 Korean levels']].map(([id,e,n,d])=>({id,e,n,d}));
+/* Korean versions, used whenever a Korean question or the Korean mountain is on screen */
+const PRAISE_K=['참 잘했어요!','최고예요!','맞았어요!','멋져요!','훌륭해요!','대단해요!','정답이에요!','아주 좋아요!'];
+const TRY_K=['아쉬워요. 다시 해 볼까요?','거의 맞았어요! 힌트를 보세요.','틀려도 괜찮아요. 다시 해 봐요!','조금만 더 생각해 봐요!'];
+const CHEER_K=['야호!','신난다!','힘내요!','계속 올라가요!','똑똑해요!','짝짝짝!'];
+const BADGE_K={first:'첫 등반',perfect:'만점',speedy:'번개',streak10:'열 번 연속 정답',streak25:'화산',explorer:'탐험가',tables:'곱셈 왕',divide:'나눗셈 탐정',clock20:'시계 이기기',tricky10:'생각 쑥쑥',stars50:'별 모으기',stars150:'별 부자',coins500:'보물 사냥꾼',allround:'만능 등반가',summit:'정상!',daily3:'매일 등반가',daily7:'일주일 연속',hangul:'한글 영웅'};
 const PRAISE=['Brilliant!','Super!','You got it!','Amazing!','Fantastic!','Spot on!','Great thinking!','Nailed it!','Wonderful!'];
 const TRY=['Not quite. Have another go!','Nearly! Use the clue.','Mistakes help your brain grow!','Good try! Have another go.'];
 const CHEER=['Yay!','Woohoo!','Go you!','Keep climbing!','So clever!','High five!'];
@@ -766,6 +784,9 @@ if(!db||!Array.isArray(db.profiles))db={profiles:[],cur:null,ver:2};
 db.voice=db.voice||{};
 db.profiles=db.profiles.map(p=>Object.assign(blank(p.name,p.avatar,p.year),p));
 if(db.ver!==2){db.profiles.forEach(p=>{p.stars={};p.stickers=[];p.clock={};p.log=[]});db.ver=2}/* levels were reorganised in version 2 */
+/* Korean questions saved for review before the mountain became all-Korean are swapped for new ones on the same word */
+function koreanise(){if(db.kov===1)return;db.profiles.forEach(p=>{Object.keys(p.tricky).forEach(key=>{const f=p.tricky[key];if(!f.q||f.q.tp!=='kor')return;delete p.tricky[key];
+ for(let i=0;i<TOP.kor.L.length;i++)for(let n=0;n<700;n++){const q=genQ('kor',i);if(q.ko===f.q.ko&&!!q.ch===!!f.q.ch&&!p.tricky[q.key]){p.tricky[q.key]=Object.assign({},f,{q});return}}})});db.kov=1;save()}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(db))}catch(e){}};
 const P=()=>db.profiles.find(p=>p.id===db.cur);
 const st=(p,t,i)=>(p.stars[t]||[])[i]||0;
@@ -974,11 +995,11 @@ function mtnSVG(p,t){
  const shade=`M200,110 L${right.join(' L')} L240,${H} L222,${f(.73)} L236,${f(.46)} L214,${f(.21)} L206,190Z`;
  const snow='M200,110 L224,160 L236,186 L220,180 L208,196 L196,178 L182,194 L170,182 L176,160Z';
  const path='M'+pos.map(([x,y])=>`${x.toFixed(1)},${y}`).join(' L');
- let years='';L.forEach((l,i)=>{if(i===0||l[1]!==L[i-1][1]){const[x,y]=pos[i],rt=x<200,w=l[1]?86:110,x0=rt?x+38:x-38-w;years+=`<g><rect x="${x0.toFixed(1)}" y="${y-15}" width="${w}" height="30" rx="15" fill="#fff" opacity=".92"/><text x="${(x0+w/2).toFixed(1)}" y="${y+6}" text-anchor="middle" font-size="16" font-weight="600" fill="#1a2340">${yr(l[1])}</text></g>`}});
+ let years='';L.forEach((l,i)=>{if(i===0||l[1]!==L[i-1][1]){const[x,y]=pos[i],rt=x<200,w=l[1]?86:110,x0=rt?x+38:x-38-w;years+=`<g><rect x="${x0.toFixed(1)}" y="${y-15}" width="${w}" height="30" rx="15" fill="#fff" opacity=".92"/><text x="${(x0+w/2).toFixed(1)}" y="${y+6}" text-anchor="middle" font-size="16" font-weight="600" fill="#1a2340">${yrT(t,l[1])}</text></g>`}});
  const nodes=L.map((l,i)=>{const[x,y]=pos[i],u=unlocked(p,t,i),s=st(p,t,i),isC=i===c;
   const fill=s?col:u?'#fff':'#d5dbe8',ring=u?(s?'#fff':col):'#b5bfd3',tc=s?'#fff':col;
   const stars=[0,1,2].map(k=>`<path transform="translate(${(x-18+k*18).toFixed(1)},${y+37}) scale(.62)" d="M0-11l3.2 6.6 7.3.9-5.4 5 1.4 7.2L0 5.1l-6.5 3.6 1.4-7.2-5.4-5 7.3-.9z" fill="${k<s?'#ffc93c':'rgba(255,255,255,.55)'}" stroke="${k<s?'#c98a00':'none'}" stroke-width="1.5"/>`).join('');
-  return`<g class="node${isC?' cur':''}" data-i="${i}" tabindex="0" role="button" aria-label="Level ${i+1}: ${esc(l[0])}${u?'':' (locked)'}"><circle cx="${x.toFixed(1)}" cy="${y+3}" r="27" fill="#000" opacity=".18"/><circle class="ring" cx="${x.toFixed(1)}" cy="${y}" r="27" fill="${fill}" stroke="${ring}" stroke-width="5"/>
+  return`<g class="node${isC?' cur':''}" data-i="${i}" tabindex="0" role="button" aria-label="${isKo(t)?`${i+1}단계: ${esc(l[0])}${u?'':' (잠김)'}`:`Level ${i+1}: ${esc(l[0])}${u?'':' (locked)'}`}"><circle cx="${x.toFixed(1)}" cy="${y+3}" r="27" fill="#000" opacity=".18"/><circle class="ring" cx="${x.toFixed(1)}" cy="${y}" r="27" fill="${fill}" stroke="${ring}" stroke-width="5"/>
   ${u?`<text x="${x.toFixed(1)}" y="${y+9}" text-anchor="middle" font-size="25" font-weight="700" fill="${tc}">${i+1}</text>`:`<g transform="translate(${x.toFixed(1)},${y-2})">${I.lock}</g>`}${u?stars:''}</g>`}).join('');
  const[ax,ay]=pos[c],pet=p.pet?PETS.find(x=>x.id===p.pet).e:'';
  return`<svg viewBox="0 0 400 ${H}" font-family="Fredoka,sans-serif">
@@ -1031,7 +1052,7 @@ function home(){
  show(`<div class="scr">
  <div class="bar"><button class="chip" id="who"><span class="av">${avH(p.avatar)}</span>${esc(p.name)}</button><span class="sp"></span>${chips(p)}</div>
  <div class="hero">${heroSVG(p)}<div class="htxt"><h1>Maths Mountain</h1><p>Hi ${esc(p.name)}! Pick a mountain to climb.</p></div></div>
- <div class="topics">${TKEYS.map(t=>{const T=TOP[t],d=passed(p,t),n=T.L.length;return`<button class="topic" data-t="${t}" style="--tc:${T.hex}"><span class="sym${symCls(t)}">${T.s}</span><b>${esc(T.n)}</b><span class="pbar"><i style="width:${d/n*100}%"></i></span><span class="small">${d} of ${n} camps · ${tStars(p,t)} stars</span></button>`}).join('')}</div>
+ <div class="topics">${TKEYS.map(t=>{const T=TOP[t],d=passed(p,t),n=T.L.length;return`<button class="topic" data-t="${t}" style="--tc:${T.hex}"><span class="sym${symCls(t)}">${T.s}</span><b>${esc(T.n)}</b><span class="pbar"><i style="width:${d/n*100}%"></i></span><span class="small">${isKo(t)?`캠프 ${d}/${n} · 별 ${tStars(p,t)}개`:`${d} of ${n} camps · ${tStars(p,t)} stars`}</span></button>`}).join('')}</div>
  <div class="acts">
   <button class="act daily" id="dayB">${I.sun}<b>Today's climb</b><span>${p.days[dstr()]?'Done today! Play again for extra practice':'10 questions picked for you'} · ${liveStreak(p)} day streak</span>${weekHTML(p)}</button>
   <button class="act" id="clockB">${I.clock}<b>60-second challenge</b><span>Answer as many as you can</span></button>
@@ -1047,32 +1068,33 @@ function home(){
 }
 
 function mountain(t){
- const p=P(),T=TOP[t],L=T.L,c=cur(p,t),best=p.clock[t+c];
- show(`<div class="scr" style="--tc:${T.hex}">
- <div class="bar"><button class="ico" id="back" aria-label="Back">${I.back}</button><h2>${esc(T.n)} mountain</h2><span class="sp"></span><span class="chip">${star(1)}<b>${tStars(p,t)} / ${L.length*3}</b></span><span class="chip">${I.coin}<b>${p.coins}</b></span></div>
+ const p=P(),T=TOP[t],L=T.L,c=cur(p,t),best=p.clock[t+c],k=isKo(t);
+ show(`<div class="scr" ${k?'lang="ko"':''} style="--tc:${T.hex}">
+ <div class="bar"><button class="ico" id="back" aria-label="${k?'뒤로':'Back'}">${I.back}</button><h2>${k?'한국어 산':esc(T.n)+' mountain'}</h2><span class="sp"></span><span class="chip">${star(1)}<b>${tStars(p,t)} / ${L.length*3}</b></span><span class="chip">${I.coin}<b>${p.coins}</b></span></div>
  <div class="mgrid">
-  <div class="side card"><span class="small">Your next camp</span><h3>Level ${c+1}: ${esc(L[c][0])}</h3>
-   <p>${yr(L[c][1])} · 10 questions · beat ${mmss(L[c][2]*10)} for 3 stars</p>
-   <button class="btn go" id="climb">Climb!</button>
-   <button class="btn alt" id="how">Show me how</button>
-   <button class="btn alt" id="clock">60-second challenge</button>
-   <span class="small">${best!=null?'Your best at this camp: '+best+' in 60 seconds':'No 60-second score at this camp yet'}</span>
-   <ol class="lvl">${L.map((l,i)=>{const u=unlocked(p,t,i);return`${i===0||l[1]!==L[i-1][1]?`<li class="yh">${yr(l[1])}</li>`:''}<li class="${u?'':'lk'}"><button data-i="${i}" class="${i===c?'cur':''}"><span class="n">${i+1}</span><span class="t">${esc(l[0])}</span><span class="s">${u?[0,1,2].map(k=>star(k<st(p,t,i))).join(''):'Locked'}</span></button></li>`}).join('')}</ol>
+  <div class="side card"><span class="small">${k?'다음 캠프':'Your next camp'}</span><h3>${k?`${c+1}단계`:`Level ${c+1}`}: ${esc(L[c][0])}</h3>
+   <p>${k?`${yrT(t,L[c][1])} · 문제 10개 · ${mmss(L[c][2]*10)} 안에 끝내면 별 3개`:`${yr(L[c][1])} · 10 questions · beat ${mmss(L[c][2]*10)} for 3 stars`}</p>
+   <button class="btn go" id="climb">${k?'올라가기!':'Climb!'}</button>
+   <button class="btn alt" id="how">${k?'어떻게 해요?':'Show me how'}</button>
+   <button class="btn alt" id="clock">${k?'60초 도전':'60-second challenge'}</button>
+   <span class="small">${k?(best!=null?'이 캠프 최고 기록: 60초에 '+best+'개':'아직 60초 도전 기록이 없어요'):best!=null?'Your best at this camp: '+best+' in 60 seconds':'No 60-second score at this camp yet'}</span>
+   <ol class="lvl">${L.map((l,i)=>{const u=unlocked(p,t,i);return`${i===0||l[1]!==L[i-1][1]?`<li class="yh">${yrT(t,l[1])}</li>`:''}<li class="${u?'':'lk'}"><button data-i="${i}" class="${i===c?'cur':''}"><span class="n">${i+1}</span><span class="t">${esc(l[0])}</span><span class="s">${u?[0,1,2].map(z=>star(z<st(p,t,i))).join(''):k?'잠김':'Locked'}</span></button></li>`}).join('')}</ol>
   </div>
   <div class="msvg">${mtnSVG(p,t)}</div>
  </div></div>`);
  $('#back').onclick=home;$('#climb').onclick=()=>startLevel(t,c);$('#clock').onclick=()=>startClock(t,c);$('#how').onclick=()=>example(t,c);
- const pickL=i=>{const l=L[i];if(!unlocked(p,t,i))return modal(`<h3>Camp ${i+1} is locked</h3><p>Pass level ${i} to open the path to this camp.</p>`,[{t:'OK'}]);
-  modal(`<h3>Level ${i+1}: ${esc(l[0])}</h3><p>${yr(l[1])} · 10 questions</p><div class="bigstars">${[0,1,2].map(k=>star(k<st(p,t,i))).join('')}</div>
-  <p class="small">6 right = 1 star · 8 right = 2 stars · 9 or 10 right in under ${mmss(l[2]*10)} = 3 stars</p>`,[{t:'Start',c:'go',f:()=>startLevel(t,i)},{t:'Show me how',c:'alt',f:()=>example(t,i)},{t:'Not now',c:'alt'}])};
+ const pickL=i=>{const l=L[i];if(!unlocked(p,t,i))return k?modal(`<h3 lang="ko">${i+1}번 캠프는 잠겨 있어요</h3><p lang="ko">${i}단계를 통과하면 길이 열려요.</p>`,[{t:'알겠어요'}]):modal(`<h3>Camp ${i+1} is locked</h3><p>Pass level ${i} to open the path to this camp.</p>`,[{t:'OK'}]);
+  modal(`<h3>${k?`${i+1}단계`:`Level ${i+1}`}: ${esc(l[0])}</h3><p>${yrT(t,l[1])} · ${k?'문제 10개':'10 questions'}</p><div class="bigstars">${[0,1,2].map(z=>star(z<st(p,t,i))).join('')}</div>
+  <p class="small">${k?`6개 맞으면 별 1개 · 8개 맞으면 별 2개 · ${mmss(l[2]*10)} 안에 9개 넘게 맞으면 별 3개`:`6 right = 1 star · 8 right = 2 stars · 9 or 10 right in under ${mmss(l[2]*10)} = 3 stars`}</p>`,[{t:k?'시작':'Start',c:'go',f:()=>startLevel(t,i)},{t:k?'어떻게 해요?':'Show me how',c:'alt',f:()=>example(t,i)},{t:k?'나중에':'Not now',c:'alt'}])};
  app.querySelectorAll('.node,.lvl button').forEach(n=>{n.onclick=()=>pickL(+n.dataset.i);n.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickL(+n.dataset.i)}}});
  const node=app.querySelector('.node.cur');if(node)setTimeout(()=>{const r=node.getBoundingClientRect();app.scrollTop+=r.top-innerHeight*.6},60);
- const lc=app.querySelector('.lvl button.cur');if(lc&&innerWidth>=900)setTimeout(()=>{const sd=app.querySelector('.side'),r=lc.getBoundingClientRect(),rs=sd.getBoundingClientRect();sd.scrollTop+=r.top-rs.top-rs.height/2},80);
+ const lc=app.querySelector('.lvl button.cur');if(lc&&innerWidth>=900)setTimeout(()=>{const sd=app.querySelector('.side');if(!sd)return;const r=lc.getBoundingClientRect(),rs=sd.getBoundingClientRect();sd.scrollTop+=r.top-rs.top-rs.height/2},80);
 }
 
 /* worked example before a level */
-function example(t,i){const q=genQ(t,i);modal(`<h3>Here's how</h3><p class="small">${esc(TOP[t].L[i][0])}</p><div class="exw" style="--tc:${TOP[t].hex}">${q.p?`<div class="qp">${q.p}</div>`:''}<div class="qtext ex">${qHTML(q,revealStr(q),'ok')}</div><div class="help ex">${whyOf(q)?`<p class="why"><b>Why?</b> ${whyOf(q)}</p>`:''}${help(q,true)}</div></div>`,
- [{t:'Start',c:'go',f:()=>startLevel(t,i)},{t:'Another example',c:'alt',f:()=>example(t,i)},{t:'Back',c:'alt'}])}
+const whyBox=q=>{const w=whyOf(q);return w?`<p class="why"${isKo(q.tp)?' lang="ko"':''}><b>${isKo(q.tp)?'왜 그럴까요?':'Why?'}</b> ${w}</p>`:''};
+function example(t,i){const q=genQ(t,i),k=isKo(t);modal(`<h3>${k?'이렇게 해요':"Here's how"}</h3><p class="small">${esc(TOP[t].L[i][0])}</p><div class="exw" style="--tc:${TOP[t].hex}">${q.p?`<div class="qp">${q.p}</div>`:''}<div class="qtext ex">${qHTML(q,revealStr(q),'ok')}</div><div class="help ex">${whyBox(q)}${help(q,true)}</div></div>`,
+ [{t:k?'시작':'Start',c:'go',f:()=>startLevel(t,i)},{t:k?'하나 더 보기':'Another example',c:'alt',f:()=>example(t,i)},{t:k?'뒤로':'Back',c:'alt'}])}
 
 /* ---------- quiz engine ---------- */
 const now=()=>performance.now();
@@ -1081,8 +1103,8 @@ const pause=()=>{if(S&&!S.pauseAt)S.pauseAt=now()};
 const resume=()=>{if(S&&S.pauseAt){S.paused+=now()-S.pauseAt;S.pauseAt=0}};
 function makeQs(gen,n){const out=[],seen=new Set();let g=0;while(out.length<n&&g<300){g++;const q=gen();if(seen.has(q.key)&&g<200)continue;seen.add(q.key);out.push(q)}return out}
 function base(o){return Object.assign({n:0,score:0,res:[],coins:0,input:'',tries:0,t0:now(),paused:0,pauseAt:0,lock:false,over:false,hold:false},o)}
-function startLevel(t,i,jump){const l=TOP[t].L[i];S=base({mode:'level',t,i,jump:!!jump,title:`${jump?'Jump ahead · ':''}Level ${i+1} · ${l[0]}`,qs:makeQs(()=>genQ(t,i),10),secs:l[2]*10,per:l[2]});quiz()}
-function startClock(t,i){const l=TOP[t].L[i];S=base({mode:'clock',t,i,title:`60 seconds · ${TOP[t].n} · ${l[0]}`,gen:()=>genQ(t,i),secs:60,per:6});quiz()}
+function startLevel(t,i,jump){const l=TOP[t].L[i];S=base({mode:'level',t,i,jump:!!jump,title:isKo(t)?`${jump?'건너뛰기 · ':''}${i+1}단계 · ${l[0]}`:`${jump?'Jump ahead · ':''}Level ${i+1} · ${l[0]}`,qs:makeQs(()=>genQ(t,i),10),secs:l[2]*10,per:l[2]});quiz()}
+function startClock(t,i){const l=TOP[t].L[i];S=base({mode:'clock',t,i,title:isKo(t)?`60초 · ${l[0]}`:`60 seconds · ${TOP[t].n} · ${l[0]}`,gen:()=>genQ(t,i),secs:60,per:6});quiz()}
 function startTricky(){const p=P();const facts=Object.values(p.tricky).sort((a,b)=>b.n-a.n).slice(0,10);
  if(!facts.length)return modal('<h3>No tricky ones yet</h3><p>When a question catches you out, it comes here so you can practise it again until it sticks.</p>',[{t:'OK'}]);
  const qs=facts.map(f=>f.q||Q(f.a,f.op,f.b,{miss:f.miss})),seen=new Set(qs.map(q=>q.key));let g=0;
@@ -1095,32 +1117,32 @@ function startDaily(){const p=P(),td=dstr(),qs=[],seen=new Set(),add=q=>{if(q&&!
  S=base({mode:'daily',t:null,title:"Today's climb",qs:shuf(qs.slice(0,10)),secs:150,per:15});quiz()}
 
 function quiz(){
- const p=P(),col=S.t?TOP[S.t].hex:S.mode==='daily'?'#e8590c':'#7b61ff';
- show(`<div class="scr quiz" style="--tc:${col}">
- <div class="qtop"><button class="ico" id="quit" aria-label="Stop">${I.x}</button><div class="qtitle">${esc(S.title)}</div><span class="chip" id="streak">${I.flame}<b>${p.streak}</b></span><span class="chip">${I.coin}<b id="coins">${p.coins}</b></span></div>
- ${S.mode==='clock'?'<div class="chip" style="align-self:center" id="cs">Score: <b>0</b></div>':'<div class="dots" id="dots"></div>'}
+ const p=P(),k=isKo(S.t),col=S.t?TOP[S.t].hex:S.mode==='daily'?'#e8590c':'#7b61ff';
+ show(`<div class="scr quiz" ${k?'lang="ko"':''} style="--tc:${col}">
+ <div class="qtop"><button class="ico" id="quit" aria-label="${k?'그만하기':'Stop'}">${I.x}</button><div class="qtitle">${esc(S.title)}</div><span class="chip" id="streak">${I.flame}<b>${p.streak}</b></span><span class="chip">${I.coin}<b id="coins">${p.coins}</b></span></div>
+ ${S.mode==='clock'?`<div class="chip" style="align-self:center" id="cs">${k?'점수':'Score'}: <b>0</b></div>`:'<div class="dots" id="dots"></div>'}
  <div class="tbar" id="tbar"><i id="tfill" style="width:100%"></i><span id="tlab"></span></div>
  <div class="qgrid"><div class="qmain">
-  <div class="qcard" id="qcard"><button class="say" id="say" aria-label="Read the question out loud">${I.spk}</button><div class="qp" id="qp"></div><div class="qtext" id="qtext"></div><div class="msg" id="msg"></div></div>
+  <div class="qcard" id="qcard"><button class="say" id="say" aria-label="${k?'문제 듣기':'Read the question out loud'}">${I.spk}</button><div class="qp" id="qp"></div><div class="qtext" id="qtext"></div><div class="msg" id="msg"></div></div>
   ${p.pet?`<div class="petbox"><span class="bubble" id="bubble" hidden></span><span class="pet" id="pet">${PETS.find(x=>x.id===p.pet).e}</span></div>`:''}
   <div class="help" id="help" hidden></div>
  </div><div class="pad" id="pad"></div></div></div>`);
- $('#quit').onclick=()=>{pause();S.hold=true;modal('<h3>Stop climbing?</h3><p>Your answers in this round won\'t count.</p>',[{t:'Keep going',c:'go',f:()=>{S.hold=false;resume()}},{t:'Stop',c:'red',f:()=>{endTimer();S=null;home()}}])};
+ $('#quit').onclick=()=>{pause();S.hold=true;modal(k?'<h3 lang="ko">그만할까요?</h3><p lang="ko">지금까지 푼 문제는 기록되지 않아요.</p>':'<h3>Stop climbing?</h3><p>Your answers in this round won\'t count.</p>',[{t:k?'계속하기':'Keep going',c:'go',f:()=>{S.hold=false;resume()}},{t:k?'그만하기':'Stop',c:'red',f:()=>{endTimer();S=null;home()}}])};
  $('#pad').onclick=e=>{const b=e.target.closest('button');if(b)key(b.dataset.k)};
  $('#say').onclick=()=>S&&S.q&&speak(sayText(S.q));
  clearInterval(timer);timer=setInterval(tick,200);next(true);
 }
 function endTimer(){clearInterval(timer);timer=null;if(S)S.over=true;hush()}
-function tick(){if(!S||S.over)return;const e=el(),f=$('#tfill'),l=$('#tlab');if(!f)return;
- if(S.mode==='clock'){const left=Math.max(0,60-e);f.style.width=left/60*100+'%';l.textContent=Math.ceil(left)+' seconds';f.classList.toggle('low',left<10);if(left<=0)finishClock()}
- else{const left=S.secs-e;f.style.width=Math.max(0,left)/S.secs*100+'%';l.textContent=left>=0?mmss(Math.ceil(left))+' left for 3 stars':'Over time by '+mmss(-left)+'. Keep going!';$('#tbar').classList.toggle('over',left<0)}}
+function tick(){if(!S||S.over)return;const e=el(),f=$('#tfill'),l=$('#tlab'),k=isKo(S.t);if(!f)return;
+ if(S.mode==='clock'){const left=Math.max(0,60-e);f.style.width=left/60*100+'%';l.textContent=Math.ceil(left)+(k?'초':' seconds');f.classList.toggle('low',left<10);if(left<=0)finishClock()}
+ else{const left=S.secs-e;f.style.width=Math.max(0,left)/S.secs*100+'%';l.textContent=k?(left>=0?'별 3개까지 '+mmss(Math.ceil(left))+' 남았어요':mmss(-left)+' 지났어요. 계속해요!'):left>=0?mmss(Math.ceil(left))+' left for 3 stars':'Over time by '+mmss(-left)+'. Keep going!';$('#tbar').classList.toggle('over',left<0)}}
 
-function pad(q){const P_=$('#pad'),hintB=S.mode==='clock'?'':'<button class="k hint" data-k="hint">Hint</button>';
+function pad(q){const P_=$('#pad'),kr=isKo(q.tp),hintB=S.mode==='clock'?'':`<button class="k hint" data-k="hint">${kr?'힌트':'Hint'}</button>`;
  if(q.ch){P_.className='pad pick';P_.innerHTML=q.ch.map((c,i)=>`<button class="k ch${q.emo?' emo':''}" data-k="p${i}">${c}</button>`).join('')+hintB;return}
  P_.className='pad';const ex=needR(q)?'r':q.dec?'.':q.neg?'-':'C';
  P_.innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button class="k" data-k="${n}">${n}</button>`).join('')+
- `<button class="k sm" data-k="${ex}" aria-label="${{C:'Clear',r:'Remainder','.':'Decimal point','-':'Minus'}[ex]}">${{C:'Clear',r:'r','.':'.','-':'−'}[ex]}</button><button class="k" data-k="0">0</button><button class="k" data-k="del" aria-label="Delete">${I.del}</button>`+
- (hintB||'<button class="k blank" tabindex="-1"></button>')+'<button class="k go" data-k="ok">Check</button>'}
+ `<button class="k sm" data-k="${ex}" aria-label="${{C:kr?'지우기':'Clear',r:'Remainder','.':'Decimal point','-':'Minus'}[ex]}">${{C:kr?'지우기':'Clear',r:'r','.':'.','-':'−'}[ex]}</button><button class="k" data-k="0">0</button><button class="k" data-k="del" aria-label="${kr?'한 칸 지우기':'Delete'}">${I.del}</button>`+
+ (hintB||'<button class="k blank" tabindex="-1"></button>')+`<button class="k go" data-k="ok">${kr?'확인':'Check'}</button>`}
 
 function toks(q){if(!q.op)return q.l;const p=[fmt(q.a),q.op,fmt(q.b),'=',q.rem!=null&&q.miss?fmt(q.c)+' r '+q.rem:fmt(q.c)];if(q.miss==='a')p[0]='□';else if(q.miss==='b')p[2]='□';else p[4]='□';return p}
 function qHTML(q,inp,state){const v=q.ch?(inp===''||inp==null?'':noSmall(q.ch[+inp])):(inp?esc(inp.replace('r',' r ').replace('-','−')):'');
@@ -1156,28 +1178,28 @@ function addTricky(q){const p=P(),f=p.tricky[q.key];p.tricky[q.key]={q,n:Math.mi
  const ks=Object.keys(p.tricky);if(ks.length>40){ks.sort((x,y)=>p.tricky[x].n-p.tricky[y].n);delete p.tricky[ks[0]]}}
 function fixTricky(q){const p=P(),f=p.tricky[q.key];if(!f)return;if(--f.n<=0){delete p.tricky[q.key];p.fixed++}else f.due=addD(dstr(),f.n>=2?1:3)}/* spaced review */
 
-function submit(){const q=S.q,s=S.input;if(s==='')return;const p=P(),ok=check(q,s),tq=el()-S.qt;
+function submit(){const q=S.q,s=S.input,kr=isKo(q.tp);if(s==='')return;const p=P(),ok=check(q,s),tq=el()-S.qt;
  if(S.mode==='clock')return clockAns(ok,tq);
  if(ok){S.lock=true;const first=S.tries===0,fast=first&&tq<S.per/2,gain=first?2+(fast?1:0):1;
   if(first){S.score++;p.streak++;p.bestStreak=Math.max(p.bestStreak,p.streak);fixTricky(q);stat(q,true,tq)}
   if(q.ch)addC(chBtn(+s),'yes');
   S.res.push({q,r:first?'ok':'2nd'});S.coins+=gain;addCoins(gain);draw('ok');bump('#qtext');
-  setMsg((first?pick(PRAISE):'You got it on the second go!')+` +${gain} coin${gain>1?'s':''}${fast?' · speedy!':''}`,'good');snd('ok');petSay(pick(CHEER));if(q.ko)setTimeout(()=>speak([KO(q.ko)]),300);
+  setMsg(kr?(first?pick(PRAISE_K):'두 번째에 맞았어요!')+` 코인 +${gain}${fast?' · 빨라요!':''}`:(first?pick(PRAISE):'You got it on the second go!')+` +${gain} coin${gain>1?'s':''}${fast?' · speedy!':''}`,'good');snd('ok');petSay(pick(kr?CHEER_K:CHEER));if(q.ko)setTimeout(()=>speak([KO(q.ko)]),300);
   save();dots();setTimeout(()=>{if(S&&!S.over)next()},first?850:1100);
  }else{snd('bad');p.streak=0;updChips();const qc=$('#qcard');qc.classList.remove('shake');void qc.offsetWidth;qc.classList.add('shake');
   if(q.ch)addC(chBtn(+s),'no');
-  if(S.tries===0){S.tries=1;addTricky(q);stat(q,false,tq);setMsg(pick(TRY),'bad');S.input='';draw();hint(true)}
+  if(S.tries===0){S.tries=1;addTricky(q);stat(q,false,tq);setMsg(pick(kr?TRY_K:TRY),'bad');S.input='';draw();hint(true)}
   else{S.lock=true;S.res.push({q,r:'bad'});dots();reveal()}
   save()}}
 function hint(auto){const h=$('#help');if(!h.hidden&&!auto){h.hidden=true;$('#qcard').classList.remove('helping');fit();return}$('#qcard').classList.add('helping');
- h.innerHTML=`<div class="ht">${auto?'Here\'s a clue':'Hint'}</div>`+help(S.q,false);h.hidden=false;h.scrollTop=0;fit();
+ h.innerHTML=`<div class="ht">${isKo(S.q.tp)?(auto?'힌트를 볼까요?':'힌트'):auto?'Here\'s a clue':'Hint'}</div>`+help(S.q,false);h.hidden=false;h.scrollTop=0;fit();
  if(innerWidth<820||matchMedia('(orientation:portrait)').matches)h.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})}
-function reveal(){pause();S.hold=true;$('#qcard').classList.add('helping');S.input=revealStr(S.q);draw('bad');if(S.q.ch)addC(chBtn(S.q.ans),'yes');setMsg('Let\'s see how it works','bad');if(S.q.ko)speak([KO(S.q.ko)]);
- const h=$('#help'),wy=whyOf(S.q);h.innerHTML=`<div class="ht">The answer is ${ansHTML(S.q)}</div>${wy?`<p class="why"><b>Why?</b> ${wy}</p>`:''}${help(S.q,true)}<button class="btn go" id="gotit">Got it</button>`;if(wy&&P().read&&!S.q.ko)speak(tag(wy).replace(/−/g,' take away ').replace(/×/g,' times ').replace(/÷/g,' divided by '));h.hidden=false;h.scrollTop=0;fit();
+function reveal(){pause();S.hold=true;$('#qcard').classList.add('helping');S.input=revealStr(S.q);draw('bad');if(S.q.ch)addC(chBtn(S.q.ans),'yes');setMsg(isKo(S.q.tp)?'함께 알아봐요':'Let\'s see how it works','bad');if(S.q.ko)speak([KO(S.q.ko)]);
+ const h=$('#help'),wy=whyOf(S.q);h.innerHTML=`<div class="ht">${isKo(S.q.tp)?'정답: ':'The answer is '}${ansHTML(S.q)}</div>${whyBox(S.q)}${help(S.q,true)}<button class="btn go" id="gotit">${isKo(S.q.tp)?'알겠어요':'Got it'}</button>`;if(wy&&P().read&&!S.q.ko)speak(tag(wy).replace(/−/g,' take away ').replace(/×/g,' times ').replace(/÷/g,' divided by '));h.hidden=false;h.scrollTop=0;fit();
  $('#gotit').onclick=()=>{S.hold=false;resume();next()};h.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'})}
 function clockAns(ok,tq){const p=P(),q=S.q;stat(q,ok,tq);S.res.push({q,r:ok?'ok':'bad'});S.lock=true;
- if(ok){S.score++;p.streak++;p.bestStreak=Math.max(p.bestStreak,p.streak);fixTricky(q);addCoins(1);S.coins++;snd('ok');if(q.ch)addC(chBtn(+S.input),'yes');draw('ok');$('#cs').innerHTML='Score: <b>'+S.score+'</b>';bump('#cs');setTimeout(()=>{if(S&&!S.over)next()},q.ch?450:280)}
- else{snd('bad');p.streak=0;addTricky(q);if(q.ch){addC(chBtn(+S.input),'no');addC(chBtn(q.ans),'yes')}S.input=revealStr(q);draw('bad');setMsg('It\'s '+ansHTML(q),'bad');setTimeout(()=>{if(S&&!S.over)next()},1500)}
+ if(ok){S.score++;p.streak++;p.bestStreak=Math.max(p.bestStreak,p.streak);fixTricky(q);addCoins(1);S.coins++;snd('ok');if(q.ch)addC(chBtn(+S.input),'yes');draw('ok');$('#cs').innerHTML=(isKo(S.t)?'점수':'Score')+': <b>'+S.score+'</b>';bump('#cs');setTimeout(()=>{if(S&&!S.over)next()},q.ch?450:280)}
+ else{snd('bad');p.streak=0;addTricky(q);if(q.ch){addC(chBtn(+S.input),'no');addC(chBtn(q.ans),'yes')}S.input=revealStr(q);draw('bad');setMsg((isKo(q.tp)?'정답: ':'It\'s ')+ansHTML(q),'bad');setTimeout(()=>{if(S&&!S.over)next()},1500)}
  updChips();save()}
 
 function badgeCheck(ctx){const p=P(),got=[],give=id=>{if(!p.badges.includes(id)){p.badges.push(id);got.push(id)}};
@@ -1205,26 +1227,31 @@ function finishClock(){endTimer();const p=P(),k=S.t+S.i,prev=p.clock[k],best=pre
  p.log.unshift({d:Date.now(),m:'clock',t:S.t,i:S.i,s:S.score,n:S.res.length,sec:60,st:0});p.log=p.log.slice(0,60);
  const nb=badgeCheck({clock:S.score});save();closeModal();results({clock:true,sc:S.score,best,prev,nb})}
 
-function results(r){const p=P(),s=S,col=s.t?TOP[s.t].hex:s.mode==='daily'?'#e8590c':'#7b61ff';
+function results(r){const p=P(),s=S,k=isKo(S.t),col=s.t?TOP[s.t].hex:s.mode==='daily'?'#e8590c':'#7b61ff';
  const wrong=s.res.filter(x=>x.r!=='ok');
- const head=r.clock?`<h2>${r.sc} right in 60 seconds!</h2><p>${r.best&&r.prev!=null?'New personal best! Your old best was '+r.prev+'.':r.best?'That\'s your first score at this camp.':'Your best here is '+p.clock[s.t+s.i]+'. Can you beat it?'}</p>`
+ const headK=()=>r.clock?`<h2>60초 동안 ${r.sc}개 맞았어요!</h2><p>${r.best&&r.prev!=null?`최고 기록이에요! 지난 기록은 ${r.prev}개였어요.`:r.best?'이 캠프의 첫 기록이에요.':`최고 기록은 ${p.clock[s.t+s.i]}개예요. 다시 도전해 볼까요?`}</p>`
+  :`<h2>${r.stars===3?'최고의 등반가예요!':r.stars?'캠프에 도착했어요!':'아까워요! 연습하고 다시 해 봐요.'}</h2>
+   <div class="bigstars">${[0,1,2].map(z=>`<span class="${z<r.stars?'on':''}" style="animation-delay:${.2+z*.25}s">${star(z<r.stars)}</span>`).join('').replace(/class="i"/g,'')}</div>
+   <div class="score">${r.sc} / ${r.n}</div><p>걸린 시간 ${mmss(r.time)} · 별 3개 시간 ${mmss(s.secs)}</p>
+   ${r.stars<3?`<p class="small">${r.sc<6?'6개 맞으면 캠프에 도착해요.':r.sc<8?'8개 맞으면 별 2개예요.':r.sc<9?'9개 맞으면 별 3개예요.':'조금 더 빨리 풀면 별 3개예요.'}</p>`:''}`;
+ const head=k?headK():r.clock?`<h2>${r.sc} right in 60 seconds!</h2><p>${r.best&&r.prev!=null?'New personal best! Your old best was '+r.prev+'.':r.best?'That\'s your first score at this camp.':'Your best here is '+p.clock[s.t+s.i]+'. Can you beat it?'}</p>`
   :s.mode==='daily'?`<h2>Today's climb done!</h2><div class="score">${r.sc} / ${r.n}</div><p>${I.flame} ${p.dstreak} day${p.dstreak===1?'':'s'} in a row${r.daily?'':'. Today was already counted, so this was extra practice.'}</p>${weekHTML(p)}`
   :s.mode==='tricky'?`<h2>Tricky ones done!</h2><div class="score">${r.sc} / ${r.n}</div><p>${Object.keys(p.tricky).length?Object.keys(p.tricky).length+' tricky ones left to practise':'All your tricky ones are fixed. Amazing!'}</p>`
   :`<h2>${r.stars===3?'Superstar climber!':r.stars?'You reached the camp!':'So close! Practise and try again.'}</h2>
    <div class="bigstars">${[0,1,2].map(k=>`<span class="${k<r.stars?'on':''}" style="animation-delay:${.2+k*.25}s">${star(k<r.stars)}</span>`).join('').replace(/class="i"/g,'')}</div>
    <div class="score">${r.sc} / ${r.n}</div><p>Time ${mmss(r.time)} · 3-star time ${mmss(s.secs)}</p>
    ${r.stars<3?`<p class="small">${r.sc<6?'Get 6 right to reach the camp.':r.sc<8?'Get 8 right for 2 stars.':r.sc<9?'Get 9 right for 3 stars.':'Answer a bit faster for 3 stars.'}</p>`:''}`;
- const gains=[`<div class="gain"><span class="e">${I.coin.replace('class="i"','width="44" height="44"')}</span><b>+${s.coins} coins</b></div>`];
- if(r.sticker)gains.push(`<div class="gain"><span class="e">${r.sticker}</span><b>New sticker!</b></div>`);
- if(r.unlockNext)gains.push(`<div class="gain"><span class="e">⛺</span><b>Camp ${s.i+2} open!</b></div>`);
- r.nb.forEach(b=>gains.push(`<div class="gain"><span class="e">${b.e}</span><b>${b.n}</b><span class="small">New badge</span></div>`));
+ const gains=[`<div class="gain"><span class="e">${I.coin.replace('class="i"','width="44" height="44"')}</span><b>${k?'코인 +'+s.coins:'+'+s.coins+' coins'}</b></div>`];
+ if(r.sticker)gains.push(`<div class="gain"><span class="e">${r.sticker}</span><b>${k?'새 스티커!':'New sticker!'}</b></div>`);
+ if(r.unlockNext)gains.push(`<div class="gain"><span class="e">⛺</span><b>${k?`${s.i+2}번 캠프가 열렸어요!`:`Camp ${s.i+2} open!`}</b></div>`);
+ r.nb.forEach(b=>gains.push(`<div class="gain"><span class="e">${b.e}</span><b>${k?BADGE_K[b.id]:b.n}</b><span class="small">${k?'새 배지':'New badge'}</span></div>`));
  const canNext=s.mode==='level'&&s.i<TOP[s.t].L.length-1&&unlocked(p,s.t,s.i+1),canJump=s.mode==='level'&&r.stars===3&&r.sc===10&&s.i+2<TOP[s.t].L.length&&!unlocked(p,s.t,s.i+2);
- const rev=list=>list.map(x=>`<details><summary>${esc(factStr(x.q))}</summary><div class="help" style="box-shadow:none;padding:8px 0;background:none">${x.q.p||''}${whyOf(x.q)?`<p class="why"><b>Why?</b> ${whyOf(x.q)}</p>`:''}${help(x.q,true)}</div></details>`).join('');
- show(`<div class="scr" style="--tc:${col}"><div class="res">
+ const rev=list=>list.map(x=>`<details><summary>${esc(factStr(x.q))}</summary><div class="help" style="box-shadow:none;padding:8px 0;background:none">${x.q.p||''}${whyBox(x.q)}${help(x.q,true)}</div></details>`).join('');
+ show(`<div class="scr" ${k?'lang="ko"':''} style="--tc:${col}"><div class="res">
   <div class="card"><div class="resav">${avH(p.avatar)}</div>${head}<div class="gains">${gains.join('')}</div>
-   ${canJump?'<p class="small">Too easy? Take the jump challenge: pass a harder camp to skip ahead.</p>':''}${r.fails>=2?'<p class="small">This camp is a tricky one. Watch how it works, then have another go. Mistakes help your brain grow!</p>':''}
-   <div class="rbtns">${canJump?`<button class="btn go" id="jump">Jump to level ${s.i+3}</button>`:''}${r.fails>=2?'<button class="btn go" id="howB">Show me how</button>':''}${canNext?'<button class="btn go" id="nx">Next level</button>':''}<button class="btn ${canNext?'alt':'go'}" id="again">${r.clock?'Go again':'Try again'}</button><button class="btn alt" id="done">${s.t?'Back to the mountain':'Home'}</button></div></div>
-  ${wrong.length?`<div class="card review"><h3>${r.clock?'Ones to remember':'Let\'s look again'}</h3>${rev(wrong.slice(0,12))}</div>`:''}
+   ${canJump?`<p class="small">${k?'너무 쉬웠나요? 더 어려운 캠프에 도전해서 건너뛰어 보세요.':'Too easy? Take the jump challenge: pass a harder camp to skip ahead.'}</p>`:''}${r.fails>=2?k?'<p class="small">조금 어려운 캠프예요. 어떻게 하는지 보고 다시 해 봐요. 틀리면서 배우는 거예요!</p>':'<p class="small">This camp is a tricky one. Watch how it works, then have another go. Mistakes help your brain grow!</p>':''}
+   <div class="rbtns">${canJump?`<button class="btn go" id="jump">${k?`${s.i+3}단계로 건너뛰기`:`Jump to level ${s.i+3}`}</button>`:''}${r.fails>=2?`<button class="btn go" id="howB">${k?'어떻게 해요?':'Show me how'}</button>`:''}${canNext?`<button class="btn go" id="nx">${k?'다음 단계':'Next level'}</button>`:''}<button class="btn ${canNext?'alt':'go'}" id="again">${k?'다시 하기':r.clock?'Go again':'Try again'}</button><button class="btn alt" id="done">${k?'산으로 돌아가기':s.t?'Back to the mountain':'Home'}</button></div></div>
+  ${wrong.length?`<div class="card review"><h3>${k?'다시 살펴봐요':r.clock?'Ones to remember':'Let\'s look again'}</h3>${rev(wrong.slice(0,12))}</div>`:''}
  </div></div>`);
  if(r.stars||r.clock&&r.best||s.mode==='tricky'&&r.sc>=7||r.daily){snd('win');confetti()}
  setTimeout(()=>{const b=app.querySelector('.resav .bot');if(b&&(r.stars||r.clock||s.mode!=='level')){b.classList.add('tf');snd('tf')}},1100);
@@ -1236,7 +1263,7 @@ function results(r){const p=P(),s=S,col=s.t?TOP[s.t].hex:s.mode==='daily'?'#e859
 
 /* ---------- rewards ---------- */
 function rewards(tab){const p=P();
- const body={stickers:()=>TKEYS.map(t=>`<div class="sec"><h3>${esc(TOP[t].n)} mountain</h3><div class="stk">${TOP[t].st.map((e,i)=>p.stickers.includes(t+i)?`<div title="Level ${i+1}">${e}</div>`:`<div class="no">${i+1}</div>`).join('')}</div></div>`).join('')+'<p class="small">Pass a level to win its sticker.</p>',
+ const body={stickers:()=>TKEYS.map(t=>`<div class="sec"><h3>${isKo(t)?'한국어 산':esc(TOP[t].n)+' mountain'}</h3><div class="stk">${TOP[t].st.map((e,i)=>p.stickers.includes(t+i)?`<div title="${isKo(t)?`${i+1}단계`:`Level ${i+1}`}">${e}</div>`:`<div class="no">${i+1}</div>`).join('')}</div></div>`).join('')+'<p class="small">Pass a level to win its sticker.</p>',
  badges:()=>`<div class="grid">${BADGES.map(b=>`<div class="it ${p.badges.includes(b.id)?'':'no'}"><span class="e">${b.e}</span><b>${b.n}</b><span class="small">${b.d}</span></div>`).join('')}</div>`,
  shop:()=>`<div class="sec"><h3>Your climber</h3><p class="small">Swap any time. Tap a robot to make it transform!</p><div class="choice" id="avpick">${ALLAV.map(a=>`<button data-a="${a}" class="${a===p.avatar?'on':''}" aria-label="${avName(a)}">${avH(a)}</button>`).join('')}</div></div>
   <div class="sec"><h3>Climbing buddies</h3><p class="small">A buddy cheers you on during quizzes.</p><div class="grid">
@@ -1268,7 +1295,7 @@ function parents(id){const p=db.profiles.find(x=>x.id===id)||db.profiles[0];
  if(!p)return show(`<div class="scr"><div class="bar"><button class="ico" id="back">${I.back}</button><h2>Grown-ups</h2></div><div class="card">No players yet.</div></div>`),$('#back').onclick=who;
  const S2=Object.values(p.stats),tot=sum(S2.map(x=>x.n)),ok=sum(S2.map(x=>x.ok));
  const tricks=Object.values(p.tricky).sort((a,b)=>b.n-a.n).map(f=>esc(factStr(f.q||Q(f.a,f.op,f.b,{miss:f.miss}))));
- const act=l=>l.m==='clock'?`60-second · ${TOP[l.t].n} L${l.i+1}`:l.m==='tricky'?'Tricky ones':l.m==='daily'?"Today's climb":`${TOP[l.t].n} level ${l.i+1}`;
+ const act=l=>l.m==='clock'?`60-second · ${TOP[l.t].en||TOP[l.t].n} L${l.i+1}`:l.m==='tricky'?'Tricky ones':l.m==='daily'?"Today's climb":`${TOP[l.t].en||TOP[l.t].n} level ${l.i+1}`;
  const when=d=>{const x=new Date(d);return x.toLocaleDateString('en-GB',{day:'numeric',month:'short'})+' '+x.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})};
  const tog=(id,v)=>`<button class="btn alt" id="${id}">${v?'On':'Off'}</button>`;
  show(`<div class="scr"><div class="bar"><button class="ico" id="back" aria-label="Back">${I.back}</button><h2>Grown-ups</h2></div>
@@ -1276,7 +1303,7 @@ function parents(id){const p=db.profiles.find(x=>x.id===id)||db.profiles[0];
  <div class="card sec"><h3>${avH(p.avatar)} ${esc(p.name)} · ${yr(p.year)}</h3>
   <div class="figs"><div class="fig"><b>${tot?Math.round(ok/tot*100)+'%':'–'}</b>right first time</div><div class="fig"><b>${tot}</b>questions answered</div><div class="fig"><b>${TKEYS.reduce((s,t)=>s+passed(p,t),0)}</b>of ${NLEV} camps passed</div><div class="fig"><b>${p.bestStreak}</b>best answer streak</div><div class="fig"><b>${liveStreak(p)}</b>days in a row (best ${p.dbest})</div></div></div>
  <div class="card sec"><h3>By topic</h3><p class="small">The bar shows the share answered right first time. Time is the average per question.</p>
-  ${ALL.map(t=>{const s=p.stats[t]||{n:0,ok:0,ms:0},pc=s.n?Math.round(s.ok/s.n*100):0,ps=passed(p,t),hi=TOP[t].L.map((_,i)=>st(p,t,i)>0).lastIndexOf(true);return`<div class="prow" style="--tc:${TOP[t].hex}"><b>${esc(TOP[t].n)}</b><span class="bt"><i style="width:${pc}%"></i></span><span>${s.n?pc+'% · '+(s.ms/s.n/1000).toFixed(1)+'s':'not yet'}</span></div><div class="small" style="margin:-4px 0 6px">${ps} of ${TOP[t].L.length} levels passed${hi>=0?' · highest: '+esc(TOP[t].L[hi][0])+' ('+yr(TOP[t].L[hi][1])+')':''}</div>`}).join('')}</div>
+  ${ALL.map(t=>{const s=p.stats[t]||{n:0,ok:0,ms:0},pc=s.n?Math.round(s.ok/s.n*100):0,ps=passed(p,t),hi=TOP[t].L.map((_,i)=>st(p,t,i)>0).lastIndexOf(true);return`<div class="prow" style="--tc:${TOP[t].hex}"><b>${esc(TOP[t].en||TOP[t].n)}</b><span class="bt"><i style="width:${pc}%"></i></span><span>${s.n?pc+'% · '+(s.ms/s.n/1000).toFixed(1)+'s':'not yet'}</span></div><div class="small" style="margin:-4px 0 6px">${ps} of ${TOP[t].L.length} levels passed${hi>=0?' · highest: '+esc(TOP[t].L[hi][0])+' ('+yr(TOP[t].L[hi][1])+')':''}</div>`}).join('')}</div>
  <div class="card sec"><h3>Tricky facts (${tricks.length})</h3>${tricks.length?`<div class="tricks">${tricks.slice(0,30).map(x=>`<span>${x}</span>`).join('')}</div><p class="small">Missed questions stay here until answered right twice. Children practise them with "Tricky ones".</p>`:'<p>None at the moment.</p>'}</div>
  <div class="card sec"><h3>Recent activity</h3>${p.log.length?`<div class="log">${p.log.slice(0,15).map(l=>`<div><span>${when(l.d)}</span><span>${esc(act(l))}</span><span>${l.s}${l.m==='clock'?'':' / '+l.n}</span><span>${l.m==='level'?l.st+'★':mmss(l.sec)}</span></div>`).join('')}</div>`:'<p>No rounds played yet.</p>'}</div>
  <div class="card sec"><h3>Settings for ${esc(p.name)}</h3>
@@ -1286,13 +1313,13 @@ function parents(id){const p=db.profiles.find(x=>x.id===id)||db.profiles[0];
   ${gvOn()?`<p class="small">The game voice is a natural recorded voice that sounds the same on every iPad and Android tablet. <span id="gvst">${GV.keys?(GV.left>0?'Saving it for offline play…':''):'It loads when the game is opened from its web address.'}</span> If it can't load, the device's own voice reads instead.</p>`:`
   <div class="set"><span>English voice</span><select id="ven" aria-label="English voice">${vOpts('en-GB')}</select></div>
   <div class="set"><span>Korean voice</span><select id="vko" aria-label="Korean voice">${vOpts('ko-KR')}</select></div>
-  <p class="small">${hasKo()?'':'No Korean voice found on this device yet, so Korean words also show their spelling. '}Voices marked ★ natural sound the most human. <b>To get better voices on an iPad:</b> Settings → Accessibility → Spoken Content → Voices → English, pick a voice marked <i>Premium</i> or <i>Enhanced</i> and download it. Do the same under Korean. <b>On Android:</b> Settings → search “Text-to-speech” → Speech Services by Google → Install voice data.</p>`}
+  <p class="small">${hasKo()?'':'No Korean voice found on this device yet, so listening questions also show the word. '}Voices marked ★ natural sound the most human. <b>To get better voices on an iPad:</b> Settings → Accessibility → Spoken Content → Voices → English, pick a voice marked <i>Premium</i> or <i>Enhanced</i> and download it. Do the same under Korean. <b>On Android:</b> Settings → search “Text-to-speech” → Speech Services by Google → Install voice data.</p>`}
   <div class="set"><span>School year (sets which camps start open)</span><div class="choice yrs" id="yrs">${[0,1,2,3,4,5,6].map(n=>`<button data-y="${n}" class="${n===p.year?'on':''}">${n?'Y'+n:'R'}</button>`).join('')}</div></div>
   <div class="set"><span>Open every level</span>${tog('ua',p.unlockAll)}</div>
   <div class="set"><span>Start again from scratch</span><button class="btn red" id="reset">Reset progress</button></div>
   <div class="set"><span>Remove this player</span><button class="btn red" id="delp">Delete player</button></div>
   <p class="small">Progress is saved in this browser on this device only. Each tablet keeps its own players. ${offline()?'Offline play is ready on this device.':'Offline play turns on after the game has been opened once from its web address with internet.'}</p></div>
- <div class="card sec"><h3>How it works</h3><p>There are ${TKEYS.length} mountains with ${NLEV} levels, running from Reception to Year 6 and weighted towards Reception to Year 3. Besides number facts, children count pictures, read number lines, clocks, rulers and coins, build numbers from tens and ones blocks, work with fraction pictures and shapes, and solve word problems with bar models. A round is 10 questions. 6 right opens the next camp, 8 right earns 2 stars, and 9 or 10 right inside the target time earns 3 stars. A wrong answer gets a clue and a second try; a second miss shows a worked explanation while the timer pauses. "Show me how" gives a worked example before starting. Missed questions come back for review over the next few days, in "Tricky ones" and in "Today's climb". Today's climb is 10 questions a day mixing current camps, older camps and due reviews, and it builds a daily streak. Scoring 10 out of 10 with 3 stars offers a jump challenge that skips two camps. After two misses on the same camp, the game suggests the worked example. The Korean mountain covers Hangul vowels and consonants, building syllable blocks, reading words, native and Sino-Korean numbers, colours, animals, family words and greetings, days of the week, counting words and telling the time. A recorded natural voice reads English and Korean aloud, sounding the same on every tablet, and keeps working offline once it has been saved.</p></div>
+ <div class="card sec"><h3>How it works</h3><p>There are ${TKEYS.length} mountains with ${NLEV} levels, running from Reception to Year 6 and weighted towards Reception to Year 3. Besides number facts, children count pictures, read number lines, clocks, rulers and coins, build numbers from tens and ones blocks, work with fraction pictures and shapes, and solve word problems with bar models. A round is 10 questions. 6 right opens the next camp, 8 right earns 2 stars, and 9 or 10 right inside the target time earns 3 stars. A wrong answer gets a clue and a second try; a second miss shows a worked explanation while the timer pauses. "Show me how" gives a worked example before starting. Missed questions come back for review over the next few days, in "Tricky ones" and in "Today's climb". Today's climb is 10 questions a day mixing current camps, older camps and due reviews, and it builds a daily streak. Scoring 10 out of 10 with 3 stars offers a jump challenge that skips two camps. After two misses on the same camp, the game suggests the worked example. The Korean mountain is entirely in Korean, with no English words or English spellings: pictures, sounds and simple Korean explain everything. It covers Hangul vowels and consonants, building syllable blocks, reading words, native and Sino-Korean numbers, colours, animals, family words and greetings, days of the week, counting words and telling the time. A recorded natural voice reads English and Korean aloud, sounding the same on every tablet, and keeps working offline once it has been saved.</p></div>
  </div>`);
  $('#back').onclick=()=>P()?home():who();
  app.querySelectorAll('[data-pid]').forEach(b=>b.onclick=()=>parents(b.dataset.pid));
@@ -1321,6 +1348,7 @@ try{speechSynthesis.getVoices();speechSynthesis.addEventListener('voiceschanged'
 gvLoad();
 try{if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 
+koreanise();
 P()?home():who();window.__mmOK=1;
 })();
 </script>
