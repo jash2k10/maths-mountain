@@ -18,10 +18,15 @@ KOREAN (Supertonic 3, voice F2)
 2. node korean_clips.js harness_app.js 6000 ../docs/voice/index.json jobs.json   (lists only missing clips)
 3. python gen_korean.py jobs.json takes                 (short words are recorded three times)
 4. python pick_takes.py jobs.json takes ../docs/voice   (keeps the clearest take; read report_0.json for low scores)
+   Praise is marked "lively": 12 takes at natural speed, never stretched, and the take whose voice moves most is kept.
 5. Add the new keys to docs/voice/index.json.
 
 To re-record a clip that is already published, change its file name: tablets keep clips for good.
 The prefixes in spFile ('v1|' English, 'v3|' Korean) exist for that. Raise the one you re-record, in both copies.
+For a few lines only, list them in SP_NEW (also in both copies); they get 'v4|'.
+
+New Hangul on screen needs the font too: docs/jua.woff2 holds only part of Jua, plus 꼳, 옫, 빋 and 앋 put together
+from Jua's own parts because Jua lacks them.
 
 Quests only (after changing a quest line):
   node quest_clips.js ../docs show     (lists missing clips, writes quest_jobs.json; should report 0 when done)

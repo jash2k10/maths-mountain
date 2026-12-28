@@ -31,10 +31,15 @@ def pace(f, text):
     per_sec = n / librosa.get_duration(path=f)
     return max(.72, top / per_sec) if per_sec > top else min(1.35, 4.4 / per_sec) if n > 4 and per_sec < 4.4 else 1
 
-def finish(f, text, dest):
+def life(f):
+    """How much the voice goes up and down, in semitones. Flat praise sounds like a machine."""
+    x, sr = librosa.load(f, sr=16000); p, v, _ = librosa.pyin(x, fmin=120, fmax=600, sr=sr, frame_length=1024)
+    p = 12 * np.log2(p[v]) if v.any() else np.zeros(2); return float(np.percentile(p, 90) - np.percentile(p, 10))
+
+def finish(f, text, dest, lively=False):
     """Trim, set the pace, stretch very short sounds, bring every clip to the same loudness, write AAC."""
     x, sr = librosa.load(f, sr=24000); e = librosa.feature.rms(y=x, frame_length=480, hop_length=120)[0]
-    on = np.where(e > .04 * e.max())[0]; dur = (on[-1] - on[0] + 1) * 120 / sr; t = pace(f, text)
+    on = np.where(e > .04 * e.max())[0]; dur = (on[-1] - on[0] + 1) * 120 / sr; t = 1 if lively else pace(f, text)  # stretching is what made praise sound like a robot
     if dur < .24: t = min(t, max(.6, dur / .24))
     if len(text.strip('.!?,')) == 1: t = min(t, max(.6, (e > .3 * e.max()).sum() * .005 / .17))  # the vowel itself must be long enough to hear
     y = subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-i', f, '-af', f'atempo={t:.3f}' if abs(t - 1) > .002 else 'anull', '-ac', '1', '-ar', '24000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout
@@ -56,11 +61,14 @@ for j in jobs[part::parts]:
     else:
         ls = {f: length(f) for f in files}; ok = [f for f in files if ls[f] >= .17] or sorted(files, key=ls.get)[-2:]  # a clipped take is no use
         if len(want) == 1: ok = [f for f in ok if length(f, .3) >= .12] or sorted(ok, key=lambda f: length(f, .3))[-2:]
+        heard = []
         for f in ok:
             lp = listen(f); s = score(lp, want)
+            heard.append((s, f, P.batch_decode(lp.argmax(-1)[None])[0]))
             if best is None or s > best[0]: best = (s, f, P.batch_decode(lp.argmax(-1)[None])[0])
+        if j.get('lively'): best = max((h for h in heard if h[0] >= best[0] - .8), key=lambda h: h[0] + min(life(h[1]), 12) / 4)
     if best is None: print('missing', j['key']); continue
-    finish(best[1], j['text'], f"{out}/{j['file']}.m4a")
+    finish(best[1], j['text'], f"{out}/{j['file']}.m4a", j.get('lively', False))
     rep.append(dict(key=j['key'], take=best[1][-5], heard=best[2], score=round(best[0], 2)))
 json.dump(rep, open(f'report_{part}.json', 'w'), ensure_ascii=False, indent=0)
 print(len(rep), 'clips')

@@ -46,5 +46,6 @@ function spKO(text,has){var t=String(text).replace(/[“”"]/g,'').trim(),w=t.r
 function spText(k){var b=k.slice(2);if(k[0]==='n')return spUnder100(+b);if(k[0]==='s')return spPlural(spUnder100(+b));
  if(k[0]==='h'){var a=b.slice(-1)==='a';return SP_SMALL[parseInt(b,10)]+' hundred'+(a?' and':'')}return b}
 /* file name for a key: FNV-1a hash, so the game and the recorder agree without a big table */
-function spFile(k){var h=0x811c9dc5;k=(k[0]==='k'?'v3|':'v1|')+k;for(var i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return('0000000'+h.toString(16)).slice(-8)}
+var SP_NEW={'k:참 잘했어요':1,'k:딩동댕! 맞았어요':1,'k:정답이에요':1,'k:정말 멋져요':1,'k:바로 그거예요':1}; /* recorded again after they were published, so they need new names */
+function spFile(k){var h=0x811c9dc5;k=(k[0]==='k'?SP_NEW[k]?'v4|':'v3|':'v1|')+k;for(var i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return('0000000'+h.toString(16)).slice(-8)}
 if(typeof module!=='undefined')module.exports={spSetNames:spSetNames,spEN:spEN,spKO:spKO,spText:spText,spPrep:spPrep,spFile:spFile};

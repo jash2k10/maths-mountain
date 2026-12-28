@@ -5,8 +5,10 @@ Play it at https://jash2k10.github.io/maths-mountain/
 
 - **Maths**: mountains of quiz levels from Reception to Year 6.
 - **한국어 (한글 나라)**: 범이 the tiger cub leads short game sessions on a story map: meeting letters, tracing them
-  in stroke order, balloons, building syllable blocks, matching, spelling, sentences and stories. A quiz mountain
-  adds numbers, colours, days and the clock. Everything on this side is in Korean.
+  in stroke order, balloons, building syllable blocks, matching, spelling, sentences and stories. Ten islands (50
+  stages) run from the first vowels to double final consonants, sound changes, grammar, dictation and longer stories,
+  and every session ends with a button to the next stage. A quiz mountain adds numbers, colours, days, the clock,
+  spelling and polite forms. Everything on this side is in Korean.
 - **English**: six trails from Reception to Year 6. Sounds, spelling, word meanings, grammar, punctuation and
   reading, plus a mixed review that brings back missed questions a few days later.
 

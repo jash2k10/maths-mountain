@@ -3,7 +3,7 @@
 // After that the game opens from the saved copy straight away (even with no
 // internet) and quietly fetches any newer version in the background, which
 // is used the next time the game is opened.
-const CACHE = 'maths-mountain-v13';
+const CACHE = 'maths-mountain-v14';
 // Voice clips never change (a new recording gets a new file name), so they live in their own
 // cache that survives app updates.
 const VOICE = 'mmvoice-1';
@@ -11,7 +11,7 @@ const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png',
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', e => {

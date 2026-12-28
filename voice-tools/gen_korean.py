@@ -22,10 +22,13 @@ def trim(a, pad=.03):
     e = np.abs(a); on = np.where(e > .015 * max(e.max(), 1e-6))[0]
     return a[max(0, on[0] - int(pad * SR)):on[-1] + int(2 * pad * SR)] if len(on) else a
 
+# praise: natural speed, more steps and many takes; pick_takes.py keeps the one with the most life in it
+LIVELY = [(s, n) for s in (.82, .88, .94, 1.0) for n in (16, 24, 32)]
 sums = lambda j: any(w in j['text'] for w in ('더하기', '빼기', '곱하기'))
 for j in sorted(jobs, key=sums)[part::parts]:
-    for i, (text, speed) in enumerate(takes(j['text'], j.get('redo', False))):
-        f = f"{out}/{j['file']}_{i}.wav"
+    todo = [(j['text'], s, n) for s, n in LIVELY] + [(j['text'].replace(',', '!', 1), s, n) for s in (.85, .95) for n in (16, 24)] * (',' in j['text']) if j.get('lively') else [(t, s, 10 if len(t) < 5 else 8) for t, s in takes(j['text'], j.get('redo', False))]
+    for i, (text, speed, steps) in enumerate(todo):
+        f = f"{out}/{j['file']}_{i:x}.wav"
         if os.path.exists(f): continue
-        a, _ = tts.synthesize(text, voice_style=voice, lang='ko', speed=speed, total_steps=10 if len(text) < 5 else 8)
+        a, _ = tts.synthesize(text, voice_style=voice, lang='ko', speed=speed, total_steps=steps)
         a = trim(np.asarray(a).squeeze()); sf.write(f, a / max(np.abs(a).max(), 1e-6) * .85, SR)
