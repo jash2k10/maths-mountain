@@ -36,14 +36,15 @@ def finish(f, text, dest):
     x, sr = librosa.load(f, sr=24000); e = librosa.feature.rms(y=x, frame_length=480, hop_length=120)[0]
     on = np.where(e > .04 * e.max())[0]; dur = (on[-1] - on[0] + 1) * 120 / sr; t = pace(f, text)
     if dur < .24: t = min(t, max(.6, dur / .24))
+    if len(text.strip('.!?,')) == 1: t = min(t, max(.6, (e > .3 * e.max()).sum() * .005 / .17))  # the vowel itself must be long enough to hear
     y = subprocess.run(['ffmpeg', '-nostdin', '-loglevel', 'error', '-i', f, '-af', f'atempo={t:.3f}' if abs(t - 1) > .002 else 'anull', '-ac', '1', '-ar', '24000', '-f', 'f32le', '-'], capture_output=True, check=True).stdout
     y = np.frombuffer(y, np.float32); e = librosa.feature.rms(y=y, frame_length=480, hop_length=120)[0]
     y = y * (LOUD / np.sqrt(np.mean(e[e > .1 * e.max()] ** 2))); y = np.where(np.abs(y) > .7, np.sign(y) * (.7 + .28 * np.tanh((np.abs(y) - .7) / .28)), y)
     subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'f32le', '-ar', '24000', '-ac', '1', '-i', '-', '-c:a', 'aac', '-b:a', '32k', '-movflags', '+faststart', '-map_metadata', '-1', dest], input=y.astype(np.float32).tobytes(), check=True)
 
-def length(f):
-    x, sr = librosa.load(f, sr=24000); e = librosa.feature.rms(y=x, frame_length=480, hop_length=120)[0]; on = np.where(e > .04 * e.max())[0]
-    return (on[-1] - on[0] + 1) * 120 / sr
+def length(f, level=.04):
+    x, sr = librosa.load(f, sr=24000); e = librosa.feature.rms(y=x, frame_length=480, hop_length=120)[0]; on = np.where(e > level * e.max())[0]
+    return (len(on) if level > .1 else on[-1] - on[0] + 1) * 120 / sr
 
 # takes chosen in an earlier run are kept, except for jobs marked "redo"
 old = {x['key']: x for f in sorted(glob.glob('report*.json')) for x in json.load(open(f))}
@@ -54,6 +55,7 @@ for j in jobs[part::parts]:
     if o and not j.get('redo'): best = (o['score'], [f for f in files if f[-5] == o['take']][0], o['heard'])
     else:
         ls = {f: length(f) for f in files}; ok = [f for f in files if ls[f] >= .17] or sorted(files, key=ls.get)[-2:]  # a clipped take is no use
+        if len(want) == 1: ok = [f for f in ok if length(f, .3) >= .12] or sorted(ok, key=lambda f: length(f, .3))[-2:]
         for f in ok:
             lp = listen(f); s = score(lp, want)
             if best is None or s > best[0]: best = (s, f, P.batch_decode(lp.argmax(-1)[None])[0])
