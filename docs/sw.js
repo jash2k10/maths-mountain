@@ -3,11 +3,11 @@
 // After that the game opens from the saved copy straight away (even with no
 // internet) and quietly fetches any newer version in the background, which
 // is used the next time the game is opened.
-const CACHE = 'maths-mountain-v14';
+const CACHE = 'maths-mountain-v15';
 // Voice clips never change (a new recording gets a new file name), so they live in their own
 // cache that survives app updates.
 const VOICE = 'mmvoice-1';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './voice/index.json', './jua.woff2', './english.js', './english.css', './voice-en/index.json', './quests.js', './quests.css'];
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png', './voice/index.json', './jua.woff2', './english.js', './english.css', './voice-en/index.json', './quests.js', './quests.css', './path.js', './path.css', './voice-path/index.json'];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {
@@ -41,7 +41,7 @@ self.addEventListener('fetch', e => {
   if (url.origin !== location.origin) return;
 
   // Recorded voice clips: use the saved copy, fetch and save it the first time.
-  if (/\/voice(-en)?\/[0-9a-f]{8}\.m4a$/.test(url.pathname)) {
+  if (/\/voice(-en|-path)?\/[0-9a-f]{8}\.m4a$/.test(url.pathname)) {
     e.respondWith(caches.open(VOICE).then(c => c.match(req).then(hit => hit || fetch(req).then(res => {
       if (res.ok) c.put(req, res.clone());
       return res;

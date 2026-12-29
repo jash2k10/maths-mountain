@@ -475,6 +475,7 @@ body[data-sky=hangul] .dots i:not([class]){background:#ecd9b4}
 </style>
 <link rel="stylesheet" href="english.css">
 <link rel="stylesheet" href="quests.css">
+<link rel="stylesheet" href="path.css">
 </head>
 <body>
 <script>
@@ -1384,9 +1385,10 @@ function home(){
   <button class="door" id="dK" lang="ko" style="--a:#ff9f1c;--b:#e8590c"><span class="pic">${beomi()}</span><b>한국어</b><span class="dsub">별 ${kStars(p)+tStars(p,'kor')}개 · 낱말 카드 ${Object.keys(k.w).filter(w=>KW[w]).length}장</span></button>
   <button class="door" id="dE" style="--a:#8e5bd6;--b:#d6336c" ${window.English?'':'hidden'}><span class="pic">📖</span><b>English</b><span class="dsub">Read, spell and write</span></button>
  </div>
+ <button class="gp-card" id="dG" ${window.GrammarPath?'':'hidden'}><span class="gp-em" aria-hidden="true">🏰</span><b>Grammar school path</b><span>${window.GrammarPath?GrammarPath.sub(p):'Puzzles, words and stories, one step at a time'}</span></button>
  <div class="acts"><button class="act" id="rewB">${I.trophy}<b>Rewards</b><span>${p.stickers.length} stickers · ${p.badges.length} badges · shop</span></button><div class="act">${I.flame.replace('class="i"','')}<b>${liveStreak(p)} day streak</b>${weekHTML(p)}</div></div>
  <button class="link" id="grown">Grown-ups</button></div>`);
- $('#who').onclick=who;$('#grown').onclick=gate;$('#rewB').onclick=()=>rewards('stickers');$('#dM').onclick=mathsHome;$('#dK').onclick=kHome;$('#dE').onclick=()=>window.English&&window.English.open();
+ $('#who').onclick=who;$('#grown').onclick=gate;$('#rewB').onclick=()=>rewards('stickers');$('#dM').onclick=mathsHome;$('#dK').onclick=kHome;$('#dE').onclick=()=>window.English&&window.English.open();$('#dG').onclick=()=>window.GrammarPath&&GrammarPath.open();
 }
 
 function mathsHome(){
@@ -1667,7 +1669,7 @@ function parents(id){const p=db.profiles.find(x=>x.id===id)||db.profiles[0];
   <div class="set"><span>Start again from scratch</span><button class="btn red" id="reset">Reset progress</button></div>
   <div class="set"><span>Remove this player</span><button class="btn red" id="delp">Delete player</button></div>
   <p class="small">Progress is saved in this browser on this device only. Each tablet keeps its own players. ${offline()?'Offline play is ready on this device.':'Offline play turns on after the game has been opened once from its web address with internet.'}</p></div>
- <div class="card sec"><h3>How it works</h3><p>The game has separate sides for maths, Korean and English, and coins, badges and the daily streak are shared. The English side covers sounds, spelling, words, grammar, punctuation and reading, with its own notes for grown-ups under "My progress". Maths has ${TKEYS.length-1} mountains, and the Korean side has its own quiz mountain, with ${NLEV} levels in all, running from Reception to Year 6 and weighted towards Reception to Year 3. Besides number facts, children count pictures, read number lines, clocks, rulers and coins, build numbers from tens and ones blocks, work with fraction pictures and shapes, and solve word problems with bar models. A round is 10 questions. 6 right opens the next camp, 8 right earns 2 stars, and 9 or 10 right inside the target time earns 3 stars. A wrong answer gets a clue and a second try; a second miss shows a worked explanation while the timer pauses. "Show me how" gives a worked example before starting. Missed questions come back for review over the next few days, in "Tricky ones" and in "Today's climb". Today's climb is 10 questions a day mixing current camps, older camps and due reviews, and it builds a daily streak. Scoring 10 out of 10 with 3 stars offers a jump challenge that skips two camps. After two misses on the same camp, the game suggests the worked example. The Korean side, 한글 나라, is entirely in Korean. 범이 the tiger cub leads short game sessions: meeting letters, tracing them in the right stroke order, popping balloons by sound, building syllable blocks, matching pairs, spelling words onto a train, making sentences and listening to stories. Words learned become cards to collect. The quiz mountain adds numbers, colours, days, counting words and the clock. A natural recorded voice reads English and Korean aloud, sounding the same on every tablet, and keeps working offline once it has been saved. Both voices are computer-generated (Korean: Supertonic by Supertone; English: MeloTTS).</p></div>
+ <div class="card sec"><h3>How it works</h3><p>The game has separate sides for maths, Korean and English, and coins, badges and the daily streak are shared. The English side covers sounds, spelling, words, grammar, punctuation and reading, with its own notes for grown-ups under "My progress". The Grammar school path builds towards the Sutton grammar school test from Year 2 to Year 5, with notes at the foot of its own card. Maths has ${TKEYS.length-1} mountains, and the Korean side has its own quiz mountain, with ${NLEV} levels in all, running from Reception to Year 6 and weighted towards Reception to Year 3. Besides number facts, children count pictures, read number lines, clocks, rulers and coins, build numbers from tens and ones blocks, work with fraction pictures and shapes, and solve word problems with bar models. A round is 10 questions. 6 right opens the next camp, 8 right earns 2 stars, and 9 or 10 right inside the target time earns 3 stars. A wrong answer gets a clue and a second try; a second miss shows a worked explanation while the timer pauses. "Show me how" gives a worked example before starting. Missed questions come back for review over the next few days, in "Tricky ones" and in "Today's climb". Today's climb is 10 questions a day mixing current camps, older camps and due reviews, and it builds a daily streak. Scoring 10 out of 10 with 3 stars offers a jump challenge that skips two camps. After two misses on the same camp, the game suggests the worked example. The Korean side, 한글 나라, is entirely in Korean. 범이 the tiger cub leads short game sessions: meeting letters, tracing them in the right stroke order, popping balloons by sound, building syllable blocks, matching pairs, spelling words onto a train, making sentences and listening to stories. Words learned become cards to collect. The quiz mountain adds numbers, colours, days, counting words and the clock. A natural recorded voice reads English and Korean aloud, sounding the same on every tablet, and keeps working offline once it has been saved. Both voices are computer-generated (Korean: Supertonic by Supertone; English: MeloTTS).</p></div>
  </div>`);
  $('#back').onclick=()=>P()?home():who();
  app.querySelectorAll('[data-pid]').forEach(b=>b.onclick=()=>parents(b.dataset.pid));
@@ -2057,11 +2059,12 @@ koreanise();
 window.MM={$,app,show,modal,closeModal,P,save,addCoins,snd,speak,hush,confetti,esc,shuf,pick,R,star,I,avH,PETS,markDay,liveStreak,weekHTML,dstr,actx,reduce,yr,home,get db(){return db}};
 /* and what the maths quests (quests.js) may use on top */
 Object.assign(window.MM,{TOP,genQ,cur,toks,qHTML,help,whyBox,whyOf,sayText,revealStr,ansHTML,ansStr,check,needR,noSmall,stat,addTricky,fixTricky,updChips,fmt,fmtS,F,pics,nline,avName,mathsHome});
-addEventListener('load',()=>{const e=$('#dE');if(e&&window.English)e.hidden=false});
+addEventListener('load',()=>{const e=$('#dE');if(e&&window.English)e.hidden=false;const g=$('#dG');if(g&&window.GrammarPath){g.hidden=false;g.lastElementChild.textContent=GrammarPath.sub(P())}});
 P()?home():who();window.__mmOK=1;
 })();
 </script>
 <script src="english.js"></script>
 <script src="quests.js"></script>
+<script src="path.js"></script>
 </body>
 </html>

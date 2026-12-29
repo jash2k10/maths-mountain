@@ -2,7 +2,6 @@
 /* Reading level: texts, each "Title|picture" then the passage, then questions.
    R find it, I work it out, W word meaning, P what next, S sum up: ask|right|wrong|wrong|proof from the text
    T tap the sentence that proves it: ask|start of the sentence     O order: a > b > c */
-const TX={};
 {const D=lines(`The fox is in the box.|🦊📦|🦊🛏️|🐶📦
 The cat is on the bed.|🐱🛏️|🐱🚗|🐷🛏️
 A pig in a hat.|🐷🎩|🐷🧦|🐔🎩
@@ -69,14 +68,6 @@ The owl is in the tree.|🦉🌳|🦉🏠|🐿️🌳`),items=[];
 👑20,30 💍55,30 🗝️85,30 📦30,75,big 🐉72,75,big|Stay away from the dragon! Tap the crown.|0`),items=D.map((r,i)=>{const[o,s,q]=r.split('|');const objs=o.split(' ').map(x=>{const m=x.match(/^(\D+?|\D+)(\d+),(\d+)(?:,(\w+))?$/);return[m[1],+m[2],+m[3],m[4]||'']}),seq=q.split(',').map(Number);
   return it('d'+i,'do',seq.length>1?'many':'one',()=>DO(s,objs,seq,{read:1,nosay:1,after:s,why:`It said: *${s}*`}))});
  level('c2','Do what it says',1,{t:'Read the message. Then do just what it says, in the right order.',ex:[['Tap the hat, then the shoe.','🎩 first, 👟 second']]},items)}
-function texts(id,n,y,per,les,raw){const T=raw.trim().split(/\n\s*\n/).map((b,bi)=>{const L=b.split('\n'),[title,pic]=L[0].split('|'),ps=[],qs=[];L.slice(1).forEach(l=>/^[RIWPST O]\|/.test(l)?qs.push(l):ps.push(l));
-  const sents=ps.map(p=>p.replace(/([.!?]+[”"*]?)\s+(?=[“*A-Z])/g,'$1\u0001').split('\u0001'));const tid=id+'t'+bi;TX[tid]={title,pic,ps:sents};return{tid,qs}});
- const items=[];T.forEach(({tid,qs})=>qs.forEach((q,qi)=>{const[k,...f]=q.split('|');
-  items.push(Object.assign(it(tid+'-'+qi,{R:'find',I:'infer',W:'word',P:'predict',S:'sum',T:'proof',O:'inorder'}[k],k,()=>{
-   if(k==='T'){const all=TX[tid].ps.flat(),i=all.findIndex(s=>s.startsWith(f[1]));return{t:'proof',ask:f[0],tx:tid,a:i,why:`The proof is: “${all[i]}”`}}
-   if(k==='O'){const l=f[0].split(' > ');return LADDER('What happened first? Put them in order, starting at the top.',l,{tx:tid,top:1,why:`First: “${l[0]}”. Last: “${l[l.length-1]}”.`})}
-   return MC(f[0],f[1],f.slice(2,-1),{tx:tid,long:1,n:4,why:f[f.length-1]})}),{tx:tid,ord:qi}))}));
- const l={t:les,ex:[]};level(id,n,y,l,items);BY[id].per=per;BY[id].tids=T.map(t=>t.tid)}
 texts('c3','Tiny tales',1,2,'Read the story. Tap the speaker if you want to hear it. Then answer the questions. You can look back as often as you like.',`
 The Lost Mitten|🧤
 Anna had red mittens. She went out to play in the snow. When she came in, she had just one mitten! She looked under her bed. She looked in her bag. Then her dog ran in. He had a red thing in his mouth. It was the mitten!

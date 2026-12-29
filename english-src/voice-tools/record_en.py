@@ -139,7 +139,16 @@ def hear(r, w):
 
 
 NUM = dict(zip('0 1 2 3 4 5 6 7 8 9 10'.split(), 'zero one two three four five six seven eight nine ten'.split()))
-words = lambda t: ' '.join(NUM.get(x, x) for x in re.sub(r'[^a-z0-9 ]', '', t.lower().replace('-', ' ')).split())
+SHORT = [(r'<[^>]*>?', ' '), (r"\bi'm\b", 'i am'), (r"\b(it|he|she|that|what|who|there)'s\b", r'\1 is'), (r"\b(you|we|they)'re\b", r'\1 are'), (r"n't\b", ' not')]
+
+
+def words(t):
+    t = t.lower().replace('’', "'")
+    for a, b in SHORT:  # "I'm" heard for "I am" is fine
+        t = re.sub(a, b, t)
+    return ' '.join(NUM.get(x, x) for x in re.sub(r'[^a-z0-9 ]', '', t.replace('-', ' ')).split())
+
+
 flat = lambda t: re.sub(r'[ˈˌː\W_]', '', TOK.phonemize(t, 'en-gb')).replace('ɐ', 'ə').replace('ɪ', 'i')
 
 

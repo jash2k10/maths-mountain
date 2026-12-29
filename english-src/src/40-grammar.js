@@ -1,5 +1,4 @@
 /* ================= Sentence Express ================= */
-const lines=s=>s.trim().split('\n').map(x=>x.trim());
 const trainWhy='A sentence starts with a capital letter, ends with a full stop and makes sense.';
 const TR='Put the train in order to make a sentence.';
 {const S=lines(`I|can|run.
